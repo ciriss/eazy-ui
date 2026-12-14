@@ -1,0 +1,37 @@
+import type { ReactNode } from 'react';
+
+export interface EmptyStateProps {
+  title: string;
+  description?: string;
+  icon?: ReactNode;
+  action?: ReactNode;
+  tone?: 'neutral' | 'warning' | 'danger';
+}
+
+const TONE_ICON_CLASS = {
+  neutral: 'text-[var(--accent-ink)]',
+  warning: 'text-[var(--warning-ink)]',
+  danger: 'text-[var(--danger-ink)]',
+} as const;
+
+const TONE_BORDER_CLASS = {
+  neutral: 'border-[var(--line-strong)]',
+  warning: 'border-[color:color-mix(in_srgb,var(--warning)_45%,transparent)]',
+  danger: 'border-[color:color-mix(in_srgb,var(--danger)_45%,transparent)]',
+} as const;
+
+export function EmptyState({ title, description, icon, action, tone = 'neutral' }: EmptyStateProps) {
+  return (
+    <div
+      role={tone === 'neutral' ? 'status' : 'alert'}
+      className={`flex min-w-0 flex-col items-center gap-2 rounded-[var(--r-lg)] border bg-[var(--bg-panel)] px-6 py-10 text-center ${TONE_BORDER_CLASS[tone]}`}
+    >
+      {icon ? <span aria-hidden="true" className={`mb-2 grid size-11 place-items-center rounded-[var(--r-md)] bg-[color-mix(in_srgb,currentColor_10%,transparent)] ${TONE_ICON_CLASS[tone]}`}>{icon}</span> : null}
+      <p className="m-0 text-[length:var(--t-subtitle)] font-semibold leading-6 tracking-tight text-[var(--ink-1)]">{title}</p>
+      {description ? (
+        <p className="m-0 max-w-[40ch] text-[length:var(--t-small)] leading-5 text-[var(--ink-3)]">{description}</p>
+      ) : null}
+      {action ? <div className="mt-2">{action}</div> : null}
+    </div>
+  );
+}

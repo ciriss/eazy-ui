@@ -1,0 +1,95 @@
+import { useRef, useState } from 'react';
+import { useForcedState } from '../context/ForcedStateContext';
+
+export interface ImageCrop {
+  x: number;
+  y: number;
+  size: number;
+}
+
+export interface ImageCropperProps {
+  src: string;
+  alt: string;
+  onChange?: (crop: ImageCrop | null) => void;
+  disabled?: boolean;
+}
+
+function fit(width: number, height: number, zoom: number, x: number, y: number) {
+  const size = Math.max(1, Math.round(Math.min(width, height) / zoom));
+  return {
+    x: Math.max(0, Math.min(width - size, Math.round(x - size / 2))),
+    y: Math.max(0, Math.min(height - size, Math.round(y - size / 2))),
+    size,
+  };
+}
+
+export function ImageCropper({ src, alt, onChange, disabled }: ImageCropperProps) {
+  const state = useForcedState();
+  const off = disabled || state === 'disabled';
+  const [image, setImage] = useState<{ src: string; width: number; height: number; zoom: number; crop: ImageCrop }>();
+  const [error, setError] = useState('');
+  const drag = useRef({ x: 0, y: 0, scale: 1 });
+  const current = image?.src === src ? image : undefined;
+  const failed = !src || error === src;
+  const loading = state === 'loading' || (!current && !failed);
+  const locked = loading || off || !current;
+  const { width = 0, height = 0, zoom = 1 } = current ?? {};
+  const { x, y, size } = current?.crop ?? { x: 0, y: 0, size: 1 };
+
+  function move(left: number, top: number, nextZoom = zoom) {
+    if (locked) return;
+    const crop = fit(width, height, nextZoom, left + size / 2, top + size / 2);
+    if (crop.x === x && crop.y === y && zoom === nextZoom) return;
+    setImage({ src, width, height, zoom: nextZoom, crop });
+    onChange?.(crop);
+  }
+
+  return (
+    <div className="control-group" data-state={state} aria-disabled={off || undefined} aria-busy={loading || undefined}>
+      <div className="crop-viewport" data-forced-state={state} aria-disabled={locked || undefined}>
+        <div className="crop-window"
+          onPointerDown={event => {
+            if (locked || !event.isPrimary || event.button !== 0) return;
+            const target = event.currentTarget;
+            const scale = size / target.getBoundingClientRect().width;
+            drag.current = { x: x + event.clientX * scale, y: y + event.clientY * scale, scale };
+            target.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={event => {
+            if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+            const start = drag.current;
+            move(start.x - event.clientX * start.scale, start.y - event.clientY * start.scale);
+          }}>
+          {src && <img key={src} src={src} alt={alt} draggable={false}
+            style={current ? { width: `${100 * width / size}%`, left: `${-100 * x / size}%`, top: `${-100 * y / size}%` } : { visibility: 'hidden' }}
+            onLoad={event => {
+              const { naturalWidth: w, naturalHeight: h } = event.currentTarget;
+              const crop = fit(w, h, 1.25, w / 2, h / 2);
+              setImage({ src, width: w, height: h, zoom: 1.25, crop });
+              setError('');
+              onChange?.(crop);
+            }}
+            onError={() => { setImage(undefined); setError(src); onChange?.(null); }} />}
+          {current && (
+            <>
+              <span className="crop-frame" aria-hidden="true" />
+              <input type="range" min={0} max={width - size} value={x} aria-label="Crop left" disabled={locked || width === size}
+                onChange={event => move(event.target.valueAsNumber, y)} />
+              <input type="range" min={0} max={height - size} value={y} aria-label="Crop top" disabled={locked || height === size}
+                onChange={event => move(x, event.target.valueAsNumber)} />
+            </>
+          )}
+        </div>
+        {failed && <span role="alert">Image unavailable</span>}
+      </div>
+      <label className="mt-2 flex items-center gap-3 text-[var(--ink-2)]">
+        Zoom
+        <input type="range" min={1} max={4} step={0.05} value={zoom} disabled={locked} aria-label="Zoom" aria-valuetext={`${Math.round(zoom * 100)}%`}
+          className="crop-zoom focus-ring h-11 min-w-0 flex-1"
+          style={{ backgroundSize: `${(zoom - 1) / 3 * 100}% 4px, 100% 4px` }}
+          onChange={event => move(x, y, event.target.valueAsNumber)} />
+        <span className="w-11 text-right tabular-nums">{Math.round(zoom * 100)}%</span>
+      </label>
+    </div>
+  );
+}
