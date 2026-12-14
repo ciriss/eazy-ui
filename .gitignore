@@ -12,3 +12,8 @@ dist-*/
 # Verification outputs (large, reproducible)
 artifacts/
 .pnpm-store/
+
+# Cloudflare CLI & Workers local state
+.cloudflare/
+.wrangler/
+.dev.vars*

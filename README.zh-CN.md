@@ -1,6 +1,6 @@
 # eazy-ui
 
-[English](README.md) · 简体中文
+[English](README.md) · 简体中文 · [在线预览 Studio](https://eazy-ui.clerix33.workers.dev)
 
 面向 AI 产品的开源 React 组件 Studio 与源码参考库。内置冷石墨深色与冷白浅色双主题设计变量、六态交互舞台（Stage）与规格检查器（Spec），并通过静态契约与真实 Chrome 自动化套件验证视觉、无障碍与交互行为。
 
@@ -48,7 +48,14 @@ pnpm run build
 pnpm run preview
 ```
 
-将 `dist/` 部署至 Vercel、Cloudflare Pages、Netlify 或 GitHub Pages 等任意静态托管平台即可作为在线预览 Studio 使用。
+仓库已内置 [cloudflare.config.ts](cloudflare.config.ts)，采用 **Cloudflare Workers Static Assets**（`single-page-application` 模式）托管静态资源。使用 `cf` CLI 部署：
+
+```bash
+pnpm exec cf auth login   # CI 环境可配置 CLOUDFLARE_API_TOKEN 环境变量
+pnpm run deploy
+```
+
+也可直接将 `dist/` 部署至 Vercel、Netlify 或 GitHub Pages（子路径部署时使用 `vite build --base=./`）。
 
 ## 源码组织与复用方式
 

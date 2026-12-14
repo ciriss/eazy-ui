@@ -1,6 +1,6 @@
 # eazy-ui
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [Live Studio](https://eazy-ui.clerix33.workers.dev)
 
 An open-source React component studio and reference library for AI products, featuring dual-theme design tokens (`dark` graphite and `light` cool paper), six-state interactive specimen stages, and executable quality contracts verified in real Chrome.
 
@@ -48,7 +48,14 @@ pnpm run build
 pnpm run preview
 ```
 
-Deploy the generated `dist/` directory to any static host (Vercel, Cloudflare Pages, Netlify, or GitHub Pages). Routes use URL hashes, so deep links work out of the box on static file hosts.
+The repository includes [cloudflare.config.ts](cloudflare.config.ts) preconfigured for **Cloudflare Workers Static Assets** (`single-page-application` routing with logs and traces enabled). To deploy with the `cf` CLI:
+
+```bash
+pnpm exec cf auth login   # or set CLOUDFLARE_API_TOKEN in CI
+pnpm run deploy
+```
+
+You can also deploy the generated `dist/` directory to any other static host (Vercel, Netlify, or GitHub Pages with `vite build --base=./`).
 
 ## Reusing Components in Your Project
 

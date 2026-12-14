@@ -3,6 +3,14 @@
   "private": true,
   "version": "0.4.0",
   "license": "MIT",
+  "homepage": "https://eazy-ui.clerix33.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ciriss/eazy-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ciriss/eazy-ui/issues"
+  },
   "type": "module",
   "description": "Open-source React component studio for AI products with dual-theme tokens and automated Chrome verification.",
   "keywords": [
@@ -22,6 +30,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "deploy": "npm run build && cf deploy dist",
     "test": "vitest run",
     "check": "tsc -b && node scripts/check-contract.mjs && vitest run",
     "verify:visual": "node scripts/verify-visual.mjs",
@@ -48,6 +57,7 @@
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
     "axe-core": "4.14.1",
+    "cf": "^1.1.0",
     "jsdom": "^31.0.1",
     "playwright-core": "^1.65.2",
     "tailwindcss": "^4.0.15",
