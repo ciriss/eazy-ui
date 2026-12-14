@@ -282,6 +282,27 @@ describe('spec detail routes', () => {
     expect(codeTexts).not.toContain('forcedState');
     expect(codeTexts).toContain('lowerIsBetter');
     expect(codeTexts).toContain('src/components/StatCard.tsx');
+    expect(document.title).toBe('StatCard Spec — eazy-ui');
+  });
+
+  it('updates document.title across catalog, stage and notes routes and ships synchronized SEO assets', async () => {
+    renderShell();
+    await waitFor(() => expect(document.title).toBe('eazy-ui — Component Studio'));
+
+    await navigate('#section=components&item=approval-card&view=stage');
+    await waitFor(() => expect(document.title).toBe('ApprovalCard — eazy-ui'));
+
+    await navigate('#section=screens&item=agent-run&view=spec');
+    await waitFor(() => expect(document.title).toBe('Agent Run Notes — eazy-ui'));
+
+    const root = path.resolve(__dirname, '../..');
+    for (const asset of ['public/og-image.png', 'public/robots.txt', 'public/sitemap.xml', 'public/llms.txt']) {
+      expect(fs.existsSync(path.join(root, asset)), asset).toBe(true);
+    }
+    const llms = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8');
+    for (const entry of LIBRARY_ENTRIES) {
+      expect(llms.includes(`**${entry.name}**`), entry.name).toBe(true);
+    }
   });
 
   it('maps every library entry to an existing source file and matches src/index.ts exports', () => {

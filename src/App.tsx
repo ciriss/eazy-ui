@@ -290,6 +290,19 @@ function StudioShell() {
     scrollRef.current?.scrollTo({ top: 0, left: 0 });
   }, [route.itemId, route.section, route.view]);
 
+  useEffect(() => {
+    if (route.view === 'library' || !currentEntry) {
+      document.title = 'eazy-ui — Component Studio';
+      return;
+    }
+    if (route.view === 'composed') {
+      document.title = 'Compose — eazy-ui';
+      return;
+    }
+    const suffix = route.view === 'spec' ? (isComponent ? ' Spec' : ' Notes') : '';
+    document.title = `${currentEntry.name}${suffix} — eazy-ui`;
+  }, [currentEntry, isComponent, route.view]);
+
   // ===== Mobile drawer: dialog focus management =====
   // Focus moves into the drawer on open (the active rail row first), Tab stays
   // inside, Escape closes and focus returns to the hamburger that opened it.

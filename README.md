@@ -1,6 +1,6 @@
 # eazy-ui
 
-English · [简体中文](README.zh-CN.md) · [Live Studio](https://eazy-ui.clerix33.workers.dev)
+English · [简体中文](README.zh-CN.md) · [Live Studio](https://eazy-ui.clerix33.workers.dev) · [llms.txt](https://eazy-ui.clerix33.workers.dev/llms.txt)
 
 An open-source React component studio and reference library for AI products, featuring dual-theme design tokens (`dark` graphite and `light` cool paper), six-state interactive specimen stages, and executable quality contracts verified in real Chrome.
 

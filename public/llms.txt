@@ -1,0 +1,174 @@
+# eazy-ui
+
+> Open-source React 19 + TypeScript component studio and reference library for AI products, featuring dual-theme design tokens (dark graphite and light cool paper), six-state interactive stages, and real-Chrome quality contracts.
+
+- Live Studio: https://eazy-ui.clerix33.workers.dev/
+- GitHub Repository: https://github.com/ciriss/eazy-ui
+- License: MIT (bundled Inter and JetBrains Mono fonts under SIL OFL 1.1)
+- Design Tokens: src/styles/tokens.css (:root dark theme, [data-theme="light"] light theme)
+- Public Barrel Entry: src/index.ts (ThemeProvider, useTheme, layout primitives Page/Section/Stack/Grid/Surface/Heading/Text/KeyValue, and standalone component modules)
+
+## Architectural Rules
+
+- Visual hierarchy, contrast floors (WCAG AA 4.5:1 text, 3:1 focus), type ramp (--t-display to --t-micro), radii (--r-xs to --r-2xl), and motion curves are defined in src/styles/tokens.css and enforced by scripts/check-contract.mjs.
+- Public component props intentionally omit className and style; compose external spacing and grids with Stack, Grid, Surface, Section, and Page.
+- Every interactive component supports pointer, touch (>= 24x24 CSS px hit targets), keyboard navigation, and reduced motion via useStudioReducedMotion().
+
+## Components (94)
+
+### INPUT & REASONING
+
+- **PromptBox** (`#section=components&item=prompt-box&view=stage`) — Prompt composer with image attachments, style presets, and send button. [Studio module (src/components/PromptBox.tsx)]
+- **ThinkingTrace** (`#section=components&item=thinking-trace&view=stage`) — Collapsible progress card showing generation steps and elapsed time. [Studio module (src/components/ThinkingTrace.tsx)]
+- **ChatStream** (`#section=components&item=chat-stream&view=stage`) — Clean conversation thread with inline steps and image chips. [Studio module (src/components/ChatStream.tsx)]
+
+### STAGE & MEDIA
+
+- **SquircleReelCard** (`#section=components&item=squircle-reel-card&view=stage`) — Framed 16:9 and 9:16 video card with hover playback. [Studio module (src/components/SquircleReelCard.tsx)]
+- **FilmstripScrubber** (`#section=components&item=filmstrip-scrubber&view=stage`) — Interactive video timeline with frame preview and chapter markers. [Studio module (src/components/FilmstripScrubber.tsx)]
+- **StageCapsule** (`#section=components&item=stage-capsule&view=stage`) — Floating control bar for playback, aspect ratio, view, and sharing. [Studio module (src/components/StageCapsule.tsx)]
+
+### WORKBENCH
+
+- **TraceSidebar** (`#section=components&item=trace-sidebar&view=stage`) — Component navigation sidebar with an active accent trace line. [Studio module (src/components/TraceSidebar.tsx)]
+- **CommandPalette** (`#section=components&item=command-palette&view=stage`) — Keyboard-first ⌘K search menu for components, views, and actions. [Studio module (src/components/CommandPalette.tsx)]
+
+### CONTROLS
+
+- **TactileButton** (`#section=components&item=tactile-button&view=stage`) — Buttons, icon triggers, and action groups with press feedback. [export { TactileButton } (src/components/TactileButton.tsx)]
+- **SegmentedControl** (`#section=components&item=segmented-control&view=stage`) — Recessed segmented switcher with a smooth spring indicator. [export { SegmentedControl } (src/components/SegmentedControl.tsx)]
+- **PrecisionSlider** (`#section=components&item=precision-slider&view=stage`) — Parameter slider with magnetic tick marks and double-click reset. [export { PrecisionSlider } (src/components/PrecisionSlider.tsx)]
+- **SwitchField** (`#section=components&item=switch-field&view=stage`) — Day and night theme switch, editable project link and two preferences. [export { ToggleSwitch } (src/components/SwitchField.tsx)]
+- **ActionPopover** (`#section=components&item=action-popover&view=stage`) — Anchored dropdown menu and confirmation dialog with keyboard navigation. [export { ActionPopover, ConfirmDialog } (src/components/ActionPopover.tsx)]
+- **UndoToast** (`#section=components&item=undo-toast&view=stage`) — Temporary undo notification that pauses its countdown on hover. [Studio module (src/components/UndoToast.tsx)]
+- **AspectRatioPicker** (`#section=components&item=aspect-ratio-picker&view=stage`) — Choose a frame by its proportions. [export { AspectRatioPicker } (src/components/AspectRatioPicker.tsx)]
+
+### CREATION STUDIO
+
+- **RenderPipelineBar** (`#section=components&item=render-pipeline-bar&view=stage`) — Four-stage video export progress bar with live elapsed time. [Studio module (src/components/RenderPipelineBar.tsx)]
+- **TasteDnaCard** (`#section=components&item=taste-dna-card&view=stage`) — Visual style card with color swatches, motion curve, and lock. [Studio module (src/components/TasteDnaCard.tsx)]
+- **RevisionStack** (`#section=components&item=revision-stack&view=stage`) — Version history list with timestamps and restore. [Studio module (src/components/RevisionStack.tsx)]
+- **ContactSheet** (`#section=components&item=contact-sheet&view=stage`) — Six-frame video overview with 9:16 social caption safe zones. [Studio module (src/components/ContactSheet.tsx)]
+- **BeforeAfterCurtain** (`#section=components&item=before-after-curtain&view=stage`) — Draggable split-screen comparison slider for before and after views. [Studio module (src/components/BeforeAfterCurtain.tsx)]
+- **AudioTrackChip** (`#section=components&item=audio-track-chip&view=stage`) — Compact audio player with interactive waveform and track replacement. [Studio module (src/components/AudioTrackChip.tsx)]
+- **ExportSheet** (`#section=components&item=export-sheet&view=stage`) — Tabbed export panel for MP4 download, share link, and embed. [Studio module (src/components/ExportSheet.tsx)]
+- **RecoveryState** (`#section=components&item=recovery-state&view=stage`) — Empty, offline, failed-render and blocked-review state cards with recovery actions. [Studio module (src/components/RecoveryState.tsx)]
+- **ImagePalette** (`#section=components&item=image-palette&view=stage`) — Pick a representative color from an image and copy its hex value. [export { ImagePalette } (src/components/ImagePalette.tsx)]
+- **GradientEditor** (`#section=components&item=gradient-editor&view=stage`) — Edit angle and colors, then copy the CSS gradient. [export { GradientEditor } (src/components/GradientEditor.tsx)]
+- **FocalPoint** (`#section=components&item=focal-point&view=stage`) — Choose the part of an image that should stay in view when cropped. [export { FocalPoint } (src/components/FocalPoint.tsx)]
+- **SketchPad** (`#section=components&item=sketch-pad&view=stage`) — Sketch a path with a pointer or keyboard, then undo individual strokes. [export { SketchPad } (src/components/SketchPad.tsx)]
+
+### ESSENTIALS
+
+- **TextField** (`#section=components&item=text-field&view=stage`) — Labelled text input with clear action, loading, and inline validation. [export { TextField } (src/components/TextField.tsx)]
+- **SelectField** (`#section=components&item=select-field&view=stage`) — Native select control with consistent surfaces and accessible descriptions. [export { SelectField } (src/components/SelectField.tsx)]
+- **SelectionControls** (`#section=components&item=selection-controls&view=stage`) — Checkboxes and radio groups with descriptions and indeterminate state. [export { Checkbox, RadioGroup } (src/components/SelectionControls.tsx)]
+- **Tabs** (`#section=components&item=tabs&view=stage`) — Accessible tab panels with automatic activation and a spring indicator. [export { Tabs } (src/components/Tabs.tsx)]
+- **Tooltip** (`#section=components&item=tooltip&view=stage`) — Portal tooltip with focus support, collision handling, and Escape dismissal. [export { Tooltip } (src/components/Tooltip.tsx)]
+- **Accordion** (`#section=components&item=accordion&view=stage`) — Single or multiple disclosure sections with full keyboard navigation. [export { Accordion } (src/components/Accordion.tsx)]
+- **DataTable** (`#section=components&item=data-table&view=stage`) — Sortable and selectable data rows with empty, loading, and paged states. [export { DataTable } (src/components/DataTable.tsx)]
+- **Pagination** (`#section=components&item=pagination&view=stage`) — Compact page navigation with adaptive ranges and connected controls. [Studio module (src/components/Pagination.tsx)]
+- **InlineAlert** (`#section=components&item=inline-alert&view=stage`) — Persistent semantic feedback with optional action and dismiss controls. [export { InlineAlert } (src/components/InlineAlert.tsx)]
+- **Progress** (`#section=components&item=progress&view=stage`) — Determinate and indeterminate linear and circular progress indicators. [export { ProgressBar } (src/components/Progress.tsx)]
+- **Badge** (`#section=components&item=badge&view=stage`) — A small status label that carries the color: soft tones, a leading dot or icon and a round count up to 99 plus. [export { Badge } (src/components/Badge.tsx)]
+- **Avatar** (`#section=components&item=avatar&view=stage`) — A person, workspace or agent mark: initials on a soft tone, a status dot and an overlapping group ending in +N. [export { Avatar } (src/components/Avatar.tsx)]
+- **NumberInput** (`#section=components&item=number-input&view=stage`) — A field for one number: minus and plus that repeat while held, arrow keys, min, max, step and a unit. [export { NumberInput } (src/components/NumberInput.tsx)]
+- **TagInput** (`#section=components&item=tag-input&view=stage`) — Several values in one field as chips: paste a list, duplicates flash, Backspace edits and arrows move. [export { TagInput } (src/components/TagInput.tsx)]
+- **Skeleton** (`#section=components&item=skeleton&view=stage`) — Sized placeholders with a quiet pulse and optional delay. [export { Skeleton } (src/components/Skeleton.tsx)]
+- **Spinner** (`#section=components&item=spinner&view=stage`) — A small turning arc for work that runs now: a faint ring in the text color, any size, announced only when labeled. [export { Spinner } (src/components/Spinner.tsx)]
+
+### AGENTS & RUNS
+
+- **ApprovalCard** (`#section=components&item=approval-card&view=stage`) — Review a proposed action before an agent runs it. [export { ApprovalCard } (src/components/ApprovalCard.tsx)]
+- **ToolCallCard** (`#section=components&item=tool-call-card&view=stage`) — One agent tool call in a line: live timer, status and summary, folding open to arguments and result. [export { ToolCallCard } (src/components/ToolCallCard.tsx)]
+- **AgentPlan** (`#section=components&item=agent-plan&view=stage`) — An agent step-by-step plan to review: rename, reorder and remove steps, then watch each one run with a timer. [export { AgentPlan } (src/components/AgentPlan.tsx)]
+- **RunControls** (`#section=components&item=run-controls&view=stage`) — The controls for a running agent in one bar: stop, resume, retry, steer and what is queued next. [Studio module (src/components/RunControls.tsx)]
+- **DecisionCard** (`#section=components&item=decision-card&view=stage`) — A question an agent asks above the composer: numbered options, approve or decline, and room for your own answer. [Studio module (src/components/DecisionCard.tsx)]
+- **AgentTree** (`#section=components&item=agent-tree&view=stage`) — Who started whom: an orchestrator and its sub-agents as a tree with status, cost and folded branches. [Studio module (src/components/AgentTree.tsx)]
+- **TraceWaterfall** (`#section=components&item=trace-waterfall&view=stage`) — An agent run as a timeline: every model, tool and sub-agent span with its cost, and the slowest call marked. [export { TraceWaterfall } (src/components/TraceWaterfall.tsx)]
+- **ContextWindow** (`#section=components&item=context-window&view=stage`) — What fills the model context as a field of cells: hover a part to read it, remove files, then compact. [export { ContextWindow } (src/components/ContextWindow.tsx)]
+- **MessageActions** (`#section=components&item=message-actions&view=stage`) — Copy, version navigation, feedback and optional local read aloud. [export { MessageActions } (src/components/MessageActions.tsx)]
+- **ModelPicker** (`#section=components&item=model-picker&view=stage`) — A model menu for a chat: speed, quality and cost per model, extended thinking, first-token time and price. [Studio module (src/components/ModelPicker.tsx)]
+
+### AI OUTPUT
+
+- **AIAnswer** (`#section=components&item=ai-answer&view=stage`) — A streamed answer with source cards, citation chips that preview their source, copy, regenerate and follow-ups. [export { AiAnswer } (src/components/AiAnswer.tsx)]
+- **ThinkingLoader** (`#section=components&item=thinking-loader&view=stage`) — Pixel indicator and phase label that settle into a check when the response is ready. [Studio module (src/components/ThinkingLoader.tsx)]
+- **PromptLibrary** (`#section=components&item=prompt-library&view=stage`) — Saved prompt templates with variables: type into the sentence and watch the finished prompt assemble below. [Studio module (src/components/PromptLibrary.tsx)]
+- **SourceMap** (`#section=components&item=source-map&view=stage`) — Fields an agent pulled from a document, each with a line to the words it came from and a Not in input state. [Studio module (src/components/SourceMap.tsx)]
+
+### DATA & STATUS
+
+- **StatCard** (`#section=components&item=stat-card&view=stage`) — One number with its label, the change against last period and room for a sparkline underneath. [export { StatCard } (src/components/StatCard.tsx)]
+- **TrendChart** (`#section=components&item=trend-chart&view=stage`) — Switch between line, area and bar charts. Hover or use the arrow keys to compare periods. [export { TrendChart } (src/components/TrendChart.tsx)]
+- **UsageMeter** (`#section=components&item=usage-meter&view=stage`) — Check plan usage by category, inspect daily credits and see when you’re close to a limit. [export { UsageMeter } (src/components/UsageMeter.tsx)]
+- **NotificationStack** (`#section=components&item=notification-stack&view=stage`) — Notice cards stacked behind each other; dismiss the front one to reveal the next. [Studio module (src/components/NotificationStack.tsx)]
+
+### CREATIVE
+
+- **AsciiOrb** (`#section=components&item=ascii-orb&view=stage`) — A cloud of fine particles that changes shape with each voice state. [export { AsciiOrb } (src/components/AsciiOrb.tsx)]
+- **ParticleText** (`#section=components&item=particle-text&view=stage`) — Tiny squares scatter and settle into the letters of a word. [export { ParticleText } (src/components/ParticleText.tsx)]
+- **AsciiImage** (`#section=components&item=ascii-image&view=stage`) — Convert an image to selectable ASCII text with a halftone preview at high densities. [export { AsciiImage } (src/components/AsciiImage.tsx)]
+- **BlendPad** (`#section=components&item=blend-pad&view=stage`) — Blend four inputs on a two-dimensional pad and read their individual weights. [export { BlendPad } (src/components/BlendPad.tsx)]
+- **BeatGrid** (`#section=components&item=beat-grid&view=stage`) — Program a repeating rhythm and play it with synthesized percussion. [export { BeatGrid } (src/components/BeatGrid.tsx)]
+- **EditReview** (`#section=components&item=edit-review&view=stage`) — Review suggested edits in context and accept, reject or undo each change. [export { EditReview } (src/components/EditReview.tsx)]
+- **BranchMap** (`#section=components&item=branch-map&view=stage`) — Explore alternate replies and trace the path back through a conversation. [export { BranchMap } (src/components/BranchMap.tsx)]
+- **ModelDuel** (`#section=components&item=model-duel&view=stage`) — Compare two answers side by side and reveal their sources after choosing. [export { ModelDuel } (src/components/ModelDuel.tsx)]
+- **AsciiWave** (`#section=components&item=ascii-wave&view=stage`) — Fine particles trace a wave as it curls and breaks. [export { AsciiWave } (src/components/AsciiWave.tsx)]
+- **AuroraVeil** (`#section=components&item=aurora-veil&view=stage`) — Overlapping blue folds that shift with a touch or pointer. [export { AuroraVeil } (src/components/AuroraVeil.tsx)]
+- **ContourField** (`#section=components&item=contour-field&view=stage`) — A landscape of shifting contours that rises under the pointer. [export { ContourField } (src/components/ContourField.tsx)]
+- **LensText** (`#section=components&item=lens-text&view=stage`) — Magnify a word through a moving glass lens. [export { LensText } (src/components/LensText.tsx)]
+- **DepthGallery** (`#section=components&item=depth-gallery&view=stage`) — Browse a curved stack of images with a swipe or the arrow keys. [export { DepthGallery } (src/components/DepthGallery.tsx)]
+- **FoilCard** (`#section=components&item=foil-card&view=stage`) — Flip a light-catching pass to read the details on the back. [export { FoilCard } (src/components/FoilCard.tsx)]
+- **FlipClock** (`#section=components&item=flip-clock&view=stage`) — A split-flap clock with separate leaves for each digit. [export { FlipClock } (src/components/FlipClock.tsx)]
+- **HalftoneSky** (`#section=components&item=halftone-sky&view=stage`) — Billows of light drawn with a single dot screen. [export { HalftoneSky } (src/components/HalftoneSky.tsx)]
+
+### GENERAL
+
+- **Combobox** (`#section=components&item=combobox&view=stage`) — Search a list and choose one option without leaving the field. [export { Combobox } (src/components/Combobox.tsx)]
+- **DateRangePicker** (`#section=components&item=date-range-picker&view=stage`) — Pick a start and end date on a keyboard-accessible calendar. [export { DateRangePicker } (src/components/DateRangePicker.tsx)]
+- **FileDropzone** (`#section=components&item=file-dropzone&view=stage`) — Drop or browse for a local file, check its type and size, then clear or replace it. [export { FileDropzone } (src/components/FileDropzone.tsx)]
+- **PinInput** (`#section=components&item=pin-input&view=stage`) — Enter or paste a verification code into a single field with separate digits. [export { PinInput } (src/components/PinInput.tsx)]
+- **Breadcrumbs** (`#section=components&item=breadcrumbs&view=stage`) — Navigate a path with the middle folders collapsed into a menu. [export { Breadcrumbs } (src/components/Breadcrumbs.tsx)]
+- **ColorPicker** (`#section=components&item=color-picker&view=stage`) — Choose a hue, adjust saturation and brightness, or enter a hexadecimal color. [export { ColorPicker } (src/components/ColorPicker.tsx)]
+- **RangeSlider** (`#section=components&item=range-slider&view=stage`) — Set lower and upper bounds over a distribution. [export { RangeSlider } (src/components/RangeSlider.tsx)]
+- **Dialog** (`#section=components&item=dialog&view=stage`) — Open a modal with a title, arbitrary content and focus return on close. [export { Dialog } (src/components/Dialog.tsx)]
+- **ImageCropper** (`#section=components&item=image-cropper&view=stage`) — Crop a square image with pan and zoom. Read the result in source pixels. [export { ImageCropper } (src/components/ImageCropper.tsx)]
+- **TimeRange** (`#section=components&item=time-range&view=stage`) — Set a start and end time and see the duration across midnight. [export { TimeRange } (src/components/TimeRange.tsx)]
+- **FileTree** (`#section=components&item=file-tree&view=stage`) — Browse folders and select a file from a keyboard-accessible tree. [export { FileTree } (src/components/FileTree.tsx)]
+- **MultiSelect** (`#section=components&item=multi-select&view=stage`) — Filter a list and check multiple options without losing hidden selections. [export { MultiSelect } (src/components/MultiSelect.tsx)]
+- **SplitPane** (`#section=components&item=split-pane&view=stage`) — Resize two adjacent views by dragging the divider or using the keyboard. [export { SplitPane } (src/components/SplitPane.tsx)]
+- **PasswordField** (`#section=components&item=password-field&view=stage`) — Reveal a password while editing. Leaving the field masks it again. [export { PasswordField } (src/components/PasswordField.tsx)]
+- **CodeBlock** (`#section=components&item=code-block&view=stage`) — Read and copy plain code with its original spacing and line breaks. [export { CodeBlock } (src/components/CodeBlock.tsx)]
+- **Rating** (`#section=components&item=rating&view=stage`) — Choose one to five stars with a pointer or arrow keys. [export { Rating } (src/components/Rating.tsx)]
+- **CopyButton** (`#section=components&item=copy-button&view=stage`) — Copy plain text with confirmation or failure feedback. [export { CopyButton } (src/components/CopyButton.tsx)]
+
+## Screens (3)
+
+- **Agent Run** (`#section=screens&item=agent-run&view=stage`) — One agent run on one page: the prompt, the step plan, the trace waterfall and the approval it is waiting on. [src/screens/AgentRun.tsx]
+- **Approval Inbox** (`#section=screens&item=approval-inbox&view=stage`) — A review queue for agent actions that need a person, sorted by risk, with the pending item opened for a decision. [src/screens/ApprovalInbox.tsx]
+- **Usage Dashboard** (`#section=screens&item=usage-dashboard&view=stage`) — Model usage for one project: spend by model, the daily trend and the budget line the current pace lands on. [src/screens/UsageDashboard.tsx]
+
+## Blocks (3)
+
+- **KPI Board** (`#section=blocks&item=kpi-board&view=stage`) — The top row of a dashboard: three stat cards with rolling numbers and a trend line that follows the selected range. [src/blocks/KpiBoard.tsx]
+- **Mission Timeline** (`#section=blocks&item=mission-timeline&view=stage`) — Every agent on one clock: one lane per agent with the work it ran, the approvals it waits on and handoffs between lanes. [src/blocks/MissionTimeline.tsx]
+- **Agent Overview** (`#section=blocks&item=agent-overview&view=stage`) — One agent dashboard: what it did, what it cost, how fast it answers and when it runs next, in one grid. [src/blocks/AgentOverview.tsx]
+
+## Illustrations (6)
+
+- **Agent Team** (`#section=illustrations&item=agent-team&view=stage`) — A prompt typing itself, then branching into three named agents with their own tool marks. [src/illustrations/AgentTeam.tsx]
+- **Integration Flow** (`#section=illustrations&item=integration-flow&view=stage`) — Five tools connect to the analysis hub along curved paths. [src/illustrations/IntegrationFlow.tsx]
+- **Layer Stack** (`#section=illustrations&item=layer-stack&view=stage`) — Choose a layer to highlight its position in a five-level isometric stack. [src/illustrations/LayerStack.tsx]
+- **Inspect Composer** (`#section=illustrations&item=inspect-composer&view=stage`) — Inspect the three rows of a prompt composer on a measured grid. [src/illustrations/InspectComposer.tsx]
+- **Voice Capture** (`#section=illustrations&item=voice-capture&view=stage`) — A dictation panel with a running timer and a playhead crossing the waveform. [src/illustrations/VoiceCapture.tsx]
+- **Model Wheel** (`#section=illustrations&item=model-wheel&view=stage`) — A wheel for choosing a model by name and specialty. [src/illustrations/ModelWheel.tsx]
+
+## Motion Plates (6)
+
+- **Grid Background** (`#section=motion&item=grid-background&view=stage`) — A fine drafting grid that drifts behind content and fades out toward the edges. [src/motion/GridBackground.tsx]
+- **Number Ticker** (`#section=motion&item=number-ticker&view=stage`) — Odometer digits that roll to their new value on mount and on every target change. [src/motion/NumberTicker.tsx]
+- **Text Reveal** (`#section=motion&item=text-reveal&view=stage`) — A short line resolves from fine dots into solid type. [src/motion/TextReveal.tsx]
+- **Shimmer Loader** (`#section=motion&item=shimmer-loader&view=stage`) — A loading state with a steady label and three lines of shifting dots. [src/motion/ShimmerLoader.tsx]
+- **Tilt Card** (`#section=motion&item=tilt-card&view=stage`) — A printed card tilts toward the pointer and springs back on release. [src/motion/TiltCard.tsx]
+- **Blur Crossfade** (`#section=motion&item=blur-crossfade&view=stage`) — Content swaps through a short blur while the box eases to the size of what comes next. [src/motion/BlurCrossfade.tsx]

@@ -1,6 +1,6 @@
 # eazy-ui
 
-[English](README.md) · 简体中文 · [在线预览 Studio](https://eazy-ui.clerix33.workers.dev)
+[English](README.md) · 简体中文 · [在线预览 Studio](https://eazy-ui.clerix33.workers.dev) · [llms.txt](https://eazy-ui.clerix33.workers.dev/llms.txt)
 
 面向 AI 产品的开源 React 组件 Studio 与源码参考库。内置冷石墨深色与冷白浅色双主题设计变量、六态交互舞台（Stage）与规格检查器（Spec），并通过静态契约与真实 Chrome 自动化套件验证视觉、无障碍与交互行为。
 
