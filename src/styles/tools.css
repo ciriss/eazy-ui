@@ -1,0 +1,103 @@
+.copy-trigger { min-height: 36px; }
+.copy-trigger[data-state="hover"] { background: var(--bg-hover); }
+.copy-trigger[aria-busy] { opacity: 0.6; }
+
+.ratio-picker > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(55px, 100%), 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+.ratio-picker label {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 11px 1px 9px;
+  font: 450 var(--t-meta)/1.4 var(--font-mono);
+  color: var(--ink-3);
+  border-radius: var(--r-sm);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.ratio-picker label span { display: grid; height: 24px; place-items: center; }
+.ratio-picker i { border: 1.5px solid currentColor; border-radius: 3px; }
+.ratio-picker label:has(:checked) {
+  color: var(--accent-ink);
+  background: var(--accent-tint);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.ratio-picker label:has(:checked) i { background: var(--accent-tint); }
+.ratio-picker:not(:disabled) label:is(:hover, [data-forced-state="hover"]) { background-color: var(--bg-hover); }
+.ratio-picker:not(:disabled) label:is(:active, [data-forced-state="active"]) { box-shadow: var(--rim-sunken); }
+.ratio-picker label:is(:has(:focus-visible), [data-forced-state="focus-visible"]),
+.gradient-stops label:has(:focus-visible) {
+  outline: 2px solid var(--focus-ink);
+  outline-offset: 3px;
+}
+.ratio-picker:disabled label { cursor: default; }
+.focal-point .control-plane { aspect-ratio: auto; overflow: clip; }
+.focal-point img { width: 100%; height: auto; display: block; }
+.focal-cross { position: absolute; pointer-events: none; }
+.focal-cross::before, .focal-cross::after {
+  content: "";
+  position: absolute;
+  background: var(--ink-on-media);
+  opacity: 0.7;
+  translate: -50% -50%;
+}
+.focal-cross::before { width: 200vw; height: 1px; }
+.focal-cross::after { height: 200vh; width: 1px; }
+.focal-point .plane-pin { width: 26px; height: 26px; box-shadow: 0 0 0 4px var(--media-scrim); }
+.gradient-sample {
+  aspect-ratio: 2;
+  border-radius: var(--r-md);
+  box-shadow: var(--rim-top);
+}
+.gradient-stops { margin-top: 12px; display: flex; align-items: center; gap: 5px; }
+.gradient-stops label { position: relative; flex: 1; height: 36px; border-radius: var(--r-xs); box-shadow: inset 0 0 0 1px var(--line); }
+.gradient-stops input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.gradient-stops button { min-width: 36px; min-height: 36px; }
+@media (pointer: coarse) {
+  .gradient-stops label, .gradient-stops button { min-height: 44px; }
+}
+.palette-tool img { display: block; width: 100%; aspect-ratio: 1.8; object-fit: cover; border-radius: var(--r-md) var(--r-md) 0 0; }
+.palette-tool > [role="group"] button {
+  min-width: 0;
+  flex: 1;
+  height: 58px;
+  display: grid;
+  place-content: center;
+  color: var(--ink-on-media);
+  transition: flex-grow var(--dur-base) var(--ease-out);
+}
+.palette-tool > [role="group"] button svg { mix-blend-mode: difference; }
+.palette-tool > [role="group"] button:first-child { border-bottom-left-radius: var(--r-md); }
+.palette-tool > [role="group"] button:last-child { border-bottom-right-radius: var(--r-md); }
+.palette-tool > [role="group"] button[aria-pressed="true"] { flex-grow: 1.35; }
+.sketch-surface {
+  touch-action: none;
+  cursor: crosshair;
+  border-radius: var(--r-md);
+  color: var(--accent-ink);
+}
+.sketch-surface svg {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+  background: radial-gradient(circle, var(--line-strong) 0.7px, transparent 1px) center / 12px 12px;
+}
+.sketch-surface[aria-disabled] { cursor: default; }
+.sketch-surface:not([aria-disabled]):is(:hover, [data-forced-state="hover"]) {
+  box-shadow: inset 0 0 0 1px var(--ink-4);
+  background: var(--bg-surface);
+}
+.sketch-surface:not([aria-disabled]):is(:active, [data-forced-state="active"]) {
+  box-shadow: var(--rim-sunken), inset 0 0 0 1px var(--accent);
+}
+.sketch-surface:not(:focus-visible, [data-forced-state="focus-visible"]) circle { display: none; }
+.sketch-pad button { min-height: 36px; min-width: 36px; }
+@media (pointer: coarse) {
+  .sketch-pad button, .gradient-stops button, .copy-trigger { min-height: 44px; min-width: 44px; }
+  .gradient-stops label { height: 44px; }
+}

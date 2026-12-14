@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-*/
+.out/
+*.log
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Verification outputs (large, reproducible)
+artifacts/
+.pnpm-store/

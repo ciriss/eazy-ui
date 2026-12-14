@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1140" viewBox="0 0 900 570">
+  <defs>
+    <radialGradient id="sun" cx="16%" cy="20%" r="80%">
+      <stop stop-color="white"/>
+      <stop offset=".31" stop-color="gainsboro"/>
+      <stop offset=".55" stop-color="darkgray"/>
+      <stop offset=".76" stop-color="dimgray"/>
+      <stop offset=".91" stop-color="black"/>
+      <stop offset="1" stop-color="black"/>
+    </radialGradient>
+    <radialGradient id="rim">
+      <stop offset=".91" stop-color="black" stop-opacity="0"/>
+      <stop offset=".982" stop-color="gray" stop-opacity=".48"/>
+      <stop offset="1" stop-color="white" stop-opacity=".86"/>
+    </radialGradient>
+    <linearGradient id="rock" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="white"/><stop offset=".48" stop-color="silver"/>
+      <stop offset=".8" stop-color="gray"/><stop offset="1" stop-color="gainsboro"/>
+    </linearGradient>
+    <clipPath id="globe"><circle r="158"/></clipPath>
+    <clipPath id="near"><rect x="-430" y="0" width="860" height="138"/></clipPath>
+    <g id="plane" transform="scale(1 .208)" fill="none" stroke="url(#rock)">
+      <circle r="228" stroke-width="57" opacity=".17"/>
+      <circle r="256" stroke-width="5" opacity=".37"/>
+      <circle r="279" stroke-width="25" opacity=".38"/>
+      <circle r="296" stroke-width="4" opacity=".9"/>
+      <circle r="312" stroke-width="24" opacity=".7"/>
+      <circle r="335" stroke-width="19"/>
+      <circle r="367" stroke-width="29" opacity=".65"/>
+      <circle r="391" stroke-width="10" opacity=".93"/>
+      <circle r="418" stroke-width="3" opacity=".41"/>
+    </g>
+  </defs>
+  <g transform="translate(449 287) rotate(-23)">
+    <use href="#plane"/>
+    <path d="M75-85L226-84L298-16L78-29" opacity=".69"/>
+    <circle r="158" fill="url(#sun)"/>
+    <g fill="none" clip-path="url(#globe)">
+      <g stroke="black">
+        <path d="M-166-114Q0-61 166-114M-170-53Q0-4 170-53M-170 99Q0 154 170 99" stroke-width="10" opacity=".16"/>
+        <path d="M-164-81Q0-27 164-81M-164 23Q0 77 164 23" stroke-width="3" opacity=".29"/>
+        <path d="M-177 15Q0 57 177 15" stroke-width="20" opacity=".6"/>
+        <path d="M-173-3Q0 41 173-3" stroke-width="3" opacity=".64"/>
+      </g>
+      <path d="M-155-100Q0-45 155-100M-160-21Q0 20 160-21M-167 84Q0 135 167 84" opacity=".1" stroke="white" stroke-width="6"/>
+    </g>
+    <circle r="158" fill="url(#rim)"/>
+    <use href="#plane" clip-path="url(#near)"/>
+  </g>
+  <g fill="url(#sun)">
+    <circle cx="181" cy="128" r="13"/>
+    <circle cx="752" cy="428" r="24"/>
+  </g>
+  <path d="M115 189h4m93 276h5m21-367h3m84-35h4m244 406h5m63 33h3M802 325h4M674 102h5M94 295h3m419-230h3" stroke="white" stroke-width="4"/>
+</svg>

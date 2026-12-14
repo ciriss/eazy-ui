@@ -1,0 +1,73 @@
+.study-frame {
+  container: study / inline-size;
+  background: var(--bg-sunken);
+}
+.diagram {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  background: var(--bg-sunken);
+}
+.diagram::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--line-strong) 0.8px, transparent 1px) center / 14px 14px;
+  mask-image: radial-gradient(ellipse, black, transparent 84%);
+}
+.diagram:focus-visible {
+  outline: 2px solid var(--focus-ink);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+.diagram .paper {
+  filter: drop-shadow(0 10px 12px color-mix(in srgb, var(--shadow-color) 20%, transparent));
+}
+.diagram[data-library-item="inspect-composer"]::before {
+  background: linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 4.2cqw 4.2cqw;
+}
+
+.motion-study {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 30%, var(--bg-stage), var(--bg-sunken));
+  color: var(--ink-1);
+}
+
+.gb-mask {
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(ellipse 64% 79%, black 22%, transparent 85%);
+}
+.gb-field {
+  position: absolute;
+  inset: -192px -192px -96px;
+  background:
+    radial-gradient(circle at 2px 2px, var(--accent-ink) 1.4px, transparent 2px) -1.5px -1.5px / 96px 96px,
+    linear-gradient(to right, var(--line-strong) 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(var(--line-strong) 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+.gb-field:not([data-still]) { animation: grid-drift 60s linear infinite; }
+@keyframes grid-drift {
+  to { transform: translate(192px, 96px); }
+}
+.gb-lens {
+  width: 16cqw;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg-panel) 84%, transparent);
+  box-shadow: var(--rim-full), var(--shadow-3), 0 0 0 0.8cqw var(--bevel-soft);
+  backdrop-filter: blur(8px);
+}
+.gb-lens img { width: 100%; border-radius: inherit; }

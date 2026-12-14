@@ -1,0 +1,27 @@
+// token-lint-allow: decorative SVG illustration palette
+// Inks from the studio cover. Used only inside the artwork, never as UI roles.
+export const INK = {
+  night: '#061030', shadow: '#0a1951', marine: '#0e2471', lapis: '#1832bd',
+  cobalt: '#244dff', azure: '#3c89ff', mist: '#839aff', frost: '#bcdbff',
+  edge: '#d3eeff', snow: '#f6fbff',
+} as const;
+
+const GLASS = [INK.marine, INK.lapis, INK.cobalt, INK.azure, INK.frost, INK.snow];
+
+export function ramp(ctx: CanvasRenderingContext2D, x: number, y: number, x2: number, y2: number,
+  colors: readonly string[] = GLASS) {
+  const gradient = ctx.createLinearGradient(x, y, x2, y2);
+  colors.forEach((color, i) => gradient.addColorStop(i / (colors.length - 1), color));
+  return gradient;
+}
+
+// Ordered ranks for staggered samples in local surface coordinates.
+export function threshold(x: number, y: number) {
+  let index = 0;
+  for (let bit = 0; bit < 3; bit++) {
+    index = index * 4 + (y & 1) + ((x ^ y) & 1) * 2;
+    x >>= 1;
+    y >>= 1;
+  }
+  return (index + 0.5) / 64;
+}

@@ -1,0 +1,58 @@
+{
+  "name": "eazy-ui",
+  "private": true,
+  "version": "0.4.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Open-source React component studio for AI products with dual-theme tokens and automated Chrome verification.",
+  "keywords": [
+    "react",
+    "ai-ui",
+    "agent-ui",
+    "component-studio",
+    "design-system",
+    "tailwindcss",
+    "accessibility"
+  ],
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check": "tsc -b && node scripts/check-contract.mjs && vitest run",
+    "verify:visual": "node scripts/verify-visual.mjs",
+    "verify:interactions": "node scripts/verify-interactions.mjs",
+    "verify:hit-targets": "node scripts/verify-hit-targets.mjs",
+    "verify:performance": "node scripts/verify-performance.mjs",
+    "verify:safari": "node scripts/verify-safari.mjs",
+    "verify": "npm run check && npm run build && npm run verify:visual && npm run verify:interactions && npm run verify:hit-targets && npm run verify:performance",
+    "ci": "npm run verify"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "motion": "^12.6.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.15",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "axe-core": "4.14.1",
+    "jsdom": "^31.0.1",
+    "playwright-core": "^1.65.2",
+    "tailwindcss": "^4.0.15",
+    "typescript": "~5.7.3",
+    "vite": "^6.2.2",
+    "vitest": "^5.1.2"
+  }
+}

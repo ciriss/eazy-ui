@@ -1,0 +1,149 @@
+.export-emblem {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: var(--r-md);
+  box-shadow: var(--rim-full), var(--shadow-1);
+  color: var(--ink-on-media);
+  background: var(--sky-night) url('../assets/export.webp') center / cover;
+}
+
+.recovery-icon {
+  color: var(--accent-ink);
+  background: var(--accent-tint);
+}
+
+.recovery-icon[data-tone="qa-blocked"], .recovery-icon[data-tone="offline"] {
+  color: var(--warning-ink);
+  background: var(--warning-soft);
+}
+
+.recovery-icon[data-tone="render-failed"] {
+  color: var(--danger-ink);
+  background: var(--danger-soft);
+}
+
+.prompt-shell {
+  container-type: inline-size;
+  background: linear-gradient(128deg, var(--accent-tint), transparent 42%, var(--line-soft)), var(--bg-surface);
+}
+
+.camera-field {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--bg-media);
+}
+
+.camera-field span {
+  position: absolute;
+  inset: 5%;
+  border: 1px solid color-mix(in srgb, var(--ink-on-media) 62%, transparent);
+  box-shadow: 0 0 0 320px var(--media-scrim);
+  transition: inset var(--dur-slow) var(--ease-spring);
+}
+
+.camera-field span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--line), var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line), var(--line) 1px, transparent 1px);
+  background-size: calc(100% / 3) calc(100% / 3);
+}
+.camera-field[data-framing="close"] span { inset: 18%; }
+.camera-field[data-framing="square"] span { inset-inline: 24.7%; }
+.camera-field[data-framing="portrait"] span { inset-inline: 35.76%; }
+.camera-study [role="radio"] { padding-inline: 4px; }
+
+.track-panel { container-type: inline-size; }
+
+.track-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  color: var(--ink-on-media);
+  background: var(--sky-night) url('../assets/pulse.webp') center / cover;
+  box-shadow: var(--rim-full), var(--shadow-1);
+}
+
+.track-art::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  background: var(--media-scrim);
+  border-radius: 50%;
+  box-shadow: var(--rim-full);
+  backdrop-filter: blur(7px);
+  transition: scale var(--dur-base) var(--ease-spring);
+}
+
+.track-art:hover::before, .track-art[aria-pressed="true"]::before { scale: 1.15; }
+.track-art svg { position: relative; }
+
+.track-wave {
+  background:
+    linear-gradient(100deg, var(--accent-tint), transparent 56%),
+    var(--bg-sunken);
+  box-shadow: var(--rim-sunken);
+}
+
+@container (max-width: 400px) {
+  .prompt-shell .prompt-shortcut { display: none; }
+  .track-art { width: 46px; height: 46px; border-radius: var(--r-sm); }
+  .track-art::before { inset: 8px; }
+  .track-wave { gap: 2px; }
+}
+
+@container (max-width: 300px) {
+  .track-panel p { font-size: var(--t-meta); }
+  .track-level { display: none; }
+  .track-panel p + p { font-size: var(--t-micro); }
+  .track-wave { gap: 1px; }
+}
+
+.compose-workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.4fr);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(12px, 1.6vw, 24px);
+  gap: 20px;
+}
+.compose-chat { min-height: 0; }
+
+.compose-editor {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.compose-editor > div { width: 100%; max-width: 620px; }
+.compose-scrubber .filmstrip-details { padding: 8px 12px; }
+.compose-scrubber .filmstrip-details > :first-child { display: none; }
+.compose-scrubber .filmstrip-chapters { display: flex; gap: 6px; }
+.compose-scrubber .filmstrip-chapters > button { justify-content: center; margin: 0; }
+.compose-scrubber { container-type: inline-size; }
+.filmstrip-loupe { --loupe-width: 116px; width: var(--loupe-width); top: -54px; }
+.compose-portrait .filmstrip-loupe { --loupe-width: 58px; top: -88px; }
+.compose-portrait .filmstrip-loupe-image { aspect-ratio: 9 / 16; }
+@container (max-width: 490px) {
+  .compose-scrubber .chapter-time { display: none; }
+}
+@media (max-width: 1060px) {
+  .compose-workspace { display: flex; flex-direction: column; align-items: center; }
+  .compose-editor { order: -1; flex: none; width: 100%; }
+  .compose-chat { width: 100%; max-width: 620px; flex: none; height: min(60dvh, 550px); }
+}
