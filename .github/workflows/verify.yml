@@ -1,0 +1,43 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.9.1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Contract checks + typecheck + unit tests
+        run: pnpm run check
+
+      - name: Production build
+        run: pnpm run build
+
+      - name: Real-Chrome visual verification (1440x900 / 375x812)
+        run: pnpm run verify:visual
+
+      - name: Real-Chrome interaction verification
+        run: pnpm run verify:interactions
+
+      - name: Mobile hit-target verification (WCAG 2.5.8)
+        run: pnpm run verify:hit-targets
+
+      - name: Bundle size & route lazy-loading verification
+        run: pnpm run verify:performance
