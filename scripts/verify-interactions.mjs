@@ -774,6 +774,7 @@ try {
     `Tap at 75% right, 40% down produced [${coords}]`);
   await phone.goto(`${server.origin}/#section=components&item=depth-gallery&view=stage`);
   const strip = phone.getByRole('listbox', { name: 'Twilight studies' });
+  await strip.waitFor();
   const area = await strip.boundingBox();
   const point = fraction => ({ x: area.x + area.width * fraction, y: area.y + area.height * 0.45 });
   // Start on the image to exercise implicit touch capture transferring to the list.
@@ -785,7 +786,9 @@ try {
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   const activeImage = () => strip.getByRole('option', { selected: true }).getAttribute('aria-label');
   const afterSwipe = await activeImage();
-  await phone.touchscreen.tap(point(0.28).x, point(0.28).y);
+  // Wait past Chromium's 300ms double-tap gesture window before tapping nearby on Linux Aura.
+  await phone.waitForTimeout(360);
+  await phone.touchscreen.tap(point(0.24).x, point(0.24).y);
   record('depth-gallery:touch', afterSwipe === 'Fjord' && await activeImage() === 'Afterglow',
     'A swipe moves one image, tapping its neighbor returns to the previous selection');
 
@@ -838,10 +841,12 @@ try {
   await phone.getByLabel('Zoom', { exact: true }).press('End');
   const startX = Number(await left.inputValue());
   await dragAcross(phone.locator('.crop-window'), 50);
-  await touch.detach();
+  const saveButton = phone.getByRole('button', { name: 'Save PNG' });
+  await saveButton.scrollIntoViewIfNeeded();
+  await phone.waitForTimeout(360);
   const [download] = await Promise.all([
     phone.waitForEvent('download'),
-    phone.getByRole('button', { name: 'Save PNG' }).tap(),
+    saveButton.tap(),
   ]);
   const png = fs.readFileSync(await download.path()).toString('base64');
   const sameCrop = await phone.locator('.crop-window img').evaluate(async (source, data) => {
@@ -903,6 +908,7 @@ try {
     record(`${id}:touch-readout`, Boolean(first) && first !== before && tapped === first && restored === before,
       `Home="${first}", first tap="${tapped}", blur="${restored}"`);
   }
+  await touch.detach();
   await phone.close();
 
   record(
