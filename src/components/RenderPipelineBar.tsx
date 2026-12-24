@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { motion } from 'motion/react';
-import { ArrowCounterClockwise, Check, Pause, Play, WarningCircle } from '@phosphor-icons/react';
+import { ArrowCounterClockwise, Check, Pause, Play, Warning } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
 
@@ -164,7 +164,7 @@ export function RenderPipelineBar({
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3.5 pb-3 sm:flex-nowrap">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {resolvedStatus === 'failed' ? (
-            <WarningCircle size={15} weight="bold" className="shrink-0 text-[var(--danger-ink)]" />
+            <Warning size={15} weight="bold" className="shrink-0 text-[var(--danger-ink)]" />
           ) : resolvedStatus === 'ready' ? (
             <span className="flex size-5 shrink-0 items-center justify-center rounded-[5px] bg-[var(--success-soft)] text-[var(--success-ink)]">
               <Check size={10} weight="bold" />
@@ -233,10 +233,10 @@ export function RenderPipelineBar({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(pct)}
-          className="well relative h-3 w-full overflow-hidden rounded-full"
+          className="well relative h-3 w-full overflow-hidden rounded-[3px]"
         >
           <div
-            className={`progress-value relative h-full overflow-hidden rounded-full ${isLoading ? 'skeleton-sweep' : ''}`}
+            className={`progress-value relative h-full overflow-hidden rounded-[3px] ${isLoading ? 'skeleton-sweep' : ''}`}
             style={{
               width: `${pct.toFixed(2)}%`,
               background:

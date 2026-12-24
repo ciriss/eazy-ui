@@ -9,10 +9,10 @@ import { useForcedState } from '../context/ForcedStateContext';
 import {
   CaretDown,
   Check,
-  CheckCircle,
   ClipboardText,
-  WarningCircle,
+  Warning,
   Wrench,
+  X,
 } from '@phosphor-icons/react';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
 import { PixelRing } from './Spinner';
@@ -368,12 +368,12 @@ export function ToolCallCard({
             </>
           ) : effectiveStatus === 'success' ? (
             <>
-              <CheckCircle size={12} weight="fill" className="text-[var(--success-ink)]" />
+              <Check size={12} weight="bold" className="text-[var(--success-ink)]" />
               <span className="text-[var(--ink-3)]">{formatDuration(displayDuration)}</span>
             </>
           ) : (
             <>
-              <WarningCircle size={12} weight="fill" className="text-[var(--danger-ink)]" />
+              <X size={12} weight="bold" className="text-[var(--danger-ink)]" />
               <span className="text-[var(--danger-ink)]">Failed</span>
             </>
           )}
@@ -431,7 +431,7 @@ export function ToolCallCard({
             {effectiveStatus === 'error' ? (
               <div className="rounded-[var(--r-sm)] bg-[var(--danger-soft)] px-2.5 py-2">
                 <div className="flex items-start gap-2">
-                  <WarningCircle
+                  <Warning
                     size={13}
                     weight="fill"
                     className="mt-0.5 shrink-0 text-[var(--danger-ink)]"
@@ -448,7 +448,7 @@ export function ToolCallCard({
                     disabled={isDisabled}
                     className="btn focus-ring mt-2 !h-7 !gap-1.5 !px-2 !text-[length:var(--t-micro)]"
                   >
-                    <WarningCircle size={11} weight="bold" aria-hidden="true" />
+                    <Warning size={11} weight="bold" aria-hidden="true" />
                     Retry call
                   </button>
                 ) : null}

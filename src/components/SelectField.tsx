@@ -6,7 +6,7 @@ import {
   type SelectHTMLAttributes,
 } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
-import { CaretDown, WarningCircle } from '@phosphor-icons/react';
+import { CaretDown, Warning } from '@phosphor-icons/react';
 import { PixelRing } from './Spinner';
 import type { Option } from '../types/option';
 
@@ -123,7 +123,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(
               error ? 'text-[var(--danger-ink)]' : 'text-[var(--ink-3)]'
             }`}
           >
-            {error ? <WarningCircle size={13} aria-hidden="true" /> : null}
+            {error ? <Warning size={13} aria-hidden="true" /> : null}
             {error ?? description}
           </p>
         ) : null}

@@ -11,7 +11,6 @@ import { useForcedState } from '../context/ForcedStateContext';
 import { motion } from 'motion/react';
 import {
   Check,
-  CheckCircle,
   Clock,
   ShieldCheck,
   ShieldWarning,
@@ -530,7 +529,7 @@ export function ApprovalCard({
               color: isApproved ? 'var(--success-ink)' : 'var(--danger-ink)',
             }}
           >
-            {isApproved ? <CheckCircle size={17} weight="fill" /> : <X size={15} weight="bold" />}
+            {isApproved ? <Check size={17} weight="bold" /> : <X size={15} weight="bold" />}
           </span>
           <div className="min-w-0 flex-1">
             <p id={titleId} className="m-0 [overflow-wrap:anywhere] text-[length:var(--t-small)] font-medium text-[var(--ink-1)]">

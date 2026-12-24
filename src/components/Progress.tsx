@@ -77,7 +77,7 @@ export function ProgressBar({
         aria-valuemax={isIndeterminate ? undefined : safeMax}
         aria-valuenow={isIndeterminate ? undefined : Math.min(safeMax, Math.max(0, value))}
         aria-busy={isIndeterminate || undefined}
-        className={`well relative h-2 overflow-hidden rounded-full transition-[transform,box-shadow] duration-200 ease-out ${
+        className={`well relative h-2 overflow-hidden rounded-[3px] transition-[transform,box-shadow] duration-200 ease-out ${
           forcedState === 'hover'
             ? 'shadow-[var(--rim-sunken),0_0_0_1px_var(--line-strong)]'
             : forcedState === 'focus-visible'
@@ -87,12 +87,12 @@ export function ProgressBar({
       >
         {isIndeterminate ? (
           <div
-            className="progress-indeterminate progress-value relative h-full overflow-hidden rounded-full"
+            className="progress-indeterminate progress-value relative h-full overflow-hidden rounded-[3px]"
             style={{ backgroundColor: color }}
           />
         ) : (
           <motion.div
-            className="progress-value relative h-full overflow-hidden rounded-full"
+            className="progress-value relative h-full overflow-hidden rounded-[3px]"
             initial={false}
             animate={{ width: `${percentage}%` }}
             transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 410, damping: 34 }}

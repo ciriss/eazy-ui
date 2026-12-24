@@ -7,7 +7,7 @@ import {
   CaretRight,
   Check,
   Copy,
-  WarningCircle,
+  Warning,
   SpeakerHigh,
   ThumbsDown,
   ThumbsUp,
@@ -104,7 +104,7 @@ export function MessageActions({
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const copied = copyState === 'copied';
   const copyLabel = copyState === 'failed' ? 'Retry copy' : copied ? 'Copied' : 'Copy message';
-  const CopyGlyph = copyState === 'failed' ? WarningCircle : copied ? Check : Copy;
+  const CopyGlyph = copyState === 'failed' ? Warning : copied ? Check : Copy;
   const [spinOnce, setSpinOnce] = useState(false);
   const [vote, setVote] = useState<'up' | 'down' | null>(null);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
@@ -320,7 +320,7 @@ export function MessageActions({
             {EQ_HEIGHTS.slice(0, 3).map((height, index) => (
               <span
                 key={index}
-                className="w-[2px] rounded-full bg-[var(--accent-ink)]"
+                className="w-[2px] rounded-[1px] bg-[var(--accent-ink)]"
                 style={{ height: `${height}px` }}
               />
             ))}
@@ -456,7 +456,7 @@ export function MessageActions({
                     {EQ_HEIGHTS.map((height, index) => (
                       <motion.span
                         key={index}
-                        className="block w-[2px] rounded-full bg-[var(--accent-ink)]"
+                        className="block w-[2px] rounded-[1px] bg-[var(--accent-ink)]"
                         initial={{ height }}
                         animate={
                           reducedMotion

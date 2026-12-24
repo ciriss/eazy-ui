@@ -5,7 +5,7 @@ import {
   CaretDown,
   FilmSlate,
   ShieldWarning,
-  WarningCircle,
+  Warning,
   WifiSlash,
 } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
@@ -67,7 +67,7 @@ const TONE_ICONS = {
   empty: FilmSlate,
   offline: WifiSlash,
   'qa-blocked': ShieldWarning,
-  'render-failed': WarningCircle,
+  'render-failed': Warning,
 };
 
 export function RecoveryState({

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  CheckCircle,
+  Check,
   Clock,
-  XCircle,
+  X,
 } from '@phosphor-icons/react';
 import {
   ApprovalCard,
@@ -387,16 +387,16 @@ export function ApprovalInbox({ className = '' }: { className?: string }) {
                       <span className="mt-0.5 shrink-0">
                         {isResolved ? (
                           request.status === 'approved' ? (
-                            <CheckCircle
+                            <Check
                               size={15}
-                              weight="fill"
+                              weight="bold"
                               aria-label="Approved"
                               className="text-[var(--success-ink)]"
                             />
                           ) : (
-                            <XCircle
+                            <X
                               size={15}
-                              weight="fill"
+                              weight="bold"
                               aria-label="Denied"
                               className="text-[var(--danger-ink)]"
                             />

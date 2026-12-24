@@ -540,7 +540,7 @@ export function SourceMap({
                       {isLit && (
                         <span
                           aria-hidden="true"
-                          className="absolute inset-y-1.5 left-0 w-[2px] rounded-full bg-[var(--accent)]"
+                          className="absolute inset-y-1.5 left-0 w-[2px] rounded-[1px] bg-[var(--accent)]"
                         />
                       )}
                       <span className="flex items-baseline justify-between gap-2">

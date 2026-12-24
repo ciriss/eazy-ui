@@ -95,8 +95,8 @@ export function TasteDnaCard({
 
   const swatchRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const copyTimerRef = useRef<number | null>(null);
-  const beadRef = useRef<SVGCircleElement | null>(null);
-  const haloRef = useRef<SVGCircleElement | null>(null);
+  const beadRef = useRef<SVGRectElement | null>(null);
+  const haloRef = useRef<SVGRectElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const engagedRef = useRef(false);
   const curveRef = useRef<[number, number, number, number]>(profile.motionCurve);
@@ -142,13 +142,13 @@ export function TasteDnaCard({
       const bead = beadRef.current;
       const halo = haloRef.current;
       if (bead) {
-        bead.setAttribute('cx', cx.toFixed(2));
-        bead.setAttribute('cy', cy.toFixed(2));
+        bead.setAttribute('x', (cx - 2.6).toFixed(2));
+        bead.setAttribute('y', (cy - 2.6).toFixed(2));
         bead.setAttribute('opacity', opacity.toFixed(3));
       }
       if (halo) {
-        halo.setAttribute('cx', cx.toFixed(2));
-        halo.setAttribute('cy', cy.toFixed(2));
+        halo.setAttribute('x', (cx - 5.2).toFixed(2));
+        halo.setAttribute('y', (cy - 5.2).toFixed(2));
         halo.setAttribute('opacity', (opacity * 0.28).toFixed(3));
       }
     };
@@ -450,21 +450,25 @@ export function TasteDnaCard({
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
-                <circle cx="8" cy="38" r="2" fill="var(--ink-3)" />
-                <circle cx="84" cy="12" r="2.2" fill="var(--accent)" />
-                <circle
+                <rect x="6" y="36" width="4" height="4" rx="1" fill="var(--ink-3)" />
+                <rect x="81.8" y="9.8" width="4.4" height="4.4" rx="1" fill="var(--accent)" />
+                <rect
                   ref={haloRef}
-                  cx="8"
-                  cy="38"
-                  r="5.2"
+                  x="2.8"
+                  y="32.8"
+                  width="10.4"
+                  height="10.4"
+                  rx="1.6"
                   fill="var(--accent)"
                   opacity="0"
                 />
-                <circle
+                <rect
                   ref={beadRef}
-                  cx="8"
-                  cy="38"
-                  r="2.6"
+                  x="5.4"
+                  y="35.4"
+                  width="5.2"
+                  height="5.2"
+                  rx="1.1"
                   fill="var(--accent)"
                   stroke="var(--bg-sunken)"
                   strokeWidth="0.9"

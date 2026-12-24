@@ -75,7 +75,7 @@ export function SelectList({ label, items, value, onChange, empty }: SelectListP
             } ${item.disabled ? 'cursor-not-allowed opacity-45' : ''}`}
           >
             {selected ? (
-              <span aria-hidden="true" className="absolute inset-y-2 left-0 w-[2px] rounded-full bg-[var(--accent)]" />
+              <span aria-hidden="true" className="absolute inset-y-2 left-0 w-[2px] rounded-[1px] bg-[var(--accent)]" />
             ) : null}
             {item.leading ? <span className="mt-0.5 shrink-0">{item.leading}</span> : null}
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">

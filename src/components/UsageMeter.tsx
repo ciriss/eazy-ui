@@ -319,7 +319,7 @@ export function UsageMeter({
       {isLoading ? (
         <div className="mt-4 flex flex-col gap-3" aria-hidden="true">
           <span className="skeleton-sweep block h-[28px] w-[188px] rounded-[5px] bg-[var(--bg-track)]" />
-          <span className="skeleton-sweep block h-[10px] w-full rounded-full bg-[var(--bg-track)]" />
+          <span className="skeleton-sweep block h-[10px] w-full rounded-[3px] bg-[var(--bg-track)]" />
           <span className="skeleton-sweep block h-[30px] w-full rounded-[5px] bg-[var(--bg-track)]" />
         </div>
       ) : (
@@ -403,7 +403,7 @@ export function UsageMeter({
                   if (!busy && pinned === null && used.length) setPinned(0);
                 }}
                 onBlur={() => setPinned(null)}
-                className="usage-track focus-ring flex w-full items-center rounded-full"
+                className="usage-track focus-ring flex w-full items-center rounded-[3px]"
               >
                 {segments.map((entry, index) => {
                   const dimmed = activePartIndex !== null && activePartIndex !== index;
@@ -544,10 +544,10 @@ export function UsageMeter({
                             ? `${formatLimitValue(limit, limit.used)}${limit.unit ? ` ${limit.unit}` : ''}, unlimited`
                             : `${formatLimitValue(limit, limit.used)} of ${formatLimitValue(limit, limit.total ?? 0)}${limit.unit ? ` ${limit.unit}` : ''}`
                         }
-                        className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[var(--bg-track)]"
+                        className="mt-1.5 h-1 w-full overflow-hidden rounded-[2px] bg-[var(--bg-track)]"
                       >
                         <span
-                          className={`fill-grain block h-full rounded-full ${segmentTransition}`}
+                          className={`fill-grain block h-full rounded-[2px] ${segmentTransition}`}
                           style={{
                             width: unlimited ? '100%' : `${limitPercent}%`,
                             backgroundColor: unlimited ? 'transparent' : tone,

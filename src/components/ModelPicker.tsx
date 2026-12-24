@@ -417,7 +417,7 @@ export function ModelPicker({
                   {isSelected && (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute bottom-1.5 left-0 top-1.5 w-[2px] rounded-full bg-[var(--accent)]"
+                      className="pointer-events-none absolute bottom-1.5 left-0 top-1.5 w-[2px] rounded-[1px] bg-[var(--accent)]"
                     />
                   )}
                   <span className="flex min-w-0 flex-1 flex-col">

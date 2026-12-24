@@ -124,7 +124,7 @@ export function Tabs({
                 <motion.span
                   layoutId={`${baseId}-indicator`}
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[var(--accent)]"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 rounded-[1px] bg-[var(--accent)]"
                   transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 540, damping: 38 }}
                 />
               )}

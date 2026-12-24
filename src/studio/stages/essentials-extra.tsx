@@ -196,7 +196,7 @@ function SkeletonDemo({ preview, forcedState }: PreviewProps) {
           <div className="flex flex-col gap-4">
             {rows.map((row) => (
               <div key={row.title} className="flex h-8 items-center gap-3">
-                <Avatar name={row.title} size={32} decorative />
+                <Avatar name={row.title} size={32} shape="square" decorative />
                 <span className="min-w-0 flex-1 truncate text-[length:var(--t-small)] text-[var(--ink-2)]">
                   {row.title}
                 </span>
@@ -208,11 +208,11 @@ function SkeletonDemo({ preview, forcedState }: PreviewProps) {
           <SkeletonLoading label="Loading recent runs" className="flex flex-col gap-4">
             {rows.map((row, index) => (
               <div key={row.title} className="flex h-8 items-center gap-3">
-                <Skeleton width={32} height={32} radius="50%" />
+                <Skeleton width={32} height={32} radius="var(--r-sm)" />
                 <div className="min-w-0 flex-1">
-                  <Skeleton line height={9} width={['74%', '56%', '83%'][index]} />
+                  <Skeleton line height={9} radius={3} width={['74%', '56%', '83%'][index]} />
                 </div>
-                <Skeleton height={20} width={56} />
+                <Skeleton height={20} width={56} radius={4} />
               </div>
             ))}
           </SkeletonLoading>

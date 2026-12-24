@@ -13,7 +13,6 @@ import {
   ArrowDown,
   ArrowUp,
   Check,
-  CheckCircle,
   ListChecks,
   Plus,
   Trash,
@@ -302,7 +301,7 @@ export function AgentPlan({
       </span>
     ) : effectiveStatus === 'done' ? (
       <span className="inline-flex min-w-0 items-center gap-1.5 text-[length:var(--t-meta)] tabular-nums text-[var(--ink-3)]">
-        <CheckCircle size={12} weight="fill" className="text-[var(--success-ink)]" />
+        <Check size={12} weight="bold" className="text-[var(--success-ink)]" />
         <span>{runElapsed ? `Done in ${formatDuration(runElapsed)}` : 'Done'}</span>
       </span>
     ) : null;

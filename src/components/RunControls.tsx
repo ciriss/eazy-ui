@@ -11,7 +11,7 @@ import { PixelRing } from './Spinner';
 import { useForcedState } from '../context/ForcedStateContext';
 import {
   ArrowCounterClockwise,
-  CheckCircle,
+  Check,
   ChatCircle,
   Clock,
   Lock,
@@ -19,7 +19,7 @@ import {
   Play,
   Plus,
   Stop,
-  WarningCircle,
+  Warning,
   X,
 } from '@phosphor-icons/react';
 
@@ -473,7 +473,7 @@ export function RunControls({
             <AnswerBody answer={answer} steers={steers} running={effectiveStatus === 'running'} />
           ) : effectiveStatus === 'error' ? (
             <p className="m-0 flex items-start gap-2 text-[length:var(--t-meta)] leading-[1.6] text-[var(--danger-ink)]">
-              <WarningCircle size={13} weight="fill" className="mt-0.5 shrink-0" aria-hidden="true" />
+              <Warning size={13} weight="fill" className="mt-0.5 shrink-0" aria-hidden="true" />
               <span className="min-w-0">{error ?? 'The run stopped before returning an answer.'}</span>
             </p>
           ) : effectiveStatus === 'running' ? (
@@ -679,9 +679,9 @@ export function RunControls({
                           </span>
                         </span>
                         {checked ? (
-                          <CheckCircle
+                          <Check
                             size={12}
-                            weight="fill"
+                            weight="bold"
                             className="mt-0.5 shrink-0 text-[var(--accent-ink)]"
                             aria-hidden="true"
                           />

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowCounterClockwise, Check, Copy, ImageSquare, PencilSimple, WarningCircle } from '@phosphor-icons/react';
+import { ArrowCounterClockwise, Check, Copy, ImageSquare, PencilSimple, Warning } from '@phosphor-icons/react';
 import { AsciiImage } from '../../components/AsciiImage';
 import { AsciiOrb } from '../../components/AsciiOrb';
 import { AsciiWave } from '../../components/AsciiWave';
@@ -115,7 +115,7 @@ function ImageStage({ preview, forcedState }: StageRendererProps) {
                 catch { setNotice('Copy failed'); }
               }}>
               {notice === 'Copied' ? <Check size={17} aria-hidden="true" /> : notice
-                ? <WarningCircle size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
+                ? <Warning size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
             </button>
             <span className="sr-only" role="status">{notice}</span>
           </div>

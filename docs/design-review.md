@@ -194,6 +194,14 @@
 - **评分与时钟**　[Rating](../src/components/Rating.tsx) 改用五枚机加工方粒，选中后填强调色和网点。读屏名称仍用 `1 star` / `N stars`。[FlipClock](../src/components/FlipClock.tsx) 的冒号改成两枚方粒。
 - **操作与标本**　[UsageMeter](../src/components/UsageMeter.tsx) 的 Add credits 收成与 [TactileButton](../src/components/TactileButton.tsx) 相同的圆角方键。[ApprovalCard](../src/components/ApprovalCard.tsx) 的 Always allow 勾选框收紧圆角。[Dialog](../src/components/Dialog.tsx) 舞台在入口下方补上对话框本体的静态标本，真实弹层仍由 Rename 打开。
 
+## 第六轮　收回仍像通用胶囊的进度轨和圆形状态标
+
+这一轮对照舞台实拍，把还在用胶囊进度轨、圆形完成标和圆形缓动端点的表面收回颗粒与流形。单选、开关、圆形头像、镜片准星和用量环保持原样。
+
+- **进度与用量**　[Progress](../src/components/Progress.tsx)、[RenderPipelineBar](../src/components/RenderPipelineBar.tsx)、[ExportSheet](../src/components/ExportSheet.tsx)、[UsageMeter](../src/components/UsageMeter.tsx) 和 [UsageDashboard](../src/screens/UsageDashboard.tsx) 的线性轨道改成 2–3px 机加工圆角，去掉 `rounded-full` 胶囊端。堆叠用量条两端同样收紧。
+- **状态标**　[AgentTree](../src/components/AgentTree.tsx)、[TraceWaterfall](../src/components/TraceWaterfall.tsx)、[ToolCallCard](../src/components/ToolCallCard.tsx)、[AgentPlan](../src/components/AgentPlan.tsx)、[ApprovalCard](../src/components/ApprovalCard.tsx) 和 [ApprovalInbox](../src/screens/ApprovalInbox.tsx) 的完成/失败改用 Check 与 X，不再套圆形 CheckCircle / XCircle。[InlineAlert](../src/components/InlineAlert.tsx)、表单错误和按钮失败态改用 Warning 三角，不再用圆形感叹号。
+- **曲线与标本**　[TasteDnaCard](../src/components/TasteDnaCard.tsx) 的缓动端点、游标和光晕改成小方粒。Skeleton 舞台的 Recent runs 改用方形头像，占位块跟着收成同样的方角。选中轨和 Tabs 底线改成 1px 方角，不再用胶囊端。
+
 ## 下次评审清单
 
 - [ ] **配色复核**　同一数据、同一主题下，比较入场前后与减少动态效果时的画面。原来用于区分数据的颜色是否保留？重点色覆盖的区域是否扩大？

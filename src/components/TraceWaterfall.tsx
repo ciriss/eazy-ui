@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
-import { CheckCircle, WarningCircle } from '@phosphor-icons/react';
+import { Check, X } from '@phosphor-icons/react';
 import { PixelRing } from './Spinner';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
 import { AgentTree, type TreeAgent } from './AgentTree';
@@ -452,9 +452,9 @@ export function TraceWaterfall({
             {runRunning ? (
               <PixelRing size={10} />
             ) : root.status === 'failed' ? (
-              <WarningCircle size={11} weight="fill" className="text-[var(--danger-ink)]" />
+              <X size={11} weight="bold" className="text-[var(--danger-ink)]" />
             ) : root.status === 'done' && (
-              <CheckCircle size={10} weight="fill" className="text-[var(--success)]" />
+              <Check size={10} weight="bold" className="text-[var(--success)]" />
             )}
             {root.status}
           </span>
@@ -693,7 +693,7 @@ export function TraceWaterfall({
                 {KIND_LABEL[inspected.kind]}
               </span>
               {inspected.status === 'failed' && (
-                <WarningCircle size={11} weight="fill" className="text-[var(--danger)]" />
+                <X size={11} weight="bold" className="text-[var(--danger)]" />
               )}
             </span>
             <span

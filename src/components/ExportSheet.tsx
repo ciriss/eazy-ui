@@ -331,9 +331,9 @@ export function ExportSheet({
                             {exporting && onExportMp4 ? '—' : `${exportPct}%`}
                           </span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-shell)]">
+                        <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[var(--bg-shell)]">
                           <div
-                            className={`progress-value relative h-full overflow-hidden rounded-full bg-[var(--accent)] ${
+                            className={`progress-value relative h-full overflow-hidden rounded-[2px] bg-[var(--accent)] ${
                               exporting && onExportMp4 ? 'skeleton-sweep' : ''
                             }`}
                             style={{

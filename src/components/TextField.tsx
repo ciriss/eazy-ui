@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
-import { WarningCircle, X } from '@phosphor-icons/react';
+import { Warning, X } from '@phosphor-icons/react';
 import { Spinner } from './Spinner';
 
 import { mergeRefs } from '../hooks/useTactilePhysics';
@@ -156,7 +156,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             role="alert"
             className="mt-2 flex items-center gap-1.5 text-[length:var(--t-meta)] text-[var(--danger-ink)] transition-[color,opacity] duration-200"
           >
-            <WarningCircle size={13} aria-hidden="true" />
+            <Warning size={13} aria-hidden="true" />
             {error}
           </p>
         ) : description ? (

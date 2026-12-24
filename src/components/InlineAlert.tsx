@@ -2,11 +2,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ForcedState, useForcedState } from '../context/ForcedStateContext';
 import { motion } from 'motion/react';
 import {
-  CheckCircle,
+  Check,
   Info,
   Warning,
   X,
-  XCircle,
 } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { TactileButton } from './TactileButton';
@@ -45,7 +44,7 @@ export function InlineAlert({
   const isDisabled = forcedState === 'disabled';
   const isLoading = forcedState === 'loading';
   const styles = TONE_STYLES[tone];
-  const Icon = tone === 'success' ? CheckCircle : tone === 'warning' ? Warning : tone === 'danger' ? XCircle : Info;
+  const Icon = tone === 'success' ? Check : tone === 'warning' ? Warning : tone === 'danger' ? X : Info;
 
   const hasTimer = typeof durationMs === 'number' && durationMs > 0 && Boolean(onDismiss);
   const [hoverPaused, setHoverPaused] = useState(false);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, WarningCircle } from '@phosphor-icons/react';
+import { Check, Copy, Warning } from '@phosphor-icons/react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { writeToClipboard } from '../utils/clipboard';
 import { PixelRing } from './Spinner';
@@ -35,7 +35,7 @@ export function CopyButton({ text, label = 'Copy', disabled }: CopyButtonProps) 
       if (request.current === id) setFeedback('failed');
     }
   }
-  const Icon = feedback === 'done' ? Check : feedback === 'failed' ? WarningCircle : Copy;
+  const Icon = feedback === 'done' ? Check : feedback === 'failed' ? Warning : Copy;
   return (
     <button className="btn-quiet focus-ring tactile-press copy-trigger" type="button" aria-label={label}
       data-state={forced} data-forced-state={forced} aria-busy={busy || undefined} disabled={off || busy} onClick={copy}>
