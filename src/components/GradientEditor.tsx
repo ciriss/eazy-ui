@@ -62,7 +62,9 @@ export function GradientEditor({ value, defaultValue = initial, onChange, disabl
       </div>
       <div className="flex items-center gap-3">
         <input aria-label="Gradient angle" type="range" min={0} max={359} value={angle}
-          className="focus-ring h-11 min-w-0 flex-1 accent-[var(--accent)]" onChange={e => commit({ colors, angle: e.target.valueAsNumber })} />
+          className="crop-zoom focus-ring h-11 min-w-0 flex-1"
+          style={{ backgroundSize: `${(angle / 359) * 100}% 4px, 100% 4px` }}
+          onChange={e => commit({ colors, angle: e.target.valueAsNumber })} />
         <output className="min-w-[4ch] text-right font-mono">{angle}°</output>
         <CopyButton text={css} label="Copy CSS" />
       </div>

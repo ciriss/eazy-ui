@@ -50,7 +50,7 @@ export function ColorPicker({ label, value, defaultValue = INITIAL, onChange, di
       aria-disabled={off || undefined} className="control-group color-picker">
       <ControlPlane axes={['Saturation', 'Brightness']} disabled={Boolean(off || loading)} state={forced}
         point={[Math.round(saturation), Math.round(brightness)]} onChange={([s, v]) => change([hue, s, v])}>
-        <div className="absolute inset-0 rounded-[inherit]"
+        <div className="color-field-grain absolute inset-0 rounded-[inherit]"
           style={{ background: `linear-gradient(transparent, black), linear-gradient(to right, white, transparent), ${toHex([hue, 100, 100])}` }} />
       </ControlPlane>
       <input type="range" min={0} max={360} className="hue-strip focus-ring" aria-label="Hue"
@@ -58,7 +58,7 @@ export function ColorPicker({ label, value, defaultValue = INITIAL, onChange, di
         style={{ backgroundImage: `linear-gradient(to right, ${SPECTRUM})` }}
         disabled={off || loading} onChange={e => change([e.currentTarget.valueAsNumber, saturation, brightness])} />
       <label className="field-well flex h-11 min-w-0 items-center gap-2 rounded-[var(--r-sm)] px-3">
-        <span className="size-5 shrink-0 rounded-[var(--r-xs)] shadow-[var(--rim-full)]" style={{ backgroundColor: hex }} />
+        <span className="grain-swatch size-5 shrink-0 rounded-[var(--r-xs)] shadow-[var(--rim-full)]" style={{ backgroundColor: hex }} />
         <span className="text-[var(--ink-3)]">Hex</span>
         <input
           disabled={off || loading}

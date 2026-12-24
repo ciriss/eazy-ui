@@ -351,7 +351,7 @@ export function CommandPalette({
                     }}
                     aria-label="Clear search query"
                     title="Clear search query"
-                    className="tactile-press focus-ring relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 bg-[var(--bg-raised)] text-[var(--ink-3)] shadow-[var(--rim-top)] transition-colors hover:text-[var(--ink-1)]"
+                    className="tactile-press focus-ring relative flex h-6 w-6 shrink-0 items-center justify-center rounded-[var(--r-xs)] pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 bg-[var(--bg-raised)] text-[var(--ink-3)] shadow-[var(--rim-top)] transition-colors hover:text-[var(--ink-1)]"
                   >
                     <X size={11} weight="bold" />
                   </motion.button>

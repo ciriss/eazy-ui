@@ -716,7 +716,7 @@ function StudioShell() {
                           {isCurrent && (
                             <span
                               aria-hidden="true"
-                              className="h-3 w-[2px] shrink-0 rounded-full bg-[var(--accent)]"
+                              className="h-3 w-[2px] shrink-0 rounded-[1px] bg-[var(--accent)]"
                             />
                           )}
                           <span className="truncate">{SECTION_LABELS[sectionId]}</span>

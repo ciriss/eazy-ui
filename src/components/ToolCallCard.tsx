@@ -9,13 +9,13 @@ import { useForcedState } from '../context/ForcedStateContext';
 import {
   CaretDown,
   Check,
-  CheckCircle,
   ClipboardText,
-  SpinnerGap,
-  WarningCircle,
+  Warning,
   Wrench,
+  X,
 } from '@phosphor-icons/react';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
+import { PixelRing } from './Spinner';
 
 import { writeToClipboard } from '../utils/clipboard';
 
@@ -358,22 +358,22 @@ export function ToolCallCard({
         >
           {isLoading ? (
             <>
-              <SpinnerGap size={11} weight="bold" className="animate-spin text-[var(--ink-3)]" />
+              <PixelRing size={11} className="text-[var(--ink-3)]" />
               <span className="text-[var(--ink-3)]">Connecting</span>
             </>
           ) : effectiveStatus === 'running' ? (
             <>
-              <SpinnerGap size={11} weight="bold" className="animate-spin text-[var(--ink-3)]" />
+              <PixelRing size={11} className="text-[var(--ink-3)]" />
               <span className="text-[var(--ink-3)]">{formatDuration(liveElapsed)}</span>
             </>
           ) : effectiveStatus === 'success' ? (
             <>
-              <CheckCircle size={12} weight="fill" className="text-[var(--success-ink)]" />
+              <Check size={12} weight="bold" className="text-[var(--success-ink)]" />
               <span className="text-[var(--ink-3)]">{formatDuration(displayDuration)}</span>
             </>
           ) : (
             <>
-              <WarningCircle size={12} weight="fill" className="text-[var(--danger-ink)]" />
+              <X size={12} weight="bold" className="text-[var(--danger-ink)]" />
               <span className="text-[var(--danger-ink)]">Failed</span>
             </>
           )}
@@ -401,7 +401,7 @@ export function ToolCallCard({
             {isLoading ? (
               <>
                 <div className="flex items-center gap-2">
-                  <SpinnerGap size={11} weight="bold" className="animate-spin text-[var(--ink-3)]" aria-hidden="true" />
+                  <PixelRing size={11} className="text-[var(--ink-3)]" />
                   <span className="font-mono text-[length:var(--t-micro)] text-[var(--ink-3)]">
                     Reading arguments and result
                   </span>
@@ -415,7 +415,7 @@ export function ToolCallCard({
                     />
                   ))}
                 </div>
-                <p className="m-0 rounded-[var(--r-sm)] border border-dashed border-[var(--line)] px-2.5 py-2 font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">
+                <p className="lattice-wash well m-0 rounded-[var(--r-sm)] px-2.5 py-2 font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">
                   Waiting for the tool
                 </p>
               </>
@@ -431,7 +431,7 @@ export function ToolCallCard({
             {effectiveStatus === 'error' ? (
               <div className="rounded-[var(--r-sm)] bg-[var(--danger-soft)] px-2.5 py-2">
                 <div className="flex items-start gap-2">
-                  <WarningCircle
+                  <Warning
                     size={13}
                     weight="fill"
                     className="mt-0.5 shrink-0 text-[var(--danger-ink)]"
@@ -448,7 +448,7 @@ export function ToolCallCard({
                     disabled={isDisabled}
                     className="btn focus-ring mt-2 !h-7 !gap-1.5 !px-2 !text-[length:var(--t-micro)]"
                   >
-                    <WarningCircle size={11} weight="bold" aria-hidden="true" />
+                    <Warning size={11} weight="bold" aria-hidden="true" />
                     Retry call
                   </button>
                 ) : null}
@@ -461,7 +461,7 @@ export function ToolCallCard({
                 disabled={isDisabled}
               />
             ) : (
-              <p className="m-0 rounded-[var(--r-sm)] border border-dashed border-[var(--line)] px-2.5 py-2 font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">
+              <p className="lattice-wash well m-0 rounded-[var(--r-sm)] px-2.5 py-2 font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">
                 Waiting for result
               </p>
             )}

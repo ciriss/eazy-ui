@@ -505,6 +505,116 @@
   }
 }
 
+/* Quiet coordinate lattice for empty, recovery and drop surfaces. */
+.lattice-wash {
+  position: relative;
+}
+.lattice-wash::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink-4) 32%, transparent) 0.62px,
+    transparent 0.98px
+  );
+  background-size: 8px 8px;
+  background-position: center;
+  opacity: 0.7;
+  mask-image: radial-gradient(ellipse 94% 90% at 50% 40%, black 38%, transparent 100%);
+}
+
+.progress-value::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink-on-accent) 78%, transparent) 0.62px,
+    transparent 0.98px
+  ) 0 0 / 3px 3px;
+  opacity: 0.52;
+}
+
+.color-field-grain {
+  overflow: hidden;
+}
+.color-field-grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, var(--ink-on-media) 0.55px, transparent 0.92px) 0 0 / 4px 4px;
+  opacity: 0.22;
+}
+
+.fill-grain {
+  position: relative;
+  overflow: hidden;
+}
+.fill-grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink-on-media) 70%, transparent) 0.52px,
+    transparent 0.88px
+  ) 0 0 / 3px 3px;
+  opacity: 0.42;
+}
+
+.grain-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 1.5px;
+}
+
+.grain-swatch {
+  position: relative;
+  overflow: hidden;
+}
+.grain-swatch::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink-on-media) 58%, transparent) 0.55px,
+    transparent 0.92px
+  ) 0 0 / 4px 4px;
+  opacity: 0.3;
+}
+
+.phase-grain {
+  position: relative;
+  overflow: hidden;
+}
+.phase-grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink-on-accent) 78%, transparent) 0.58px,
+    transparent 0.92px
+  ) 0 0 / 3px 3px;
+  opacity: 0.55;
+}
+
 /* ------------------------------------------------------------------ */
 /* Scrolling                                                           */
 /* ------------------------------------------------------------------ */
@@ -589,7 +699,7 @@
   height: 32px;
   padding: 0 11px;
   border: 0;
-  border-radius: var(--r-sm);
+  border-radius: 7px;
   background: var(--bg-raised);
   color: var(--ink-2);
   font-family: var(--font-sans);
@@ -637,7 +747,7 @@
   height: 32px;
   padding: 0 8px;
   border: 0;
-  border-radius: var(--r-sm);
+  border-radius: 7px;
   background: transparent;
   color: var(--ink-3);
   font-family: var(--font-sans);

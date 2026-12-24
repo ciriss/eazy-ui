@@ -117,7 +117,7 @@ const TAB_ITEMS: TabItem[] = [
         <li key={token} className="flex min-w-0 flex-col gap-2">
           <span
             aria-hidden="true"
-            className="aspect-square rounded-[var(--r-sm)] shadow-[inset_0_0_0_1px_var(--line-strong)]"
+            className="grain-swatch aspect-square rounded-[var(--r-sm)] shadow-[inset_0_0_0_1px_var(--line-strong)]"
             style={{ backgroundColor: `var(--${token})` }}
           />
           <code className="text-center text-[length:var(--t-micro)] leading-snug text-[var(--ink-3)] [overflow-wrap:anywhere]">{token}</code>
@@ -136,12 +136,12 @@ export function TabsSpecimen({ }: SpecimenProps) {
   );
 }
 
-export function TooltipSpecimen({ preview }: SpecimenProps & { preview?: boolean }) {
+export function TooltipSpecimen({}: SpecimenProps & { preview?: boolean }) {
   const [shortcutsVisible, setShortcutsVisible] = useState(false);
   const hint = shortcutsVisible ? 'Hide shortcuts' : 'Search and navigation keys';
   return (
     <div className="relative flex min-h-32 w-full flex-col items-center justify-center">
-      {preview && <span className="tooltip-surface mb-2" aria-hidden="true">{hint}</span>}
+      <span className="tooltip-surface mb-2" aria-hidden="true">{hint}</span>
       <Tooltip content={hint}>
         <TactileButton
           aria-label="Keyboard shortcuts"

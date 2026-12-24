@@ -3,9 +3,6 @@ import { ThinkingLoader } from './ThinkingLoader';
 
 export type SpinnerTone = 'current' | 'muted' | 'accent';
 
-const RADIUS = 10;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-
 const TONE_COLOR: Record<SpinnerTone, string | undefined> = {
   current: undefined,
   muted: 'var(--ink-3)',
@@ -18,12 +15,70 @@ const TONE_HOVER_COLOR: Record<SpinnerTone, string | undefined> = {
   accent: 'var(--accent-ink)',
 };
 
+export interface PixelRingProps {
+  /** Width and height in pixels. */
+  size?: number;
+  /** When false, the ring holds still. */
+  spinning?: boolean;
+  /** One turn in milliseconds. */
+  durationMs?: number;
+  className?: string;
+}
+
+/**
+ * A ring of discrete grains. Opacity climbs around the circle so a turn reads
+ * as a wavefront rather than a continuous arc.
+ */
+export function PixelRing({
+  size = 14,
+  spinning = true,
+  durationMs = 750,
+  className = '',
+}: PixelRingProps) {
+  const dots = size >= 22 ? 12 : 8;
+  const grainPx = Math.max(1.7, Math.min(2.55, size * 0.155));
+  const grain = (grainPx * 24) / size;
+  const radius = 12 - grain / 2 - 0.7;
+
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className={`block ${spinning ? 'animate-spin' : ''} ${className}`.trim()}
+      style={{ animationDuration: `${durationMs}ms`, animationTimingFunction: 'linear' }}
+    >
+      {Array.from({ length: dots }, (_, index) => {
+        const t = index / dots;
+        const angle = t * Math.PI * 2 - Math.PI / 2;
+        const opacity = 0.28 + t * 0.72;
+        const side = grain * (0.78 + t * 0.28);
+        return (
+          <rect
+            key={index}
+            x={12 + Math.cos(angle) * radius - side / 2}
+            y={12 + Math.sin(angle) * radius - side / 2}
+            width={side}
+            height={side}
+            rx={side * 0.28}
+            fill="currentColor"
+            opacity={opacity}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
 export interface SpinnerProps {
   /** Width and height in pixels. */
   size?: number;
   /**
    * Announced as a status when present. Leave it out when the text next to the
-   * spinner already says what runs: the arc is then hidden from screen readers.
+   * spinner already says what runs: the mark is then hidden from screen readers.
    */
   label?: string;
   /** Drawn in the surrounding text color by default. */
@@ -37,8 +92,7 @@ export interface SpinnerProps {
 }
 
 /**
- * A small turning arc for work that runs right now: a faint ring in the text
- * color, an arc in the same ink, any size.
+ * A small turning ring of grains for work that runs right now.
  *
  * States: hover firms the ink; focus-visible draws the shared ring; active
  * presses the mark down; loading turns faster and keeps aria-busy; disabled
@@ -69,62 +123,8 @@ export function Spinner({
   const isDisabled = forcedState === 'disabled';
   const isLoading = forcedState === 'loading';
   const isHovered = forcedState === 'hover';
-  // strokeWidth is the ring thickness in pixels; convert it to viewBox units so
-  // a 12px mark and a 32px mark read with the same weight.
-  const strokePx = Math.max(1.5, size * 0.075);
-  const stroke = (strokePx * 24) / size;
-  const arc = CIRCUMFERENCE * (isLoading ? 0.48 : 0.35);
   const turnDuration = isLoading ? 620 : 750;
   const color = isHovered ? TONE_HOVER_COLOR[tone] : TONE_COLOR[tone];
-
-  const ring = (
-    <span
-      aria-hidden="true"
-      className="relative inline-flex shrink-0 items-center justify-center align-middle"
-      style={{ width: size, height: size }}
-    >
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 24 24"
-        fill="none"
-        aria-hidden="true"
-        focusable="false"
-        className={`block ${isDisabled ? '' : 'animate-spin'}`}
-        style={{ animationDuration: `${turnDuration}ms`, animationTimingFunction: 'linear' }}
-      >
-        <circle
-          cx="12"
-          cy="12"
-          r={RADIUS}
-          stroke="currentColor"
-          strokeOpacity={0.13}
-          strokeWidth={stroke}
-        />
-        <circle
-          cx="12"
-          cy="12"
-          r={RADIUS}
-          stroke="currentColor"
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={`${arc} ${CIRCUMFERENCE - arc}`}
-          transform="rotate(-90 12 12)"
-        />
-        <circle
-          cx="12"
-          cy="12"
-          r={RADIUS}
-          stroke="currentColor"
-          strokeOpacity={0.52}
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={`${CIRCUMFERENCE * 0.08} ${CIRCUMFERENCE * 0.92}`}
-          transform="rotate(-150 12 12)"
-        />
-      </svg>
-    </span>
-  );
 
   return (
     <span
@@ -140,7 +140,13 @@ export function Spinner({
       } ${isDisabled ? 'opacity-40' : ''}`}
       style={color ? { color } : undefined}
     >
-      {ring}
+      <span
+        aria-hidden="true"
+        className="relative inline-flex shrink-0 items-center justify-center align-middle"
+        style={{ width: size, height: size }}
+      >
+        <PixelRing size={size} spinning={!isDisabled} durationMs={turnDuration} />
+      </span>
     </span>
   );
 }

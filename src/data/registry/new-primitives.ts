@@ -179,7 +179,7 @@ export const NEW_PRIMITIVE_META: PrimitiveMetaSeed[] = [
     name: 'Badge',
     category: 'ESSENTIALS',
     summary:
-      'A small status label that carries the color: soft tones, a leading dot or icon and a round count up to 99 plus.',
+      'A small status label that carries the color: soft tones, a leading dot or icon and a square count up to 99 plus.',
     available: true,
   },
   {
@@ -221,7 +221,7 @@ export const NEW_PRIMITIVE_META: PrimitiveMetaSeed[] = [
     name: 'Spinner',
     category: 'ESSENTIALS',
     summary:
-      'A small turning arc for work that runs now: a faint ring in the text color, any size, announced only when labeled.',
+      'A small turning ring of grains for work that runs now: discrete marks in the text color, any size, announced only when labeled.',
     available: true,
   },
 
@@ -463,7 +463,7 @@ export const NEW_PRIMITIVE_META: PrimitiveMetaSeed[] = [
     id: 'rating',
     name: 'Rating',
     category: 'GENERAL',
-    summary: 'Choose one to five stars with a pointer or arrow keys.',
+    summary: 'Choose a score from one to five with a pointer or arrow keys.',
     available: true,
     keys: '← → rate',
   },

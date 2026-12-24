@@ -12,9 +12,10 @@ import {
 } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { AnimatePresence, motion } from 'motion/react';
-import { WarningCircle } from '@phosphor-icons/react';
+import { Warning } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
+import { PixelRing } from './Spinner';
 
 export type TactileButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger';
 export type TactileButtonSize = 'sm' | 'md' | 'lg';
@@ -58,13 +59,11 @@ const ICON_SIZE_CLASSES: Record<TactileButtonSize, string> = {
 function HairlineSpinner({ inverse }: { inverse?: boolean }) {
   const reducedMotion = useStudioReducedMotion();
   return (
-    <motion.span
-      aria-hidden="true"
-      animate={reducedMotion ? {} : { rotate: 360 }}
-      transition={{ duration: 0.95, repeat: Infinity, ease: 'linear' }}
-      className={`block h-3.5 w-3.5 rounded-full border-[1.5px] border-t-transparent ${
-        inverse ? 'border-[var(--ink-on-accent)]/85' : 'border-[var(--ink-3)]'
-      }`}
+    <PixelRing
+      size={14}
+      spinning={!reducedMotion}
+      durationMs={950}
+      className={inverse ? 'text-[var(--ink-on-accent)]' : 'text-[var(--ink-3)]'}
     />
   );
 }
@@ -343,7 +342,7 @@ export const TactileButton = forwardRef<HTMLButtonElement, TactileButtonProps>(
               exit={{ opacity: 0 }}
               className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1.5 rounded-[inherit] bg-[var(--danger-surface)] px-2.5 text-[var(--danger-surface-ink)]"
             >
-              <WarningCircle size={14} weight="bold" aria-hidden="true" />
+              <Warning size={14} weight="bold" aria-hidden="true" />
               {errorLabel ? <span className="truncate">{errorLabel}</span> : null}
             </motion.span>
           )}
@@ -534,7 +533,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
             exit={{ opacity: 0 }}
             className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1.5 rounded-[inherit] bg-[var(--danger-surface)] px-1 text-[var(--danger-surface-ink)]"
           >
-            <WarningCircle size={14} weight="bold" aria-hidden="true" />
+            <Warning size={14} weight="bold" aria-hidden="true" />
             {errorLabel ? <span className="truncate">{errorLabel}</span> : <span className="sr-only">Action failed. Try again.</span>}
           </motion.span>
         )}

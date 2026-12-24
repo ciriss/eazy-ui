@@ -67,14 +67,22 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
 }
 .plane-pin {
   position: absolute;
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
   translate: -50% -50%;
-  border-radius: 50%;
-  border: 3px solid var(--ink-on-accent);
+  border-radius: 3px;
+  border: 2px solid var(--ink-on-accent);
+  background: color-mix(in srgb, var(--bg-solid) 22%, transparent);
   box-shadow: var(--shadow-2), inset 0 0 0 1px var(--media-scrim), 0 0 0 1px var(--media-scrim);
   transition: scale var(--dur-fast) var(--ease-out);
   pointer-events: none;
+}
+.plane-pin::after {
+  content: "";
+  position: absolute;
+  inset: 3.5px;
+  border: 1px solid color-mix(in srgb, var(--ink-on-accent) 78%, transparent);
+  border-radius: 1px;
 }
 .control-plane:is(:hover, [data-forced-state="hover"]):not([aria-disabled="true"]) .plane-pin {
   scale: 1.15;
@@ -101,6 +109,15 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
   background-color: var(--bg-media-raised);
   box-shadow: var(--rim-sunken);
 }
+.blend-field::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, var(--ink-on-media) 0.55px, transparent 0.95px) 0 0 / 4px 4px;
+  opacity: 0.18;
+}
 .blend-pad svg { border-radius: inherit; }
 
 .beat-grid { container-type: inline-size; }
@@ -116,15 +133,12 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
   justify-self: center;
   width: 4px;
   height: 4px;
-  border-radius: 50%;
+  border-radius: 1px;
   background: var(--line-strong);
 }
 .beat-track i:nth-child(even) { background: var(--ink-4); }
 .beat-track i.lit { width: 14px; border-radius: 2px; background: var(--accent-ink); }
-.beat-track:nth-child(3) { --beat: var(--accent-ink); }
-.beat-track:nth-child(4) { --beat: var(--viz-2); }
-.beat-track:nth-child(5) { --beat: var(--viz-3); }
-.beat-track:nth-child(6) { --beat: var(--viz-4); }
+.beat-track { --beat: var(--accent); }
 .beat-pad {
   position: relative;
   min-height: 24px;
@@ -135,19 +149,19 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
 }
 .beat-pad:nth-child(even) { background: var(--bg-raised); }
 .beat-pad[aria-pressed="true"] {
-  background: var(--beat);
-  box-shadow: var(--rim-full), 0 2px 14px -6px var(--beat);
+  background: var(--accent);
+  box-shadow: var(--rim-full), 0 2px 14px -6px var(--accent);
 }
 .beat-pad[aria-pressed="true"]::before {
   content: "";
   position: absolute;
-  inset: 18%;
-  background: radial-gradient(circle, var(--bg-media) 0.75px, transparent 1px) center / 4px 4px;
-  opacity: 0.22;
-  mask-image: radial-gradient(ellipse, black, transparent 84%);
+  inset: 16%;
+  background: radial-gradient(circle, var(--ink-on-accent) 0.7px, transparent 1.05px) center / 4px 4px;
+  opacity: 0.38;
+  mask-image: radial-gradient(ellipse, black, transparent 86%);
 }
 .beat-pad:is(:hover, [data-forced-state="hover"]):not(:disabled) {
-  box-shadow: inset 0 0 0 2px var(--beat), 0 0 0 2px var(--line-strong);
+  box-shadow: inset 0 0 0 2px var(--accent-ink), 0 0 0 2px var(--line-strong);
 }
 .beat-pad[data-playing] { box-shadow: inset 0 0 0 1px var(--ink-3); }
 .beat-pad[data-playing][aria-pressed="true"] { background: var(--ink-1); }
@@ -196,7 +210,9 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
   padding: 16px;
   border-radius: var(--r-md);
   box-shadow: var(--rim-full);
-  background: var(--bg-stage);
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--ink-4) 22%, transparent) 0.55px, transparent 0.92px) 0 0 / 8px 8px,
+    var(--bg-stage);
 }
 .answer-option > span { width: 100%; }
 .answer-option:is(:hover, [data-forced-state="hover"]):not(:disabled) {
@@ -230,9 +246,9 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
 }
 .branch-node > span:first-child {
   justify-self: center;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
   border: 2px solid currentColor;
   background: var(--bg-stage);
   box-shadow: 0 0 0 4px var(--bg-stage);

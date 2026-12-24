@@ -28,6 +28,7 @@ import {
   SAMPLE_PROMPT_ATTACHMENTS,
   type PromptAttachment,
 } from '../data/primitives';
+import { PixelRing } from './Spinner';
 
 const STYLE_RIGS = [
   'Clean Studio',
@@ -526,7 +527,7 @@ export function PromptBox({
           }}
         >
           {dragOver && (
-            <div className="pointer-events-none absolute inset-3 z-20 flex items-center justify-center rounded-[var(--r-lg)] border border-dashed border-[var(--accent)]/70 bg-[var(--bg-shell)]/86">
+            <div className="lattice-wash pointer-events-none absolute inset-3 z-20 flex items-center justify-center rounded-[var(--r-lg)] border border-[var(--accent)]/70 bg-[var(--bg-shell)]/86">
               <span className="text-[length:var(--t-body)] text-[var(--ink-1)]">
                 Drop images
               </span>
@@ -590,7 +591,7 @@ export function PromptBox({
                             type="button"
                             onClick={() => removeAttachment(item.id)}
                             aria-label={`Remove ${item.label}`}
-                            className="focus-ring pointer-events-auto absolute -right-1.5 -top-1.5 z-10 flex size-6 items-center justify-center rounded-full bg-[var(--bg-raised)] text-[var(--ink-3)] shadow-[0_1px_3px_color-mix(in_srgb,var(--shadow-color)_70%,transparent)] transition-colors hover:text-[var(--ink-1)]"
+                            className="focus-ring pointer-events-auto absolute -right-1.5 -top-1.5 z-10 flex size-6 items-center justify-center rounded-[var(--r-xs)] bg-[var(--bg-raised)] text-[var(--ink-3)] shadow-[0_1px_3px_color-mix(in_srgb,var(--shadow-color)_70%,transparent)] transition-colors hover:text-[var(--ink-1)]"
                           >
                             <X size={12} weight="bold" />
                           </button>
@@ -820,7 +821,7 @@ export function PromptBox({
                         : 'Dispatch prompt'
                   }
                   data-forced-state={forceFocus ? 'focus-visible' : undefined}
-                  className={`focus-ring relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full transition-colors duration-150 ${
+                  className={`focus-ring relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-[11px] transition-colors duration-150 ${
                     canSend
                       ? 'primary-action'
                       : 'bg-[var(--bg-raised)] text-[var(--ink-4)]'
@@ -831,19 +832,13 @@ export function PromptBox({
                       <motion.span
                         key="loading"
                         initial={reducedMotion ? false : { opacity: 0, scale: 0.8 }}
-                        animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, rotate: 360 }}
+                        animate={{ opacity: 1, scale: 1 }}
                         exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
-                        transition={
-                          reducedMotion
-                            ? { duration: 0 }
-                            : {
-                                opacity: { duration: 0.14 },
-                                scale: { duration: 0.16 },
-                                rotate: { duration: 1.1, repeat: Infinity, ease: 'linear' },
-                              }
-                        }
-                        className="block h-4 w-4 rounded-full border-[1.5px] border-[var(--ink-4)] border-t-transparent"
-                      />
+                        transition={reducedMotion ? { duration: 0 } : { duration: 0.14 }}
+                        className="inline-flex text-[var(--ink-4)]"
+                      >
+                        <PixelRing size={16} spinning={!reducedMotion} durationMs={1100} />
+                      </motion.span>
                     ) : sent ? (
                       <motion.svg
                         key="sent"

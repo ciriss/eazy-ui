@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { INK } from '../../artwork/optics';
 import { REVIEWERS } from '../demo/reviewers';
 import { Surface } from './Surface';
-import { ArrowRight, DownloadSimple, Folder, ImageSquare } from '@phosphor-icons/react';
+import { ArrowRight, DownloadSimple, Folder, ImageSquare, X } from '@phosphor-icons/react';
 import { Avatar } from '../../components/Avatar';
 import { Breadcrumbs } from '../../components/Breadcrumbs';
 import { ColorPicker } from '../../components/ColorPicker';
@@ -109,6 +109,17 @@ function ProjectStage() {
           </form>
         </Dialog>
       </div>
+      <figure className="panel mt-4 rounded-[var(--r-lg)] p-5" aria-hidden="true">
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <p className="m-0 text-[length:var(--t-subtitle)] font-semibold tracking-tight">Rename project</p>
+          <span className="btn-quiet inline-flex size-8 items-center justify-center"><X size={16} /></span>
+        </div>
+        <p className="m-0 mb-1.5 text-[length:var(--t-meta)] text-[var(--ink-3)]">Project name</p>
+        <div className="field-well flex h-11 items-center rounded-[var(--r-sm)] px-3 text-[length:var(--t-small)] text-[var(--ink-2)]">{project}</div>
+        <div className="mt-5 flex justify-end">
+          <span className="btn primary-action inline-flex h-8 items-center px-3">Save</span>
+        </div>
+      </figure>
     </Surface>
   );
 }

@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
-import { CheckCircle, CircleNotch, WarningCircle } from '@phosphor-icons/react';
+import { Check, X } from '@phosphor-icons/react';
+import { PixelRing } from './Spinner';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
 import { AgentTree, type TreeAgent } from './AgentTree';
 
@@ -449,11 +450,11 @@ export function TraceWaterfall({
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             {runRunning ? (
-              <CircleNotch size={10} weight="bold" className="animate-spin" />
+              <PixelRing size={10} />
             ) : root.status === 'failed' ? (
-              <WarningCircle size={11} weight="fill" className="text-[var(--danger-ink)]" />
+              <X size={11} weight="bold" className="text-[var(--danger-ink)]" />
             ) : root.status === 'done' && (
-              <CheckCircle size={10} weight="fill" className="text-[var(--success)]" />
+              <Check size={10} weight="bold" className="text-[var(--success)]" />
             )}
             {root.status}
           </span>
@@ -566,7 +567,7 @@ export function TraceWaterfall({
                   >
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 shrink-0 rounded-full"
+                      className="grain-dot h-1.5 w-1.5"
                       style={{ backgroundColor: color }}
                     />
                     <span
@@ -678,7 +679,7 @@ export function TraceWaterfall({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--line)] bg-[var(--bg-sunken)] px-3 py-2">
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 shrink-0 rounded-full"
+              className="grain-dot h-1.5 w-1.5"
               style={{ backgroundColor: KIND_COLOR[inspected.kind] }}
             />
             <span className="flex min-w-0 items-baseline gap-2">
@@ -692,7 +693,7 @@ export function TraceWaterfall({
                 {KIND_LABEL[inspected.kind]}
               </span>
               {inspected.status === 'failed' && (
-                <WarningCircle size={11} weight="fill" className="text-[var(--danger)]" />
+                <X size={11} weight="bold" className="text-[var(--danger)]" />
               )}
             </span>
             <span

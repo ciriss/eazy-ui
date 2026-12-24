@@ -69,7 +69,7 @@ export function ComposedShowcase({
         >
           <span
             aria-hidden="true"
-            className={`h-1.5 w-1.5 rounded-full ${
+            className={`grain-dot h-1.5 w-1.5 ${
               playing ? 'bg-[var(--accent)]' : 'bg-[var(--ink-4)]'
             }`}
           />

@@ -2,7 +2,8 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { SegmentedControl } from './SegmentedControl';
 import { ToggleSwitch } from './SwitchField';
-import { Brain, CaretUpDown, Check, CircleNotch, Cube } from '@phosphor-icons/react';
+import { Brain, CaretUpDown, Check, Cube } from '@phosphor-icons/react';
+import { PixelRing } from './Spinner';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
 
 /** Strength from 1 to 5. Cost counts up: 5 is the most expensive model. */
@@ -324,7 +325,7 @@ export function ModelPicker({
       >
         {isLoading ? (
           <>
-            <CircleNotch size={13} weight="bold" className="animate-spin text-[var(--ink-3)]" />
+            <PixelRing size={13} className="text-[var(--ink-3)]" />
             <span className="skeleton-sweep h-2.5 w-24 rounded-[3px] bg-[var(--bg-hover)]" aria-hidden="true" />
             <span className="ml-auto skeleton-sweep h-2.5 w-8 rounded-[3px] bg-[var(--bg-hover)]" aria-hidden="true" />
             <span role="status" className="sr-only">
@@ -416,7 +417,7 @@ export function ModelPicker({
                   {isSelected && (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute bottom-1.5 left-0 top-1.5 w-[2px] rounded-full bg-[var(--accent)]"
+                      className="pointer-events-none absolute bottom-1.5 left-0 top-1.5 w-[2px] rounded-[1px] bg-[var(--accent)]"
                     />
                   )}
                   <span className="flex min-w-0 flex-1 flex-col">

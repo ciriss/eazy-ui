@@ -2,10 +2,9 @@ import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import {
   CaretRight,
-  CheckCircle,
-  Circle,
+  Check,
   Clock,
-  WarningCircle,
+  X,
 } from '@phosphor-icons/react';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
 
@@ -176,15 +175,15 @@ function StatusGlyph({ status }: { status: AgentRunStatus }) {
     return <span aria-hidden="true" className="live-mark text-[var(--accent-ink)]" />;
   }
   if (status === 'done') {
-    return <CheckCircle size={12} weight="fill" className="text-[var(--success)]" />;
+    return <Check size={12} weight="bold" className="text-[var(--success)]" />;
   }
   if (status === 'failed') {
-    return <WarningCircle size={12} weight="fill" className="text-[var(--danger)]" />;
+    return <X size={12} weight="bold" className="text-[var(--danger)]" />;
   }
   if (status === 'waiting') {
     return <Clock size={12} weight="bold" className="text-[var(--warning)]" />;
   }
-  return <Circle size={8} weight="bold" className="text-[var(--ink-4)]" />;
+  return <span aria-hidden="true" className="grain-dot size-2 bg-[var(--ink-4)]" />;
 }
 
 interface AgentRowProps extends FlatNode {
@@ -258,7 +257,7 @@ function AgentRow({
       {isSelected && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-2 left-0 top-2 w-[2px] rounded-full bg-[var(--accent)]"
+          className="pointer-events-none absolute bottom-2 left-0 top-2 w-[2px] rounded-[1px] bg-[var(--accent)]"
         />
       )}
       {depth > 0 && (
@@ -577,7 +576,7 @@ export function AgentTree({
               className="skeleton-sweep flex h-8 items-center gap-2.5 rounded-[var(--r-sm)] py-1.5"
               style={{ paddingLeft: `${8 + (row === 0 ? 0 : Math.min(row, 2) * 14)}px` }}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--bg-hover)]" />
+              <span className="grain-dot h-1.5 w-1.5 bg-[var(--bg-hover)]" />
               <span className="h-2 w-[38%] rounded-[3px] bg-[var(--bg-hover)]" />
               <span className="ml-auto mr-1 h-2 w-10 rounded-[3px] bg-[var(--bg-hover)]" />
             </div>

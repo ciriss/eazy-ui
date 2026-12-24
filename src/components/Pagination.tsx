@@ -1,7 +1,8 @@
 import { useId } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { motion } from 'motion/react';
-import { CaretLeft, CaretRight, SpinnerGap } from '@phosphor-icons/react';
+import { CaretLeft, CaretRight } from '@phosphor-icons/react';
+import { Spinner } from './Spinner';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 
 export interface PaginationProps {
@@ -140,7 +141,7 @@ export function Pagination({
         </button>
       </div>
       {isLoading ? (
-        <SpinnerGap size={14} className="shrink-0 animate-spin text-[var(--ink-3)]" aria-label="Loading pages" />
+        <Spinner size={14} label="Loading pages" tone="muted" />
       ) : null}
     </nav>
   );

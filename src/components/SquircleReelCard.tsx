@@ -508,7 +508,7 @@ export function SquircleReelCard({
                 transition: 'opacity 200ms var(--ease-out), transform 200ms var(--ease-out)',
               }}
             >
-              <span className="flex size-9 items-center justify-center rounded-full bg-[var(--media-scrim)] shadow-[var(--rim-full)] backdrop-blur-md">
+              <span className="flex size-9 items-center justify-center rounded-[var(--r-sm)] bg-[var(--media-scrim)] shadow-[var(--rim-full)] backdrop-blur-md">
                 {playing ? (
                   <Pause size={15} weight="fill" className="text-[var(--ink-on-media)]/90" />
                 ) : (
@@ -517,7 +517,7 @@ export function SquircleReelCard({
               </span>
 
               <span
-                className="rounded-full bg-[var(--media-scrim)] px-2.5 py-1 text-[length:var(--t-micro)] text-[var(--ink-on-media)]/75 backdrop-blur-md"
+                className="rounded-[var(--r-xs)] bg-[var(--media-scrim)] px-2.5 py-1 text-[length:var(--t-micro)] text-[var(--ink-on-media)]/75 backdrop-blur-md"
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
                 {aspectRatio}
@@ -537,7 +537,7 @@ export function SquircleReelCard({
               style={{ fontFamily: 'var(--font-mono)' }}
             >
               {playing && (
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="grain-dot h-1.5 w-1.5 bg-[var(--accent)]" />
               )}
               {captionMs !== null && Number.isFinite(captionMs)
                 ? formatTimecode(captionMs).split('.')[0]

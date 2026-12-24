@@ -111,7 +111,7 @@ export function RangeSlider({
           </div>
         )}
         <div className="range-line">
-          <div className="absolute inset-y-0 bg-[var(--accent)]" style={{ left: `${left}%`, right: `${100 - right}%` }} />
+          <div className="fill-grain absolute inset-y-0 bg-[var(--accent)]" style={{ left: `${left}%`, right: `${100 - right}%` }} />
           {[lo, hi].map((n, i) => (
             <div key={i} ref={el => { buttons.current[i] = el; }}
               role="slider" aria-label={`${label} ${i ? 'maximum' : 'minimum'}`}

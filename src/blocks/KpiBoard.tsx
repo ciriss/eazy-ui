@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CaretRight, ShieldWarning, WarningCircle } from '@phosphor-icons/react';
+import { CaretRight, ShieldWarning, Warning } from '@phosphor-icons/react';
 import { StatCard, type StatCardRange } from '../components/StatCard';
 import { TrendChart, type TrendSeries } from '../components/TrendChart';
 import { SegmentedControl } from '../components/SegmentedControl';
@@ -201,7 +201,7 @@ function FocusCard() {
       <ul className="m-0 mt-2 flex min-w-0 list-none flex-col p-0">
         {FOCUS_ROWS.map((row) => {
           const open = openId === row.id;
-          const Icon = row.id === 'approval' ? ShieldWarning : WarningCircle;
+          const Icon = row.id === 'approval' ? ShieldWarning : Warning;
           return (
             <li key={row.id} className="border-t border-[var(--line)] first:border-t-0">
               <button

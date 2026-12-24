@@ -249,7 +249,7 @@ export function FilmstripScrubber({
                     <span className="flex min-w-0 items-center gap-2 text-[length:var(--t-small)]">
                       <span
                         aria-hidden="true"
-                        className={`h-1 w-1 shrink-0 rounded-full ${
+                        className={`grain-dot h-1 w-1 ${
                           isActive ? 'bg-[var(--accent)]' : 'bg-[var(--ink-4)]/60'
                         }`}
                       />
@@ -299,7 +299,7 @@ export function FilmstripScrubber({
                   style={{ fontFamily: 'var(--font-mono)' }}
                 >
                   {detentTargetMs !== null && (
-                    <span className="h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" />
+                    <span className="grain-dot h-1 w-1 bg-[var(--accent)]" />
                   )}
                   <span>{formatTimecode(loupeRatio * durationMs)}</span>
                 </span>

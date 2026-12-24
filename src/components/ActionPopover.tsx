@@ -10,7 +10,7 @@ import {
 import { useForcedState } from '../context/ForcedStateContext';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useIsPresent } from 'motion/react';
-import { CaretDown, Check, DotsThree, WarningCircle, X } from '@phosphor-icons/react';
+import { CaretDown, Check, DotsThree, Warning, X } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { computeAnchorTransformOrigin, usePointerMovedGuard } from '../hooks/useTactilePhysics';
 
@@ -613,7 +613,7 @@ export function ConfirmDialog({
                         : 'bg-[var(--accent-tint)] text-[var(--accent-ink)]'
                     }`}
                   >
-                    <WarningCircle size={22} weight="duotone" />
+                    <Warning size={22} weight="duotone" />
                   </span>
                   <div className="min-w-0">
                     <h2

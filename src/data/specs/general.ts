@@ -188,7 +188,7 @@ export const GENERAL_SPECS: Record<GroupId, PrimitiveSpec> = {
   },
   'rating': {
     props: [
-      { name: 'label', type: 'string', description: 'Question shown above the stars.' },
+      { name: 'label', type: 'string', description: 'Question shown above the score marks.' },
       { name: 'name', type: 'string', description: 'Form field name for the group.' },
       { name: 'value', type: 'number', description: 'Controlled rating from 1 to 5, or 0 for no selection.' },
       { name: 'defaultValue', type: 'number', default: '0', description: 'Initial rating.' },

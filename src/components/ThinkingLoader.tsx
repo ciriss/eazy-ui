@@ -243,9 +243,9 @@ export function ThinkingLoader({
                     key={`${phaseName}-${index}`}
                     className={`h-full flex-1 rounded-[2px] transition-colors duration-200 ease-[var(--ease-out)] ${
                       current
-                        ? 'bg-[var(--accent)]'
+                        ? 'phase-grain bg-[var(--accent)]'
                         : reached
-                          ? 'bg-[var(--accent)] opacity-50'
+                          ? 'phase-grain bg-[var(--accent)] opacity-50'
                           : 'bg-[var(--bg-track)]'
                     }`}
                   />

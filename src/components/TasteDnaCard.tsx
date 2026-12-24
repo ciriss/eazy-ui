@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, LockSimple, LockSimpleOpen, Swatches } from '@phosphor-icons/react';
+import { Check, LockSimple, LockSimpleOpen } from '@phosphor-icons/react';
+import { PixelLoader } from './PixelLoader';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
 
@@ -94,8 +95,8 @@ export function TasteDnaCard({
 
   const swatchRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const copyTimerRef = useRef<number | null>(null);
-  const beadRef = useRef<SVGCircleElement | null>(null);
-  const haloRef = useRef<SVGCircleElement | null>(null);
+  const beadRef = useRef<SVGRectElement | null>(null);
+  const haloRef = useRef<SVGRectElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const engagedRef = useRef(false);
   const curveRef = useRef<[number, number, number, number]>(profile.motionCurve);
@@ -141,13 +142,13 @@ export function TasteDnaCard({
       const bead = beadRef.current;
       const halo = haloRef.current;
       if (bead) {
-        bead.setAttribute('cx', cx.toFixed(2));
-        bead.setAttribute('cy', cy.toFixed(2));
+        bead.setAttribute('x', (cx - 2.6).toFixed(2));
+        bead.setAttribute('y', (cy - 2.6).toFixed(2));
         bead.setAttribute('opacity', opacity.toFixed(3));
       }
       if (halo) {
-        halo.setAttribute('cx', cx.toFixed(2));
-        halo.setAttribute('cy', cy.toFixed(2));
+        halo.setAttribute('x', (cx - 5.2).toFixed(2));
+        halo.setAttribute('y', (cy - 5.2).toFixed(2));
         halo.setAttribute('opacity', (opacity * 0.28).toFixed(3));
       }
     };
@@ -307,7 +308,7 @@ export function TasteDnaCard({
               aria-hidden="true"
               className="item-emblem"
             >
-              <Swatches size={19} weight="duotone" />
+              <PixelLoader decorative active={false} pixelSize={3} gap={2} />
             </span>
             <h3 className="truncate text-[length:var(--t-body)] font-semibold tracking-tight text-[var(--ink-1)]">
               {profile.name}
@@ -375,7 +376,7 @@ export function TasteDnaCard({
                     className="tactile-press focus-ring group relative flex min-w-0 flex-col justify-between rounded-[var(--r-sm)] text-left focus-visible:z-10"
                   >
                     <span
-                      className="flex h-16 w-full items-center justify-center rounded-[var(--r-sm)] shadow-[inset_0_0_0_1px_var(--line-strong)] transition-transform duration-200 group-hover:-translate-y-0.5"
+                      className="grain-swatch flex h-16 w-full items-center justify-center rounded-[var(--r-sm)] shadow-[inset_0_0_0_1px_var(--line-strong)] transition-transform duration-200 group-hover:-translate-y-0.5"
                       style={{ background: swatch.color }}
                     >
                       <AnimatePresence initial={false}>
@@ -431,7 +432,7 @@ export function TasteDnaCard({
             <div
               role="img"
               aria-label={`Easing curve cubic-bezier(${profile.motionCurve.join(', ')})`}
-              className="well flex flex-col items-center justify-center rounded-[var(--r-sm)] p-1.5"
+              className="lattice-wash well flex flex-col items-center justify-center rounded-[var(--r-sm)] p-1.5"
             >
               <svg viewBox="0 0 92 44" className="h-11 w-full overflow-visible">
                 <line
@@ -440,7 +441,6 @@ export function TasteDnaCard({
                   x2="84"
                   y2="12"
                   stroke="var(--line-strong)"
-                  strokeDasharray="2 2"
                   strokeWidth="1"
                 />
                 <path
@@ -450,21 +450,25 @@ export function TasteDnaCard({
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
-                <circle cx="8" cy="38" r="2" fill="var(--ink-3)" />
-                <circle cx="84" cy="12" r="2.2" fill="var(--accent)" />
-                <circle
+                <rect x="6" y="36" width="4" height="4" rx="1" fill="var(--ink-3)" />
+                <rect x="81.8" y="9.8" width="4.4" height="4.4" rx="1" fill="var(--accent)" />
+                <rect
                   ref={haloRef}
-                  cx="8"
-                  cy="38"
-                  r="5.2"
+                  x="2.8"
+                  y="32.8"
+                  width="10.4"
+                  height="10.4"
+                  rx="1.6"
                   fill="var(--accent)"
                   opacity="0"
                 />
-                <circle
+                <rect
                   ref={beadRef}
-                  cx="8"
-                  cy="38"
-                  r="2.6"
+                  x="5.4"
+                  y="35.4"
+                  width="5.2"
+                  height="5.2"
+                  rx="1.1"
                   fill="var(--accent)"
                   stroke="var(--bg-sunken)"
                   strokeWidth="0.9"

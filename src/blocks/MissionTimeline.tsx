@@ -531,7 +531,7 @@ export function MissionTimeline({ className = '' }: { className?: string }) {
                             className="flex items-center gap-1 truncate text-[length:var(--t-micro)] leading-[1.3]"
                           >
                             <span
-                              className="h-1 w-1 shrink-0 rounded-full"
+                              className="grain-dot h-1 w-1"
                               style={{ background: STATUS_DOT[lane.status] }}
                               aria-hidden="true"
                             />
@@ -930,7 +930,7 @@ const timelineCss = /* css */ `
   width: 5px;
   height: 5px;
   transform: translateX(-50%);
-  border-radius: 50%;
+  border-radius: 1px;
   background: var(--accent);
 }
 

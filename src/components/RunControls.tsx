@@ -7,19 +7,19 @@ import {
   type ReactNode,
 } from 'react';
 import { Avatar } from './Avatar';
+import { PixelRing } from './Spinner';
 import { useForcedState } from '../context/ForcedStateContext';
 import {
   ArrowCounterClockwise,
-  CheckCircle,
+  Check,
   ChatCircle,
   Clock,
   Lock,
   PaperPlaneRight,
   Play,
-  SpinnerGap,
   Plus,
   Stop,
-  WarningCircle,
+  Warning,
   X,
 } from '@phosphor-icons/react';
 
@@ -113,8 +113,11 @@ function ContextMeter({ value }: { value: number }) {
   const clamped = Math.max(0, Math.min(1, value));
   const percent = Math.round(clamped * 100);
   const hot = clamped >= 0.8;
-  const radius = 6.5;
-  const circumference = 2 * Math.PI * radius;
+  const ticks = 12;
+  const filled = Math.round(clamped * ticks);
+  const radius = 6.4;
+  const grain = 1.7;
+  const ink = hot ? 'var(--warning)' : 'var(--viz-5)';
   return (
     <span
       role="img"
@@ -122,20 +125,22 @@ function ContextMeter({ value }: { value: number }) {
       className="inline-flex shrink-0 items-center gap-1.5"
     >
       <svg width={22} height={22} viewBox="0 0 16 16" aria-hidden="true">
-        <circle cx={8} cy={8} r={radius} fill="none" stroke="var(--bg-track)" strokeWidth={2} />
-        <circle
-          cx={8}
-          cy={8}
-          r={radius}
-          fill="none"
-          stroke={hot ? 'var(--warning)' : 'var(--viz-5)'}
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={circumference * (1 - clamped)}
-          transform="rotate(-90 8 8)"
-          className="transition-[stroke-dashoffset,stroke] duration-200 ease-[var(--ease-out)]"
-        />
+        {Array.from({ length: ticks }, (_, index) => {
+          const angle = (index / ticks) * Math.PI * 2 - Math.PI / 2;
+          const lit = index < filled;
+          return (
+            <rect
+              key={index}
+              x={8 + Math.cos(angle) * radius - grain / 2}
+              y={8 + Math.sin(angle) * radius - grain / 2}
+              width={grain}
+              height={grain}
+              rx={grain * 0.28}
+              fill={lit ? ink : 'var(--ink-4)'}
+              opacity={lit ? 0.96 : 0.24}
+            />
+          );
+        })}
       </svg>
       <span
         className="text-[length:var(--t-meta)] tabular-nums"
@@ -417,13 +422,13 @@ export function RunControls({
           >
             {isLoading ? (
               <>
-                <SpinnerGap size={11} weight="bold" className="animate-spin" />
+                <PixelRing size={11} />
                 Loading
               </>
             ) : (
               <>
                 <span
-                  className="h-1.5 w-1.5 rounded-full"
+                  className="grain-dot h-1.5 w-1.5"
                   style={{ backgroundColor: statusMeta.color }}
                 />
                 {statusMeta.label}
@@ -453,7 +458,7 @@ export function RunControls({
           {isLoading ? (
             <div aria-hidden="true" className="flex flex-col gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[length:var(--t-micro)] text-[var(--ink-3)]">
-                <SpinnerGap size={11} weight="bold" className="animate-spin" />
+                <PixelRing size={11} />
                 Loading the run
               </span>
               {[92, 76, 61].map((width) => (
@@ -468,7 +473,7 @@ export function RunControls({
             <AnswerBody answer={answer} steers={steers} running={effectiveStatus === 'running'} />
           ) : effectiveStatus === 'error' ? (
             <p className="m-0 flex items-start gap-2 text-[length:var(--t-meta)] leading-[1.6] text-[var(--danger-ink)]">
-              <WarningCircle size={13} weight="fill" className="mt-0.5 shrink-0" aria-hidden="true" />
+              <Warning size={13} weight="fill" className="mt-0.5 shrink-0" aria-hidden="true" />
               <span className="min-w-0">{error ?? 'The run stopped before returning an answer.'}</span>
             </p>
           ) : effectiveStatus === 'running' ? (
@@ -658,7 +663,7 @@ export function RunControls({
                       >
                         <span
                           aria-hidden="true"
-                          className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${
+                          className={`grain-dot mt-1 h-1.5 w-1.5 ${
                             checked ? 'bg-[var(--accent)]' : 'bg-[var(--line-strong)]'
                           }`}
                         />
@@ -674,9 +679,9 @@ export function RunControls({
                           </span>
                         </span>
                         {checked ? (
-                          <CheckCircle
+                          <Check
                             size={12}
-                            weight="fill"
+                            weight="bold"
                             className="mt-0.5 shrink-0 text-[var(--accent-ink)]"
                             aria-hidden="true"
                           />
@@ -693,7 +698,7 @@ export function RunControls({
         <div className="flex shrink-0 items-center gap-1.5">
           {isLoading ? (
             <span className="inline-flex items-center gap-1.5 font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">
-              <SpinnerGap size={11} weight="bold" className="animate-spin" aria-hidden="true" />
+              <PixelRing size={11} />
               Preparing the run
             </span>
           ) : effectiveStatus === 'running' && onStop ? (

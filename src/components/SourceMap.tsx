@@ -540,7 +540,7 @@ export function SourceMap({
                       {isLit && (
                         <span
                           aria-hidden="true"
-                          className="absolute inset-y-1.5 left-0 w-[2px] rounded-full bg-[var(--accent)]"
+                          className="absolute inset-y-1.5 left-0 w-[2px] rounded-[1px] bg-[var(--accent)]"
                         />
                       )}
                       <span className="flex items-baseline justify-between gap-2">
@@ -625,17 +625,21 @@ export function SourceMap({
                       : undefined
                   }
                 />
-                <circle
-                  cx={line.startX}
-                  cy={line.startY}
-                  r={isLit ? 2.3 : 1.7}
+                <rect
+                  x={line.startX - (isLit ? 2.3 : 1.7)}
+                  y={line.startY - (isLit ? 2.3 : 1.7)}
+                  width={(isLit ? 2.3 : 1.7) * 2}
+                  height={(isLit ? 2.3 : 1.7) * 2}
+                  rx={0.6}
                   fill={isLit ? 'var(--accent)' : 'var(--line-strong)'}
                   opacity={isLit ? 1 : 0.72}
                 />
-                <circle
-                  cx={line.endX}
-                  cy={line.endY}
-                  r={isLit ? 2.1 : 1.5}
+                <rect
+                  x={line.endX - (isLit ? 2.1 : 1.5)}
+                  y={line.endY - (isLit ? 2.1 : 1.5)}
+                  width={(isLit ? 2.1 : 1.5) * 2}
+                  height={(isLit ? 2.1 : 1.5) * 2}
+                  rx={0.6}
                   fill={isLit ? 'var(--accent)' : 'var(--line-strong)'}
                   opacity={isLit ? 1 : 0.72}
                 />

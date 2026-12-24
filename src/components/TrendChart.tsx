@@ -425,7 +425,7 @@ export function TrendChart({
                     <span className="mb-1 block font-medium text-[var(--ink-2)]">{activeLabel}</span>
                     {visibleSeries.map((entry) => (
                       <span key={entry.label} className="flex items-center gap-2">
-                        <span className="size-2 shrink-0 rounded-full" style={{ backgroundColor: colorForSeries(series.indexOf(entry), entry) }} />
+                        <span className="grain-dot size-2" style={{ backgroundColor: colorForSeries(series.indexOf(entry), entry) }} />
                         <span className="truncate text-[var(--ink-3)]">{entry.label}</span>
                         <span className="ml-auto font-medium">{formatValue(entry.values[activeIndex])}</span>
                       </span>
@@ -446,7 +446,7 @@ export function TrendChart({
         <div className="plot-legend mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--line)] pt-3 text-[length:var(--t-meta)] text-[var(--ink-3)]">
           {series.filter((entry) => !entry.previous).map((entry) => (
             <span key={entry.label} className="inline-flex items-center gap-1.5">
-              <span aria-hidden="true" className="size-2 rounded-full" style={{ backgroundColor: colorForSeries(series.indexOf(entry), entry) }} />
+              <span aria-hidden="true" className="grain-dot size-2" style={{ backgroundColor: colorForSeries(series.indexOf(entry), entry) }} />
               {entry.label}
             </span>
           ))}

@@ -320,7 +320,7 @@ export function AiAnswer({
                     key={`line-${lineIndex}`}
                     className="flex gap-2 text-[length:var(--t-body)] leading-[1.68] text-[var(--ink-2)]"
                   >
-                    <span aria-hidden="true" className="mt-[0.68em] size-1 shrink-0 rounded-full bg-[var(--accent-ink)]" />
+                    <span aria-hidden="true" className="grain-dot mt-[0.68em] size-1 bg-[var(--accent-ink)]" />
                     <span className="min-w-0">
                       {line.map((part, partIndex) => renderInline(part, `part-${partIndex}`))}
                     </span>

@@ -319,7 +319,7 @@ export function UsageMeter({
       {isLoading ? (
         <div className="mt-4 flex flex-col gap-3" aria-hidden="true">
           <span className="skeleton-sweep block h-[28px] w-[188px] rounded-[5px] bg-[var(--bg-track)]" />
-          <span className="skeleton-sweep block h-[10px] w-full rounded-full bg-[var(--bg-track)]" />
+          <span className="skeleton-sweep block h-[10px] w-full rounded-[3px] bg-[var(--bg-track)]" />
           <span className="skeleton-sweep block h-[30px] w-full rounded-[5px] bg-[var(--bg-track)]" />
         </div>
       ) : (
@@ -372,7 +372,7 @@ export function UsageMeter({
                   onBlur={() => setHoveredPart(null)}
                   className="tactile-press focus-ring"
                 >
-                  <span className="size-2 shrink-0 rounded-full" aria-hidden="true" style={{ backgroundColor: color }} />
+                  <span className="grain-dot size-2" aria-hidden="true" style={{ backgroundColor: color }} />
                   <span className="truncate">{label}</span>{' '}
                   <span className="ml-auto font-medium tabular-nums text-[var(--ink-1)]">{formatNumber(value)}</span>
                 </button>
@@ -403,7 +403,7 @@ export function UsageMeter({
                   if (!busy && pinned === null && used.length) setPinned(0);
                 }}
                 onBlur={() => setPinned(null)}
-                className="usage-track focus-ring flex w-full items-center rounded-full"
+                className="usage-track focus-ring flex w-full items-center rounded-[3px]"
               >
                 {segments.map((entry, index) => {
                   const dimmed = activePartIndex !== null && activePartIndex !== index;
@@ -411,7 +411,7 @@ export function UsageMeter({
                     <span
                       key={entry.label}
                       aria-hidden="true"
-                      className={`block h-2 ${segmentTransition}`}
+                      className={`fill-grain block h-2 ${segmentTransition}`}
                       style={{
                         width: `${entry.length}%`,
                         backgroundColor: entry.color,
@@ -544,10 +544,10 @@ export function UsageMeter({
                             ? `${formatLimitValue(limit, limit.used)}${limit.unit ? ` ${limit.unit}` : ''}, unlimited`
                             : `${formatLimitValue(limit, limit.used)} of ${formatLimitValue(limit, limit.total ?? 0)}${limit.unit ? ` ${limit.unit}` : ''}`
                         }
-                        className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-[var(--bg-track)]"
+                        className="mt-1.5 h-1 w-full overflow-hidden rounded-[2px] bg-[var(--bg-track)]"
                       >
                         <span
-                          className={`block h-full rounded-full ${segmentTransition}`}
+                          className={`fill-grain block h-full rounded-[2px] ${segmentTransition}`}
                           style={{
                             width: unlimited ? '100%' : `${limitPercent}%`,
                             backgroundColor: unlimited ? 'transparent' : tone,
@@ -570,7 +570,7 @@ export function UsageMeter({
         <span className="inline-flex min-w-0 items-center gap-1.5">
           <span
             aria-hidden="true"
-            className="inline-block h-[6px] w-[6px] shrink-0 rounded-full"
+            className="grain-dot inline-block h-[6px] w-[6px]"
             style={{ backgroundColor: levelInk }}
           />
           <span className="text-[length:var(--t-meta)] text-[var(--ink-3)]">
@@ -582,8 +582,8 @@ export function UsageMeter({
             type="button"
             disabled={busy}
             onClick={() => onAction(level)}
-            className={`focus-ring shrink-0 ${
-              level === 'ok' ? 'btn-quiet !h-7' : 'btn !h-7 !gap-1.5 primary-action !px-2.5'
+            className={`focus-ring tactile-press shrink-0 ${
+              level === 'ok' ? 'btn-quiet !h-7 !rounded-[7px]' : 'btn !h-7 !gap-1.5 primary-action !rounded-[7px] !px-2.5'
             }`}
           >
             <span>{level === 'ok' ? 'Upgrade' : 'Add credits'}</span>

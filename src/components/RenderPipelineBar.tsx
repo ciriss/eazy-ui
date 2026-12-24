@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { motion } from 'motion/react';
-import { ArrowCounterClockwise, Check, Pause, Play, WarningCircle } from '@phosphor-icons/react';
+import { ArrowCounterClockwise, Check, Pause, Play, Warning } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
 
@@ -164,13 +164,13 @@ export function RenderPipelineBar({
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-3.5 pb-3 sm:flex-nowrap">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {resolvedStatus === 'failed' ? (
-            <WarningCircle size={15} weight="bold" className="shrink-0 text-[var(--danger-ink)]" />
+            <Warning size={15} weight="bold" className="shrink-0 text-[var(--danger-ink)]" />
           ) : resolvedStatus === 'ready' ? (
-            <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--success-soft)] text-[var(--success-ink)]">
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-[5px] bg-[var(--success-soft)] text-[var(--success-ink)]">
               <Check size={10} weight="bold" />
             </span>
           ) : (
-            <span aria-hidden="true" className={isRunning ? 'live-mark text-[var(--accent-ink)]' : 'size-2 rounded-full bg-[var(--ink-4)]'} />
+            <span aria-hidden="true" className={isRunning ? 'live-mark text-[var(--accent-ink)]' : 'grain-dot size-2 bg-[var(--ink-4)]'} />
           )}
 
           <div className="min-w-0">
@@ -233,10 +233,10 @@ export function RenderPipelineBar({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(pct)}
-          className="well relative h-3 w-full overflow-hidden rounded-full"
+          className="well relative h-3 w-full overflow-hidden rounded-[3px]"
         >
           <div
-            className={`progress-value relative h-full overflow-hidden rounded-full ${isLoading ? 'skeleton-sweep' : ''}`}
+            className={`progress-value relative h-full overflow-hidden rounded-[3px] ${isLoading ? 'skeleton-sweep' : ''}`}
             style={{
               width: `${pct.toFixed(2)}%`,
               background:
@@ -244,7 +244,7 @@ export function RenderPipelineBar({
                   ? 'var(--danger)'
                   : resolvedStatus === 'ready'
                     ? 'var(--success)'
-                    : 'linear-gradient(90deg, var(--accent), var(--viz-5) 58%, var(--viz-2))',
+                    : 'var(--viz-5)',
               transition: reducedMotion ? 'none' : 'width 160ms linear',
             }}
           />
@@ -283,7 +283,7 @@ export function RenderPipelineBar({
               <span className="relative z-10 flex min-w-0 items-center gap-2">
                 <span
                   aria-hidden="true"
-                  className={`grid size-5 shrink-0 place-items-center rounded-full text-[length:var(--t-micro)] tabular-nums ${
+                  className={`grid size-5 shrink-0 place-items-center rounded-[5px] text-[length:var(--t-micro)] tabular-nums ${
                     stageState === 'active'
                       ? 'bg-[var(--accent)] text-[var(--ink-on-accent)]'
                       : stageState === 'done'

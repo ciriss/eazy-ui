@@ -43,7 +43,7 @@
   height: 8px;
   width: 8px;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
+  border-radius: 1.5px;
   background: currentColor;
   box-shadow: 0 0 0 2px var(--bg-panel), 0 0 0 5px color-mix(in srgb, currentColor 18%, transparent);
 }
@@ -230,8 +230,9 @@
   background: linear-gradient(var(--bg-track) 0 0) center / 100% 8px no-repeat;
 }
 
-.usage-track > span:first-child { border-radius: 6px 0 0 6px; }
-.usage-track > span:last-child { border-radius: 0 6px 6px 0; }
+.usage-track > span:first-child { border-radius: 3px 0 0 3px; }
+.usage-track > span:last-child { border-radius: 0 3px 3px 0; }
+.usage-track > span:only-child { border-radius: 3px; }
 
 .usage-legend {
   display: grid;

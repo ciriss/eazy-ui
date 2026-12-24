@@ -385,7 +385,7 @@ export function ContactSheet({
                   {frame.status === 'warn' && (
                     <span
                       aria-label="Issue detected"
-                      className="size-2 shrink-0 rounded-full bg-[var(--warning)]"
+                      className="grain-dot size-2 bg-[var(--warning)]"
                     />
                   )}
                 </div>

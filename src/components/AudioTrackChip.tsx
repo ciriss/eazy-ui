@@ -395,12 +395,12 @@ export function AudioTrackChip({
                   {isDownbeat && (
                     <span
                       aria-hidden="true"
-                      className="absolute top-1.5 size-[3px] rounded-full bg-[var(--ink-4)]/70"
+                      className="grain-dot absolute top-1.5 size-[3px] bg-[var(--ink-4)]/70"
                     />
                   )}
                   <span
                     aria-hidden="true"
-                    className="w-full max-w-[5px] rounded-full transition-[background-color,transform,opacity] duration-100"
+                    className="w-full max-w-[5px] rounded-[1px] transition-[background-color,transform,opacity] duration-100"
                     style={{
                       height: `${Math.max(3, Math.round(amp * 40))}px`,
                       background: barBg,
@@ -434,7 +434,7 @@ export function AudioTrackChip({
               }}
             >
               {engaged && (
-                <span className="absolute -top-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[var(--accent)]" />
+                <span className="grain-dot absolute -top-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 bg-[var(--accent)]" />
               )}
             </span>
           </div>
