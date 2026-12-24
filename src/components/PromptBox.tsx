@@ -827,66 +827,68 @@ export function PromptBox({
                       : 'bg-[var(--bg-raised)] text-[var(--ink-4)]'
                   }`}
                 >
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    {isLoading || submitting ? (
-                      <motion.span
-                        key="loading"
-                        initial={reducedMotion ? false : { opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
-                        transition={reducedMotion ? { duration: 0 } : { duration: 0.14 }}
-                        className="inline-flex text-[var(--ink-4)]"
-                      >
-                        <PixelRing size={16} spinning={!reducedMotion} durationMs={1100} />
-                      </motion.span>
-                    ) : sent ? (
-                      <motion.svg
-                        key="sent"
-                        aria-hidden="true"
-                        viewBox="0 0 18 18"
-                        className="h-[18px] w-[18px]"
-                        initial={reducedMotion ? false : { opacity: 0, scale: 0.68 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.82 }}
-                        transition={
-                          reducedMotion
-                            ? { duration: 0 }
-                            : { type: 'spring', stiffness: 540, damping: 23 }
-                        }
-                      >
-                        <motion.path
-                          d="M3.75 9.45L7.35 13.05L14.25 5.45"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.15"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          initial={{ pathLength: reducedMotion ? 1 : 0 }}
-                          animate={{ pathLength: 1 }}
+                  <span className="grid h-[18px] w-[18px] place-items-center [&>*]:col-start-1 [&>*]:row-start-1">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      {isLoading || submitting ? (
+                        <motion.span
+                          key="loading"
+                          initial={reducedMotion ? false : { opacity: 0, scale: 0.8 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
+                          transition={reducedMotion ? { duration: 0 } : { duration: 0.14 }}
+                          className="inline-flex text-[var(--ink-4)]"
+                        >
+                          <PixelRing size={16} spinning={!reducedMotion} durationMs={1100} />
+                        </motion.span>
+                      ) : sent ? (
+                        <motion.span
+                          key="sent"
+                          initial={reducedMotion ? false : { opacity: 0, scale: 0.68 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.82 }}
                           transition={
                             reducedMotion
                               ? { duration: 0 }
-                              : { duration: 0.24, ease: [0.23, 1, 0.32, 1], delay: 0.02 }
+                              : { type: 'spring', stiffness: 540, damping: 23 }
                           }
-                        />
-                      </motion.svg>
-                    ) : (
-                      <motion.span
-                        key="idle"
-                        initial={reducedMotion ? false : { opacity: 0, y: 4, scale: 0.86 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -5, scale: 0.86 }}
-                        transition={
-                          reducedMotion
-                            ? { duration: 0 }
-                            : { type: 'spring', stiffness: 500, damping: 28 }
-                        }
-                        className="inline-flex items-center justify-center"
-                      >
-                        <ArrowUp size={18} weight="bold" />
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
+                          className="inline-flex items-center justify-center"
+                        >
+                          <svg aria-hidden="true" viewBox="0 0 18 18" className="h-[18px] w-[18px]">
+                            <motion.path
+                              d="M3.75 9.45L7.35 13.05L14.25 5.45"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.15"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              initial={{ pathLength: reducedMotion ? 1 : 0 }}
+                              animate={{ pathLength: 1 }}
+                              transition={
+                                reducedMotion
+                                  ? { duration: 0 }
+                                  : { duration: 0.24, ease: [0.23, 1, 0.32, 1], delay: 0.02 }
+                              }
+                            />
+                          </svg>
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="idle"
+                          initial={reducedMotion ? false : { opacity: 0, y: 4, scale: 0.86 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -5, scale: 0.86 }}
+                          transition={
+                            reducedMotion
+                              ? { duration: 0 }
+                              : { type: 'spring', stiffness: 500, damping: 28 }
+                          }
+                          className="inline-flex items-center justify-center"
+                        >
+                          <ArrowUp size={18} weight="bold" />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </span>
                 </motion.button>
               </div>
             </div>

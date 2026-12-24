@@ -668,6 +668,43 @@ try {
     `End=${atEnd}, wrap=${wrapped}, click=${afterClick}, drag=${afterDrag}`,
   );
 
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await route('prompt-box');
+  const dispatch = page.getByRole('button', { name: 'Dispatch prompt' });
+  await dispatch.click();
+  await page.getByRole('button', { name: 'Prompt validated' }).waitFor();
+  await page.getByRole('button', { name: 'Dispatch prompt' }).waitFor();
+  const returnOffsets = await page.evaluate(async () => {
+    const samples = [];
+    const started = performance.now();
+    while (performance.now() - started < 520) {
+      const button = document.querySelector('button[aria-label="Dispatch prompt"]');
+      if (button) {
+        const rect = button.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        for (const icon of button.querySelectorAll('svg')) {
+          const iconRect = icon.getBoundingClientRect();
+          if (iconRect.width < 14 || iconRect.width > 20) continue;
+          let opacity = 1;
+          let node = icon;
+          while (node && node !== button) {
+            opacity *= Number(getComputedStyle(node).opacity);
+            node = node.parentElement;
+          }
+          if (opacity > 0.08) samples.push(+(iconRect.left + iconRect.width / 2 - cx).toFixed(2));
+        }
+      }
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+    return samples;
+  });
+  const maxReturnOffset = returnOffsets.reduce((max, offset) => Math.max(max, Math.abs(offset)), 0);
+  record(
+    'prompt-box:dispatch-return-center',
+    returnOffsets.length > 8 && maxReturnOffset <= 1,
+    `Return sampled ${returnOffsets.length} visible icon frames; max horizontal offset ${maxReturnOffset}px`,
+  );
+
   const phone = await browser.newPage({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
   phone.on('pageerror', (error) => errors.push(error.message));
   await phone.emulateMedia({ reducedMotion: 'reduce' });
