@@ -27,8 +27,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
 import { createStaticServer } from './verify/static-server.mjs';
+import { launchChrome } from './verify/browser.mjs';
 
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -41,17 +41,6 @@ const VIEWPORTS = {
   mobile: { width: 375, height: 812, isMobile: true, hasTouch: true },
 };
 
-const CHROME_CANDIDATES = [
-  process.env.CHROME_PATH,
-  process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  '/usr/bin/google-chrome',
-  '/usr/bin/google-chrome-stable',
-  '/usr/bin/chromium',
-  '/usr/bin/chromium-browser',
-  '/opt/homebrew/bin/chromium',
-].filter(Boolean);
 
 function parseArgs(argv) {
   const options = {
@@ -103,17 +92,6 @@ function safeName(route) {
   return route.replace(/^hash:/, '').replace(/[^a-z0-9-]+/gi, '_').slice(0, 80) || 'route';
 }
 
-function resolveChrome() {
-  for (const candidate of CHROME_CANDIDATES) {
-    try {
-      if (fs.statSync(candidate).isFile()) return candidate;
-    } catch {
-      // next
-    }
-  }
-  throw new Error('No Chrome binary found; set CHROME_PATH to test locally.');
-}
-
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (!fs.existsSync(path.join(options.dist, 'index.html'))) {
@@ -123,17 +101,7 @@ async function main() {
   fs.mkdirSync(options.out, { recursive: true });
 
   const server = await createStaticServer({ rootDir: options.dist });
-  const browser = await chromium.launch({
-    executablePath: resolveChrome(),
-    args: [
-      '--no-sandbox',
-      '--disable-dev-shm-usage',
-      '--disable-gpu',
-      '--autoplay-policy=no-user-gesture-required',
-      '--mute-audio',
-      '--force-color-profile=srgb',
-    ],
-  });
+  const { browser } = await launchChrome();
 
   const failures = [];
   try {

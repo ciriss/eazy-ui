@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
+import { formatClockSeconds } from '../utils/format';
 import { motion } from 'motion/react';
 import {
   Check,
@@ -62,11 +63,7 @@ const RISK_META: Record<
   high: { label: 'High risk', ink: 'var(--danger-ink)', surface: 'var(--danger-soft)', Icon: ShieldWarning },
 };
 
-function formatClock(totalSeconds: number): string {
-  const safe = Math.max(0, Math.floor(totalSeconds));
-  const minutes = Math.floor(safe / 60);
-  return `${minutes}:${String(safe % 60).padStart(2, '0')}`;
-}
+const formatClock = (totalSeconds: number): string => formatClockSeconds(totalSeconds, 'floor');
 
 function countdownSentence(totalSeconds: number): string {
   return `Expires in ${totalSeconds} seconds unless approved or denied.`;

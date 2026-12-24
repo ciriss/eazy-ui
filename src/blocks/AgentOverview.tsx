@@ -6,6 +6,11 @@ import { SegmentedControl } from '../components/SegmentedControl';
 import { StatCard, type StatCardRange } from '../components/StatCard';
 import { TrendChart, type TrendSeries } from '../components/TrendChart';
 import { UsageMeter, type UsageDay, type UsageLimit, type UsageCategory } from '../components/UsageMeter';
+import {
+  buildUtcDayLabels,
+  makeDeterministicSeries as makeSeries,
+  type DeterministicSeriesOptions as SeriesOptions,
+} from '../utils/format';
 
 /**
  * AgentOverview — one agent read as an operations page.
@@ -27,49 +32,8 @@ const AGENT = { id: 'atlas', name: 'Atlas', model: 'Sonnet 4.5', fleet: 3 };
 
 /** Demo anchor fixed to a date, so labels never depend on the visitor clock. */
 const ANCHOR_UTC = Date.UTC(2026, 2, 8);
-const DAY_MS = 86_400_000;
-const DAY_FORMAT = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  timeZone: 'UTC',
-});
 const INTEGER_FORMAT = new Intl.NumberFormat('en-US');
-
-function dayLabels(count: number): string[] {
-  const labels: string[] = [];
-  for (let offset = count - 1; offset >= 0; offset -= 1) {
-    labels.push(DAY_FORMAT.format(new Date(ANCHOR_UTC - offset * DAY_MS)));
-  }
-  return labels;
-}
-
-interface SeriesOptions {
-  seed: number;
-  length: number;
-  base: number;
-  drift: number;
-  jitter: number;
-  min: number;
-  max: number;
-  decimals?: number;
-}
-
-/** A deterministic wandering series: the same shape on every render. */
-function makeSeries({ seed, length, base, drift, jitter, min, max, decimals = 0 }: SeriesOptions): number[] {
-  let state = seed >>> 0;
-  const next = () => {
-    state = (state * 1_664_525 + 1_013_904_223) >>> 0;
-    return state / 4_294_967_296;
-  };
-  let value = base - drift * 0.5;
-  const values: number[] = [];
-  for (let index = 0; index < length; index += 1) {
-    value += drift / Math.max(1, length - 1) + (next() - 0.5) * jitter * 2;
-    value = Math.min(max, Math.max(min, value));
-    values.push(Number(value.toFixed(decimals)));
-  }
-  return values;
-}
+const dayLabels = (count: number) => buildUtcDayLabels(ANCHOR_UTC, count);
 
 interface StatDefinition {
   key: string;

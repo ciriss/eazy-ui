@@ -14,6 +14,7 @@ import {
 import { DataTable, type DataColumn } from '../components/DataTable';
 import { SegmentedControl } from '../components/SegmentedControl';
 import { ProgressBar } from '../components/Progress';
+import { buildUtcDayLabels } from '../utils/format';
 
 /**
  * UsageDashboard — model usage for one project.
@@ -45,21 +46,8 @@ const RANGE_DEFINITIONS: RangeDefinition[] = [
 ];
 
 const ANCHOR_UTC = Date.UTC(2026, 2, 4);
-const DAY_MS = 86_400_000;
-const DAY_FORMAT = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  timeZone: 'UTC',
-});
 const NUMBER_FORMAT = new Intl.NumberFormat('en-US');
-
-function dayLabels(length: number): string[] {
-  const labels: string[] = [];
-  for (let offset = length - 1; offset >= 0; offset -= 1) {
-    labels.push(DAY_FORMAT.format(new Date(ANCHOR_UTC - offset * DAY_MS)));
-  }
-  return labels;
-}
+const dayLabels = (length: number) => buildUtcDayLabels(ANCHOR_UTC, length);
 
 /** Deterministic wandering series: plausible day-to-day movement, same on every render. */
 function wander(seed: number, length: number, base: number, spread: number, floor: number): number[] {

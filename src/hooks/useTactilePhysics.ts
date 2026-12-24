@@ -370,9 +370,9 @@ export function computeMagneticDetent(
   let effectiveTolerance = tolerance;
   for (let i = 0; i < targets.length; i += 1) {
     const other = targets[i];
-    if (!Number.isFinite(other)) continue;
+    if (!Number.isFinite(other) || other === closestTarget) continue;
     const gap = Math.abs(other - closestTarget);
-    if (gap > 1e-9 && gap * 0.5 < effectiveTolerance) {
+    if (gap * 0.5 < effectiveTolerance) {
       effectiveTolerance = gap * 0.5;
     }
   }
@@ -447,7 +447,8 @@ export function usePointerMovedGuard(thresholdPx = 2): PointerMovedGuard {
     };
 
     const shouldAcceptPointerMove = (event: PointerPositionEvent): boolean => {
-      const threshold = Math.max(0, thresholdRef.current);
+      const rawThreshold = thresholdRef.current;
+      const threshold = Number.isFinite(rawThreshold) ? Math.max(0, rawThreshold) : 0;
       const prev = lastPosRef.current;
 
       if (prev === null) {

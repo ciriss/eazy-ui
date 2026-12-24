@@ -55,10 +55,10 @@ function evalCubic1D(u: number, p1: number, p2: number): number {
 }
 
 function solveBezierUForX(targetX: number, x1: number, x2: number): number {
-  if (targetX <= 0) return 0;
+  if (!Number.isFinite(targetX) || targetX <= 0) return 0;
   if (targetX >= 1) return 1;
-  const cx1 = Math.min(1, Math.max(0, x1));
-  const cx2 = Math.min(1, Math.max(0, x2));
+  const cx1 = Number.isFinite(x1) ? Math.min(1, Math.max(0, x1)) : 0;
+  const cx2 = Number.isFinite(x2) ? Math.min(1, Math.max(0, x2)) : 1;
   let lo = 0;
   let hi = 1;
   for (let i = 0; i < 14; i += 1) {

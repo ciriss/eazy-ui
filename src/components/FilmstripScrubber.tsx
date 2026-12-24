@@ -13,6 +13,9 @@ import {
   type FilmstripFrame,
 } from '../data/primitives';
 import { computeMagneticDetent, useMachinedRim } from '../hooks/useTactilePhysics';
+import { formatTimecode } from '../utils/format';
+
+export { formatTimecode };
 
 export interface FilmstripScrubberProps {
   title?: string;
@@ -24,16 +27,6 @@ export interface FilmstripScrubberProps {
   className?: string;
 }
 
-function pad(value: number): string {
-  return String(Math.floor(value)).padStart(2, '0');
-}
-
-export function formatTimecode(ms: number): string {
-  const totalTenths = Math.round(Math.max(0, ms) / 100);
-  const minutes = Math.floor(totalTenths / 600);
-  const tenths = totalTenths % 600;
-  return `${pad(minutes)}:${(tenths / 10).toFixed(1).padStart(4, '0')}`;
-}
 
 export function FilmstripScrubber({
   title = 'Timeline',

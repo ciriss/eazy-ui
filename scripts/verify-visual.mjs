@@ -46,6 +46,13 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { createStaticServer } from './verify/static-server.mjs';
 import { readLibrarySections, readStudioPrimitives } from './verify/studio-source.mjs';
+import {
+  CHROME_CANDIDATES,
+  DEFAULT_CHROME_ARGS as CHROME_ARGS,
+  chunkItems,
+  defaultConcurrency,
+  resolveChromePath,
+} from './verify/browser.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -116,29 +123,7 @@ const BENIGN_RESOURCE_PATTERNS = [
   /\/favicon\.ico(?:$|\?)/,
 ];
 
-const CHROME_CANDIDATES = [
-  process.env.CHROME_PATH,
-  process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  '/usr/bin/google-chrome',
-  '/usr/bin/google-chrome-stable',
-  '/usr/bin/chromium',
-  '/usr/bin/chromium-browser',
-  '/snap/bin/chromium',
-  '/opt/homebrew/bin/chromium',
-].filter(Boolean);
 
-const CHROME_ARGS = [
-  '--no-sandbox',
-  '--disable-dev-shm-usage',
-  // Environment-only policies: no GPU and no autoplay gesture requirement, so
-  // headless CI cannot fail a check for reasons that are not product behavior.
-  '--disable-gpu',
-  '--autoplay-policy=no-user-gesture-required',
-  '--mute-audio',
-  '--force-color-profile=srgb',
-];
 
 /* ------------------------------------------------------------------ */
 /* Small utilities                                                     */
@@ -189,16 +174,6 @@ function readPlaywrightCoreVersion() {
   }
 }
 
-function resolveChromePath() {
-  for (const candidate of CHROME_CANDIDATES) {
-    try {
-      if (fs.statSync(candidate).isFile()) return candidate;
-    } catch {
-      // Keep looking.
-    }
-  }
-  return null;
-}
 
 function parseArguments(argv) {
   const options = {
@@ -703,6 +678,21 @@ class CheckReport {
   }
 }
 
+class BufferedReport {
+  constructor() {
+    this.checks = [];
+  }
+
+  add(check) {
+    this.checks.push(check);
+    return check;
+  }
+
+  flushInto(target) {
+    for (const check of this.checks) target.add(check);
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Check A/B/F: static server contract                                 */
 /* ------------------------------------------------------------------ */
@@ -778,6 +768,7 @@ async function runStaticServerContractChecks({ origin, report }) {
 async function runStageRouteChecks({
   page,
   diagnostics,
+  sessions,
   viewport,
   viewsDir,
   items,
@@ -785,115 +776,122 @@ async function runStageRouteChecks({
   screenshots = true,
   report,
 }) {
-  console.log(
-    `\n── Stage routes · ${theme} · ${viewport.id} ${viewport.width}x${viewport.height} ──`,
-  );
-  for (const item of items) {
-    const section = item.section ?? 'components';
-    const id = item.id ?? item;
-    const label = section === 'components' ? id : `${section}-${id}`;
-    const check = {
-      id: `stage:${theme}:${viewport.id}:${label}`,
-      group: 'stage-routes',
-      pass: false,
-      detail: '',
-      counts: {},
-      artifacts: [],
-    };
-    try {
-      await setStudioRoute(page, { section, item: id, view: 'stage' });
-      await waitForRoute(page, { section, item: id, view: 'stage' });
-      await settle(page, 90);
-      const present = await page.evaluate(
-        ({ expectedSection, expectedId }) =>
-          expectedSection === 'components'
-            ? document.querySelector(`[data-stage-component="${expectedId}"]`) !== null
-            : document.querySelector(`[data-plate="${expectedId}"]`) !== null,
-        { expectedSection: section, expectedId: id },
-      );
-      const overflow = await measureOverflow(page);
-      // A centered flex scroll container silently clips the top of over-tall
-      // content: at scrollTop=0 the content's top edge sits above the port.
-      const vertical = await page.evaluate(() => {
-        const root = document.querySelector('[data-stage-component]');
-        if (!root) return null;
-        // The stage overlays absolutely positioned chrome (summary, corners,
-        // ledger); the scrollable content is the first in-flow child.
-        const content = [...root.children].find((element) => {
-          const style = window.getComputedStyle(element);
-          if (style.position === 'absolute' || style.position === 'fixed') return false;
-          if (element.getAttribute('aria-hidden') === 'true') return false;
-          return element.getBoundingClientRect().height > 0;
-        });
-        if (!content) return null;
-        const rootRect = root.getBoundingClientRect();
-        const contentRect = content.getBoundingClientRect();
-        return {
-          clippedTop: Math.max(0, Math.round(rootRect.top - contentRect.top)),
-          scrollTop: Math.round(root.scrollTop),
-          scrollHeight: root.scrollHeight,
-          clientHeight: root.clientHeight,
+  const workers = sessions && sessions.length > 0 ? sessions : [{ page, diagnostics }];
+  const shards = chunkItems(items, workers.length);
+  const shardReports = await Promise.all(
+    shards.map(async (shardItems, shardIdx) => {
+      const worker = workers[shardIdx];
+      const localReport = new BufferedReport();
+      for (const item of shardItems) {
+        const section = item.section ?? 'components';
+        const id = item.id ?? item;
+        const label = section === 'components' ? id : `${section}-${id}`;
+        const check = {
+          id: `stage:${theme}:${viewport.id}:${label}`,
+          group: 'stage-routes',
+          pass: false,
+          detail: '',
+          counts: {},
+          artifacts: [],
         };
-      });
-      let screenshotBytes = null;
-      let screenshotPath = null;
-      if (screenshots) {
-        screenshotPath = path.join(viewsDir, `stage-${label}.png`);
-        screenshotBytes = await captureScreenshot(page, screenshotPath);
-      }
-      const issues = diagnostics.take();
-      const clippedTop = vertical?.clippedTop ?? 0;
-      const pass =
-        present &&
-        overflow.overflowPx <= OVERFLOW_TOLERANCE_PX &&
-        clippedTop <= 2 &&
-        issues.issueCount === 0 &&
-        (screenshots ? screenshotBytes >= MIN_SCREENSHOT_BYTES : true);
-
-      check.pass = pass;
-      check.counts = {
-        present,
-        clippedTop,
-        scrollTop: vertical?.scrollTop ?? null,
-        ...overflow,
-        ...diagnosticsCounts(issues),
-        ...(screenshots ? { screenshotBytes } : {}),
-      };
-      check.artifacts = screenshotPath ? [toRepoRelative(screenshotPath)] : [];
-      check.detail = [
-        `present=${present}`,
-        `clippedTop=${clippedTop}px`,
-        `overflow=${overflow.overflowPx}px (scrollWidth=${overflow.scrollWidth}, innerWidth=${overflow.innerWidth})`,
-        `console/page errors=${issues.consoleErrors.length + issues.pageErrors.length}`,
-        `failed requests=${issues.failedResponses.length + issues.failedRequests.length}`,
-        issues.ignored.length > 0 ? `ignored benign requests=${issues.ignored.length}` : null,
-      ]
-        .filter(Boolean)
-        .join(', ');
-
-      if (!pass) {
-        const reasons = [];
-        if (!present) reasons.push(`stage root for ${section}/${id} not found`);
-        if (clippedTop > 2) {
-          reasons.push(`stage content top is clipped ${clippedTop}px above the scrollport at scrollTop=0`);
-        }
-        if (overflow.overflowPx > OVERFLOW_TOLERANCE_PX) {
-          reasons.push(
-            `horizontal overflow ${overflow.overflowPx}px exceeds ${OVERFLOW_TOLERANCE_PX}px tolerance (scrollWidth=${overflow.scrollWidth} innerWidth=${overflow.innerWidth})`,
+        try {
+          await setStudioRoute(worker.page, { section, item: id, view: 'stage' });
+          await waitForRoute(worker.page, { section, item: id, view: 'stage' });
+          await settle(worker.page, 35);
+          const present = await worker.page.evaluate(
+            ({ expectedSection, expectedId }) =>
+              expectedSection === 'components'
+                ? document.querySelector(`[data-stage-component="${expectedId}"]`) !== null
+                : document.querySelector(`[data-plate="${expectedId}"]`) !== null,
+            { expectedSection: section, expectedId: id },
           );
+          const overflow = await measureOverflow(worker.page);
+          // A centered flex scroll container silently clips the top of over-tall
+          // content: at scrollTop=0 the content's top edge sits above the port.
+          const vertical = await worker.page.evaluate(() => {
+            const root = document.querySelector('[data-stage-component]');
+            if (!root) return null;
+            // The stage overlays absolutely positioned chrome (summary, corners,
+            // ledger); the scrollable content is the first in-flow child.
+            const content = [...root.children].find((element) => {
+              const style = window.getComputedStyle(element);
+              if (style.position === 'absolute' || style.position === 'fixed') return false;
+              if (element.getAttribute('aria-hidden') === 'true') return false;
+              return element.getBoundingClientRect().height > 0;
+            });
+            if (!content) return null;
+            const rootRect = root.getBoundingClientRect();
+            const contentRect = content.getBoundingClientRect();
+            return {
+              clippedTop: Math.max(0, Math.round(rootRect.top - contentRect.top)),
+              scrollTop: Math.round(root.scrollTop),
+              scrollHeight: root.scrollHeight,
+              clientHeight: root.clientHeight,
+            };
+          });
+          let screenshotBytes = null;
+          let screenshotPath = null;
+          if (screenshots) {
+            screenshotPath = path.join(viewsDir, `stage-${label}.png`);
+            screenshotBytes = await captureScreenshot(worker.page, screenshotPath);
+          }
+          const issues = worker.diagnostics.take();
+          const clippedTop = vertical?.clippedTop ?? 0;
+          const pass =
+            present &&
+            overflow.overflowPx <= OVERFLOW_TOLERANCE_PX &&
+            clippedTop <= 2 &&
+            issues.issueCount === 0 &&
+            (screenshots ? screenshotBytes >= MIN_SCREENSHOT_BYTES : true);
+
+          check.pass = pass;
+          check.counts = {
+            present,
+            clippedTop,
+            scrollTop: vertical?.scrollTop ?? null,
+            ...overflow,
+            ...diagnosticsCounts(issues),
+            ...(screenshots ? { screenshotBytes } : {}),
+          };
+          check.artifacts = screenshotPath ? [toRepoRelative(screenshotPath)] : [];
+          check.detail = [
+            `present=${present}`,
+            `clippedTop=${clippedTop}px`,
+            `overflow=${overflow.overflowPx}px (scrollWidth=${overflow.scrollWidth}, innerWidth=${overflow.innerWidth})`,
+            `console/page errors=${issues.consoleErrors.length + issues.pageErrors.length}`,
+            `failed requests=${issues.failedResponses.length + issues.failedRequests.length}`,
+            issues.ignored.length > 0 ? `ignored benign requests=${issues.ignored.length}` : null,
+          ]
+            .filter(Boolean)
+            .join(', ');
+
+          if (!pass) {
+            const reasons = [];
+            if (!present) reasons.push(`stage root for ${section}/${id} not found`);
+            if (clippedTop > 2) {
+              reasons.push(`stage content top is clipped ${clippedTop}px above the scrollport at scrollTop=0`);
+            }
+            if (overflow.overflowPx > OVERFLOW_TOLERANCE_PX) {
+              reasons.push(
+                `horizontal overflow ${overflow.overflowPx}px exceeds ${OVERFLOW_TOLERANCE_PX}px tolerance (scrollWidth=${overflow.scrollWidth} innerWidth=${overflow.innerWidth})`,
+              );
+            }
+            if (issues.issueCount > 0) reasons.push(describeIssues(issues));
+            if (screenshots && screenshotBytes < MIN_SCREENSHOT_BYTES) {
+              reasons.push(`screenshot is only ${screenshotBytes} bytes`);
+            }
+            check.detail = `${reasons.join('; ')}; ${check.detail}`;
+          }
+        } catch (error) {
+          check.pass = false;
+          check.detail = `route check crashed: ${truncate(error instanceof Error ? error.message : error, 300)}`;
         }
-        if (issues.issueCount > 0) reasons.push(describeIssues(issues));
-        if (screenshots && screenshotBytes < MIN_SCREENSHOT_BYTES) {
-          reasons.push(`screenshot is only ${screenshotBytes} bytes`);
-        }
-        check.detail = `${reasons.join('; ')}; ${check.detail}`;
+        localReport.add(check);
       }
-    } catch (error) {
-      check.pass = false;
-      check.detail = `route check crashed: ${truncate(error instanceof Error ? error.message : error, 300)}`;
-    }
-    report.add(check);
-  }
+      return localReport;
+    }),
+  );
+  for (const localReport of shardReports) localReport.flushInto(report);
 }
 
 /* ------------------------------------------------------------------ */
@@ -903,6 +901,7 @@ async function runStageRouteChecks({
 async function runSpecChecks({
   page,
   diagnostics,
+  sessions,
   viewport,
   viewsDir,
   items,
@@ -910,7 +909,7 @@ async function runSpecChecks({
   screenshotIds = [],
   report,
 }) {
-  console.log(`\n── Spec sheets · ${theme} · ${viewport.id} ${viewport.width}x${viewport.height} ──`);
+  const workers = sessions && sessions.length > 0 ? sessions : [{ page, diagnostics }];
   const check = {
     id: `spec:${theme}:${viewport.id}`,
     group: 'spec-view',
@@ -923,61 +922,96 @@ async function runSpecChecks({
   const screenshotTargets = new Set(screenshotIds);
   let checked = 0;
   try {
-    for (const item of items) {
-      const section = item.section ?? 'components';
-      const id = item.id ?? item;
-      try {
-        await setStudioRoute(page, { section, item: id, view: 'spec' });
-        await waitForRoute(page, { section, item: id, view: 'spec', sectionCount: 1 });
-        await settle(page, 26);
-        const spec = await page.evaluate(({ expectedId }) => {
-          const sections = [...document.querySelectorAll('[data-spec-section]')];
-          const root = sections[0] ?? null;
-          const text = root ? (root.textContent ?? '') : '';
-          return {
-            count: sections.length,
-            attr: root?.getAttribute('data-spec-section') ?? null,
-            hasCode: root ? root.querySelectorAll('code').length > 0 : false,
-            textLength: text.length,
-          };
-        }, { expectedId: id });
-        const componentOk =
-          section !== 'components' || (spec.hasCode && spec.textLength > 160);
-        const ok =
-          spec.count === 1 && spec.attr === id && spec.textLength > 80 && componentOk;
-        if (!ok) {
-          failures.push(
-            `${section}/${id}: count=${spec.count} attr=${spec.attr} code=${spec.hasCode} text=${spec.textLength}`,
-          );
+    const shards = chunkItems(items, workers.length);
+    const shardOutputs = await Promise.all(
+      shards.map(async (shardItems, shardIdx) => {
+        const worker = workers[shardIdx];
+        const localFailures = [];
+        const localArtifacts = [];
+        let localChecked = 0;
+        for (const item of shardItems) {
+          const section = item.section ?? 'components';
+          const id = item.id ?? item;
+          try {
+            await setStudioRoute(worker.page, { section, item: id, view: 'spec' });
+            await waitForRoute(worker.page, { section, item: id, view: 'spec', sectionCount: 1 });
+            await settle(worker.page, 0);
+            const spec = await worker.page.evaluate(({ expectedId }) => {
+              const sections = [...document.querySelectorAll('[data-spec-section]')];
+              const root = sections[0] ?? null;
+              const text = root ? (root.textContent ?? '') : '';
+              return {
+                count: sections.length,
+                attr: root?.getAttribute('data-spec-section') ?? null,
+                hasCode: root ? root.querySelectorAll('code').length > 0 : false,
+                textLength: text.length,
+              };
+            }, { expectedId: id });
+            const componentOk =
+              section !== 'components' || (spec.hasCode && spec.textLength > 160);
+            const ok =
+              spec.count === 1 && spec.attr === id && spec.textLength > 80 && componentOk;
+            if (!ok) {
+              localFailures.push(
+                `${section}/${id}: count=${spec.count} attr=${spec.attr} code=${spec.hasCode} text=${spec.textLength}`,
+              );
+            }
+            localChecked += 1;
+            const label = section === 'components' ? id : `${section}-${id}`;
+            if (screenshotTargets.has(`${section}:${id}`)) {
+              const screenshotPath = path.join(viewsDir, `spec-${label}.png`);
+              const bytes = await captureScreenshot(worker.page, screenshotPath);
+              if (bytes < MIN_SCREENSHOT_BYTES) localFailures.push(`${section}/${id}: empty screenshot`);
+              localArtifacts.push(toRepoRelative(screenshotPath));
+            }
+          } catch (error) {
+            localFailures.push(
+              `${section}/${id}: ${truncate(error instanceof Error ? error.message : error, 160)}`,
+            );
+          }
         }
-        checked += 1;
-        const label = section === 'components' ? id : `${section}-${id}`;
-        if (screenshotTargets.has(`${section}:${id}`)) {
-          const screenshotPath = path.join(viewsDir, `spec-${label}.png`);
-          const bytes = await captureScreenshot(page, screenshotPath);
-          if (bytes < MIN_SCREENSHOT_BYTES) failures.push(`${section}/${id}: empty screenshot`);
-          check.artifacts.push(toRepoRelative(screenshotPath));
-        }
-      } catch (error) {
-        failures.push(
-          `${section}/${id}: ${truncate(error instanceof Error ? error.message : error, 160)}`,
-        );
-      }
+        const overflow = await measureOverflow(worker.page);
+        const issues = worker.diagnostics.take();
+        return { localFailures, localArtifacts, localChecked, overflow, issues };
+      }),
+    );
+
+    let worstOverflow = { innerWidth: viewport.width, scrollWidth: viewport.width, overflowPx: 0 };
+    const mergedIssues = {
+      consoleErrors: [],
+      pageErrors: [],
+      failedResponses: [],
+      failedRequests: [],
+      ignored: [],
+      issueCount: 0,
+    };
+    for (const out of shardOutputs) {
+      failures.push(...out.localFailures);
+      check.artifacts.push(...out.localArtifacts);
+      checked += out.localChecked;
+      if (out.overflow.overflowPx >= worstOverflow.overflowPx) worstOverflow = out.overflow;
+      mergedIssues.consoleErrors.push(...out.issues.consoleErrors);
+      mergedIssues.pageErrors.push(...out.issues.pageErrors);
+      mergedIssues.failedResponses.push(...out.issues.failedResponses);
+      mergedIssues.failedRequests.push(...out.issues.failedRequests);
+      mergedIssues.ignored.push(...out.issues.ignored);
+      mergedIssues.issueCount += out.issues.issueCount;
     }
-    const overflow = await measureOverflow(page);
-    const issues = diagnostics.take();
-    const pass = failures.length === 0 && overflow.overflowPx <= OVERFLOW_TOLERANCE_PX && issues.issueCount === 0;
+    const pass =
+      failures.length === 0 &&
+      worstOverflow.overflowPx <= OVERFLOW_TOLERANCE_PX &&
+      mergedIssues.issueCount === 0;
     check.pass = pass;
     check.counts = {
       items: checked,
       expectedItems: items.length,
       failures: failures.length,
-      ...overflow,
-      ...diagnosticsCounts(issues),
+      ...worstOverflow,
+      ...diagnosticsCounts(mergedIssues),
     };
     check.detail = pass
-      ? `${checked}/${items.length} spec sheets render one [data-spec-section] with props or build notes; overflow=${overflow.overflowPx}px`
-      : `${failures.length} spec failure(s): ${failures.slice(0, 6).join('; ')}${failures.length > 6 ? ' …' : ''}; overflow=${overflow.overflowPx}px`;
+      ? `${checked}/${items.length} spec sheets render one [data-spec-section] with props or build notes; overflow=${worstOverflow.overflowPx}px`
+      : `${failures.length} spec failure(s): ${failures.slice(0, 6).join('; ')}${failures.length > 6 ? ' …' : ''}; overflow=${worstOverflow.overflowPx}px`;
   } catch (error) {
     check.pass = false;
     check.detail = `spec check crashed: ${truncate(error instanceof Error ? error.message : error, 300)}`;
@@ -1145,19 +1179,41 @@ async function runStateInspectorChecks({ page, diagnostics, ids, theme = 'dark',
     try {
       await setStudioRoute(page, { component: id, view: 'stage' });
       await waitForRoute(page, { component: id, view: 'stage' });
-      await settle(page, 60);
+      await settle(page, 24);
 
       const signatures = {};
       const evidence = {};
+      const isAllowlisted = STATE_ALLOWLIST.has(id);
+      const isVisualAllowlisted = STATE_VISUAL_ALLOWLIST.has(id);
       for (const state of INTERACTIVE_STATES) {
         await selectForcedState(page, state.label);
-        await settle(page, 70);
-        const capture = await captureStageSignature(page);
+        await settle(page, state.id === 'default' ? 16 : 18);
+        let capture = await captureStageSignature(page);
         if (!capture.ok) {
           throw new Error(`could not capture stage DOM for state "${state.id}": ${capture.reason}`);
         }
+        let stateEv = await captureStateEvidence(page);
+        // Adaptive settle: if a non-default state has not diverged yet (e.g. mid-transition),
+        // wait one extra frame window and re-sample before declaring a failure.
+        if (state.id !== 'default' && !isAllowlisted) {
+          const sameDom = capture.digest === signatures.default;
+          const needsStyle =
+            !isVisualAllowlisted &&
+            (state.id === 'hover' || state.id === 'focus-visible' || state.id === 'active');
+          const visualDelta = needsStyle ? compareStateEvidence(evidence.default, stateEv) : null;
+          const sameStyle =
+            visualDelta !== null &&
+            visualDelta.rootChanged === false &&
+            visualDelta.interactiveChanged === 0;
+          if (sameDom || sameStyle) {
+            await settle(page, 70);
+            const retry = await captureStageSignature(page);
+            if (retry.ok) capture = retry;
+            stateEv = await captureStateEvidence(page);
+          }
+        }
         signatures[state.id] = capture.digest;
-        evidence[state.id] = await captureStateEvidence(page);
+        evidence[state.id] = stateEv;
       }
 
       const issues = diagnostics.take();
@@ -2314,143 +2370,212 @@ async function main() {
       sectionFilter,
     };
 
-    /* --- A/B/C: every viewport, every theme. --- */
+    const concurrency = defaultConcurrency(10);
+
+    /* --- A/B/F: every viewport, every theme (parallelized across isolated contexts). --- */
+    const passConfigs = [];
     for (const theme of chosenThemes) {
       for (const viewport of viewports) {
+        passConfigs.push({ theme, viewport });
+      }
+    }
+    const passReports = await Promise.all(
+      passConfigs.map(async ({ theme, viewport }) => {
+        const localReport = new BufferedReport();
         const themeOutDir = theme.id === 'dark' ? outDir : path.join(outDir, theme.id);
         const viewsDir = path.join(themeOutDir, viewport.id);
         fs.mkdirSync(viewsDir, { recursive: true });
         // Bound artifact volume: dark gets both viewports, light gets desktop
         // screenshots with a full mobile pass that is checked but not captured.
         const screenshots = theme.id === 'dark' || viewport.id === 'desktop';
-        const session = await openStudioPage({
-          browser,
-          origin: server.origin,
-          viewport,
-          theme: theme.id,
-          section: initialItem.section,
-          initialId: initialItem.id,
-        });
+        const shardsForPass = screenshots
+          ? Math.max(1, Math.min(3, Math.floor((concurrency - 1) / Math.max(1, passConfigs.length - 1))))
+          : 1;
+        const sessions = await Promise.all(
+          Array.from({ length: shardsForPass }, () =>
+            openStudioPage({
+              browser,
+              origin: server.origin,
+              viewport,
+              theme: theme.id,
+              section: initialItem.section,
+              initialId: initialItem.id,
+            }),
+          ),
+        );
+        const primary = sessions[0];
         try {
           await runLibraryIndexChecks({
-            page: session.page,
+            page: primary.page,
             origin: server.origin,
-            diagnostics: session.diagnostics,
+            diagnostics: primary.diagnostics,
             viewport,
             viewsDir,
             theme: theme.id,
             library,
             screenshots,
-            report,
+            report: localReport,
           });
           await runStageRouteChecks({
-            page: session.page,
-            diagnostics: session.diagnostics,
+            page: primary.page,
+            diagnostics: primary.diagnostics,
+            sessions,
             viewport,
             viewsDir,
             items: stageItems,
             theme: theme.id,
             screenshots,
-            report,
+            report: localReport,
           });
           await runSpecChecks({
-            page: session.page,
-            diagnostics: session.diagnostics,
+            page: primary.page,
+            diagnostics: primary.diagnostics,
+            sessions,
             viewport,
             viewsDir,
             items: stageItems,
             theme: theme.id,
             screenshotIds: viewport.id === 'desktop' ? specScreenshotIds : [],
-            report,
+            report: localReport,
           });
           if (componentItems.length > 0) {
             await runComposeChecks({
-              page: session.page,
-              diagnostics: session.diagnostics,
+              page: primary.page,
+              diagnostics: primary.diagnostics,
               viewport,
               viewsDir,
               registryIds: selectedIds,
               theme: theme.id,
-              report,
+              report: localReport,
             });
           }
         } finally {
-          await session.context.close().catch(() => {});
+          await Promise.all(sessions.map((s) => s.context.close().catch(() => {})));
         }
-      }
-    }
+        return localReport;
+      }),
+    );
+    for (const localReport of passReports) localReport.flushInto(report);
 
-    /* --- C/D: six-state + keyboard probes on a dark desktop page, plus a
-       light-theme computed-style spot check on representative primitives. --- */
+    /* --- C/D/E: six-state shards, keyboard, theme-system and reduced-motion in parallel. --- */
+    const darkStateReport = new BufferedReport();
+    const keyboardReport = new BufferedReport();
+    const lightStateReport = new BufferedReport();
+    const themeReport = new BufferedReport();
+    const reducedReports = chosenThemes.map(() => new BufferedReport());
+
+    const phaseTwoTasks = [];
+
     if (componentItems.length > 0) {
       const controlDir = path.join(outDir, CONTROL_VIEWPORT.id);
       fs.mkdirSync(controlDir, { recursive: true });
-      const controlSession = await openStudioPage({
-        browser,
-        origin: server.origin,
-        viewport: CONTROL_VIEWPORT,
-        theme: 'dark',
-        initialId: componentItems[0].id,
-      });
-      try {
-        await runStateInspectorChecks({
-          page: controlSession.page,
-          diagnostics: controlSession.diagnostics,
-          ids: selectedIds,
-          theme: 'dark',
-          report,
-        });
-        if (sectionFilter.includes('components')) {
-          await runKeyboardChecks({
-            page: controlSession.page,
-            diagnostics: controlSession.diagnostics,
-            allIds: registry.ids,
-            availableIds: availableIds.length > 0 ? availableIds : registry.ids,
-            viewsDir: controlDir,
-            report,
+      const darkShards = chunkItems(selectedIds, Math.min(7, Math.max(1, concurrency - 2)));
+      const darkShardReports = darkShards.map(() => new BufferedReport());
+
+      for (let i = 0; i < darkShards.length; i++) {
+        const shardIds = darkShards[i];
+        const shardReport = darkShardReports[i];
+        phaseTwoTasks.push(async () => {
+          const session = await openStudioPage({
+            browser,
+            origin: server.origin,
+            viewport: CONTROL_VIEWPORT,
+            theme: 'dark',
+            initialId: shardIds[0],
           });
-        }
-      } finally {
-        await controlSession.context.close().catch(() => {});
+          try {
+            await runStateInspectorChecks({
+              page: session.page,
+              diagnostics: session.diagnostics,
+              ids: shardIds,
+              theme: 'dark',
+              report: shardReport,
+            });
+          } finally {
+            await session.context.close().catch(() => {});
+          }
+        });
+      }
+
+      if (sectionFilter.includes('components')) {
+        phaseTwoTasks.push(async () => {
+          const session = await openStudioPage({
+            browser,
+            origin: server.origin,
+            viewport: CONTROL_VIEWPORT,
+            theme: 'dark',
+            initialId: componentItems[0].id,
+          });
+          try {
+            await runKeyboardChecks({
+              page: session.page,
+              diagnostics: session.diagnostics,
+              allIds: registry.ids,
+              availableIds: availableIds.length > 0 ? availableIds : registry.ids,
+              viewsDir: controlDir,
+              report: keyboardReport,
+            });
+          } finally {
+            await session.context.close().catch(() => {});
+          }
+        });
       }
 
       const lightSpotIds = LIGHT_STATE_SPOT_IDS.filter((id) => selectedIds.includes(id));
       if (chosenThemes.some((theme) => theme.id === 'light') && lightSpotIds.length > 0) {
-        const lightSession = await openStudioPage({
-          browser,
-          origin: server.origin,
-          viewport: CONTROL_VIEWPORT,
-          theme: 'light',
-          initialId: lightSpotIds[0],
-        });
-        try {
-          await runStateInspectorChecks({
-            page: lightSession.page,
-            diagnostics: lightSession.diagnostics,
-            ids: lightSpotIds,
+        phaseTwoTasks.push(async () => {
+          const lightSession = await openStudioPage({
+            browser,
+            origin: server.origin,
+            viewport: CONTROL_VIEWPORT,
             theme: 'light',
-            report,
+            initialId: lightSpotIds[0],
           });
-        } finally {
-          await lightSession.context.close().catch(() => {});
-        }
+          try {
+            await runStateInspectorChecks({
+              page: lightSession.page,
+              diagnostics: lightSession.diagnostics,
+              ids: lightSpotIds,
+              theme: 'light',
+              report: lightStateReport,
+            });
+          } finally {
+            await lightSession.context.close().catch(() => {});
+          }
+        });
       }
+
+      phaseTwoTasks._darkShardReports = darkShardReports;
     }
 
     if (chosenThemes.some((theme) => theme.id === 'light')) {
-      await runThemeSystemChecks({ browser, origin: server.origin, library, report });
+      phaseTwoTasks.push(() =>
+        runThemeSystemChecks({ browser, origin: server.origin, library, report: themeReport }),
+      );
     }
 
-    /* --- E: reduced motion. --- */
-    for (const theme of chosenThemes) {
-      await runReducedMotionChecks({
-        browser,
-        origin: server.origin,
-        outDir,
-        theme: theme.id,
-        report,
-      });
+    for (let i = 0; i < chosenThemes.length; i++) {
+      const theme = chosenThemes[i];
+      const targetReport = reducedReports[i];
+      phaseTwoTasks.push(() =>
+        runReducedMotionChecks({
+          browser,
+          origin: server.origin,
+          outDir,
+          theme: theme.id,
+          report: targetReport,
+        }),
+      );
     }
+
+    await Promise.all(phaseTwoTasks.map((task) => task()));
+
+    for (const shardReport of phaseTwoTasks._darkShardReports ?? []) shardReport.flushInto(darkStateReport);
+    darkStateReport.flushInto(report);
+    keyboardReport.flushInto(report);
+    lightStateReport.flushInto(report);
+    themeReport.flushInto(report);
+    for (const r of reducedReports) r.flushInto(report);
   } catch (error) {
     report.add({
       id: 'fatal',

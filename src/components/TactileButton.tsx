@@ -136,6 +136,199 @@ function getVariantSurface(
   };
 }
 
+/** Shared async-action state machine for TactileButton and IconButton. */
+function useAsyncButtonAction({
+  disabled,
+  loading,
+  forcedState,
+  onClick,
+  onAction,
+  onActionError,
+  resetAfterMs,
+}: {
+  disabled: boolean;
+  loading: boolean;
+  forcedState: ReturnType<typeof useForcedState>;
+  onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
+  onAction?: () => void | Promise<unknown>;
+  onActionError?: (error: unknown) => void;
+  resetAfterMs: number;
+}) {
+  const [actionPhase, setActionPhase] = useState<'idle' | 'pending' | 'success'>('idle');
+  const [actionError, setActionError] = useState(false);
+  const mountedRef = useRef(true);
+  const resetTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      if (resetTimerRef.current !== null) window.clearTimeout(resetTimerRef.current);
+    };
+  }, []);
+
+  const isDisabled = disabled || forcedState === 'disabled';
+  const isPending = loading || forcedState === 'loading' || actionPhase === 'pending';
+  const isSuccess = !isPending && !isDisabled && actionPhase === 'success';
+  const isLocked = isPending || isSuccess;
+  const interactive = !isDisabled && !isLocked;
+
+  const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
+    if (isDisabled || isLocked) {
+      e.preventDefault();
+      return;
+    }
+
+    onClick?.(e);
+    if (e.defaultPrevented || !onAction) return;
+
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+    setActionError(false);
+
+    const scheduleReset = () => {
+      if (resetAfterMs > 0) {
+        resetTimerRef.current = window.setTimeout(() => {
+          if (mountedRef.current) {
+            setActionPhase('idle');
+            setActionError(false);
+          }
+          resetTimerRef.current = null;
+        }, resetAfterMs);
+      }
+    };
+
+    const fail = (error: unknown) => {
+      if (!mountedRef.current) return;
+      setActionPhase('idle');
+      setActionError(true);
+      onActionError?.(error);
+      scheduleReset();
+    };
+
+    try {
+      const result = onAction();
+      if (result && typeof (result as PromiseLike<unknown>).then === 'function') {
+        setActionPhase('pending');
+        Promise.resolve(result).then(() => {
+          if (!mountedRef.current) return;
+          setActionPhase('success');
+          scheduleReset();
+        }, fail);
+      } else {
+        setActionPhase('success');
+        scheduleReset();
+      }
+    } catch (error) {
+      fail(error);
+    }
+  };
+
+  return {
+    actionPhase,
+    actionError,
+    isDisabled,
+    isPending,
+    isSuccess,
+    isLocked,
+    interactive,
+    simulateHover: forcedState === 'hover' && interactive,
+    simulateFocus: forcedState === 'focus-visible' && !isDisabled,
+    simulateActive: forcedState === 'active' && interactive,
+    dataPhase: actionError ? 'error' : actionPhase !== 'idle' ? actionPhase : undefined,
+    handleClick,
+  };
+}
+
+function ActionPhaseOverlays({
+  variant,
+  isPending,
+  isSuccess,
+  actionError,
+  reducedMotion,
+  successText,
+  contentGapClass,
+  errorLabel,
+  compactError,
+}: {
+  variant: TactileButtonVariant;
+  isPending: boolean;
+  isSuccess: boolean;
+  actionError: boolean;
+  reducedMotion: boolean;
+  successText?: ReactNode;
+  contentGapClass?: string;
+  errorLabel?: ReactNode;
+  compactError?: boolean;
+}) {
+  return (
+    <AnimatePresence initial={false}>
+      {isPending && (
+        <motion.span
+          key="pending"
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.88 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88 }}
+          transition={{ duration: reducedMotion ? 0 : 0.14, ease: [0.23, 1, 0.32, 1] }}
+          className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        >
+          <HairlineSpinner inverse={variant === 'primary'} />
+        </motion.span>
+      )}
+
+      {isSuccess && (
+        <motion.span
+          key="success"
+          initial={
+            reducedMotion
+              ? { opacity: 1 }
+              : compactError
+                ? { opacity: 0, scale: 0.85 }
+                : { opacity: 0, y: 3 }
+          }
+          animate={compactError ? { opacity: 1, scale: 1 } : { opacity: 1, y: 0 }}
+          exit={
+            reducedMotion
+              ? { opacity: 0 }
+              : compactError
+                ? { opacity: 0, scale: 0.85 }
+                : { opacity: 0, y: -3 }
+          }
+          transition={{ duration: reducedMotion ? 0 : 0.16, ease: [0.23, 1, 0.32, 1] }}
+          className={`pointer-events-none absolute inset-0 flex items-center justify-center ${
+            contentGapClass ? `${contentGapClass} px-2.5` : ''
+          }`}
+        >
+          <DrawnCheckmark inverse={variant === 'primary'} />
+          {successText && <span className="truncate">{successText}</span>}
+        </motion.span>
+      )}
+
+      {actionError && (
+        <motion.span
+          key="action-error"
+          role="alert"
+          initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className={`pointer-events-none absolute inset-0 flex items-center justify-center gap-1.5 rounded-[inherit] bg-[var(--danger-surface)] ${
+            compactError ? 'px-1' : 'px-2.5'
+          } text-[var(--danger-surface-ink)]`}
+        >
+          <Warning size={14} weight="bold" aria-hidden="true" />
+          {errorLabel ? (
+            <span className="truncate">{errorLabel}</span>
+          ) : compactError ? (
+            <span className="sr-only">Action failed. Try again.</span>
+          ) : null}
+        </motion.span>
+      )}
+    </AnimatePresence>
+  );
+}
+
 /**
  * Machined hardware button with pointer-steered rim highlight, damped micro-pull,
  * tactile scale(0.972) press, width-locked async completion morph and unified
@@ -165,124 +358,48 @@ export const TactileButton = forwardRef<HTMLButtonElement, TactileButtonProps>(
     },
     ref,
   ) {
-      const forcedState = useForcedState();
+    const forcedState = useForcedState();
     const reducedMotion = useStudioReducedMotion();
-    const [actionPhase, setActionPhase] = useState<'idle' | 'pending' | 'success'>('idle');
-    const [actionError, setActionError] = useState(false);
-    const mountedRef = useRef(true);
-    const resetTimerRef = useRef<number | null>(null);
-
-    useEffect(() => {
-      mountedRef.current = true;
-      return () => {
-        mountedRef.current = false;
-        if (resetTimerRef.current !== null) {
-          window.clearTimeout(resetTimerRef.current);
-        }
-      };
-    }, []);
-
-    const isDisabled = disabled || forcedState === 'disabled';
-    const isPending = loading || forcedState === 'loading' || actionPhase === 'pending';
-    const isSuccess = !isPending && !isDisabled && actionPhase === 'success';
-    const isLocked = isPending || isSuccess;
-    const interactive = !isDisabled && !isLocked;
-
-    const simulateHover = forcedState === 'hover' && interactive;
-    const simulateFocus = forcedState === 'focus-visible' && !isDisabled;
-    const simulateActive = forcedState === 'active' && interactive;
-
+    const state = useAsyncButtonAction({
+      disabled,
+      loading,
+      forcedState,
+      onClick,
+      onAction,
+      onActionError,
+      resetAfterMs,
+    });
     const { attachRef, getRimProps } = useMachinedRim<HTMLButtonElement>({
-      disabled: !interactive,
+      disabled: !state.interactive,
       pullPx: 1.5,
     });
-
-    const surface = getVariantSurface(variant, simulateHover, interactive);
-
-    const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
-      if (isDisabled || isLocked) {
-        e.preventDefault();
-        return;
-      }
-
-      onClick?.(e);
-      if (e.defaultPrevented || !onAction) return;
-
-      if (resetTimerRef.current !== null) {
-        window.clearTimeout(resetTimerRef.current);
-        resetTimerRef.current = null;
-      }
-      setActionError(false);
-
-      const scheduleReset = () => {
-        if (resetAfterMs > 0) {
-          resetTimerRef.current = window.setTimeout(() => {
-            if (mountedRef.current) {
-              setActionPhase('idle');
-              setActionError(false);
-            }
-            resetTimerRef.current = null;
-          }, resetAfterMs);
-        }
-      };
-
-      try {
-        const result = onAction();
-        if (result && typeof (result as PromiseLike<unknown>).then === 'function') {
-          setActionPhase('pending');
-          Promise.resolve(result).then(
-            () => {
-              if (!mountedRef.current) return;
-              setActionPhase('success');
-              scheduleReset();
-            },
-            (error) => {
-              if (!mountedRef.current) return;
-              setActionPhase('idle');
-              setActionError(true);
-              onActionError?.(error);
-              scheduleReset();
-            },
-          );
-        } else {
-          setActionPhase('success');
-          scheduleReset();
-        }
-      } catch (error) {
-        setActionPhase('idle');
-        setActionError(true);
-        onActionError?.(error);
-        scheduleReset();
-      }
-    };
-
-    const resolvedSuccessText = children;
+    const surface = getVariantSurface(variant, state.simulateHover, state.interactive);
     const contentGapClass = size === 'sm' ? 'gap-1.5' : 'gap-2';
 
     return (
       <button
         ref={attachRef(ref)}
         type={type}
-        disabled={isDisabled}
-        aria-disabled={isDisabled || isLocked || undefined}
-        aria-busy={isPending || undefined}
+        disabled={state.isDisabled}
+        aria-disabled={state.isDisabled || state.isLocked || undefined}
+        aria-busy={state.isPending || undefined}
         data-state={forcedState}
-        data-phase={actionError ? 'error' : actionPhase !== 'idle' ? actionPhase : undefined}
+        data-phase={state.dataPhase}
         data-forced-state={
-          simulateFocus ? 'focus-visible' : simulateActive ? 'active' : undefined
+          state.simulateFocus ? 'focus-visible' : state.simulateActive ? 'active' : undefined
         }
-        onClick={handleClick}
+        onClick={state.handleClick}
         className={`tactile-press machined-sheen machined-pull focus-ring relative inline-flex shrink-0 select-none items-center justify-center border-0 font-medium tracking-[-0.015em] whitespace-nowrap disabled:cursor-not-allowed aria-disabled:cursor-default ${
           iconOnly ? ICON_ONLY_SIZE_CLASSES[size] : SIZE_CLASSES[size]
-        } ${surface.className} ${isDisabled ? 'opacity-40' : ''} ${className}`}
+        } ${surface.className} ${state.isDisabled ? 'opacity-40' : ''} ${className}`}
         style={{ ...surface.style, ...style }}
         {...getRimProps(rest)}
       >
         <span className="relative inline-grid place-items-center gap-[inherit]">
           <span
-            aria-hidden={isLocked || actionError || undefined}
+            aria-hidden={state.isLocked || state.actionError || undefined}
             className={`col-start-1 row-start-1 inline-flex items-center ${contentGapClass} transition-opacity duration-120 ${
-              isLocked || actionError ? 'opacity-0' : 'opacity-100'
+              state.isLocked || state.actionError ? 'opacity-0' : 'opacity-100'
             }`}
           >
             {leadingIcon && <span className="inline-flex shrink-0">{leadingIcon}</span>}
@@ -305,48 +422,16 @@ export const TactileButton = forwardRef<HTMLButtonElement, TactileButtonProps>(
           </span>
         </span>
 
-        <AnimatePresence initial={false}>
-          {isPending && (
-            <motion.span
-              key="pending"
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.88 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88 }}
-              transition={{ duration: reducedMotion ? 0 : 0.14, ease: [0.23, 1, 0.32, 1] }}
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
-            >
-              <HairlineSpinner inverse={variant === 'primary'} />
-            </motion.span>
-          )}
-
-          {isSuccess && (
-            <motion.span
-              key="success"
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 3 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -3 }}
-              transition={{ duration: reducedMotion ? 0 : 0.16, ease: [0.23, 1, 0.32, 1] }}
-              className={`pointer-events-none absolute inset-0 flex items-center justify-center ${contentGapClass} px-2.5`}
-            >
-              <DrawnCheckmark inverse={variant === 'primary'} />
-              {resolvedSuccessText && <span className="truncate">{resolvedSuccessText}</span>}
-            </motion.span>
-          )}
-
-          {actionError && (
-            <motion.span
-              key="action-error"
-              role="alert"
-              initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1.5 rounded-[inherit] bg-[var(--danger-surface)] px-2.5 text-[var(--danger-surface-ink)]"
-            >
-              <Warning size={14} weight="bold" aria-hidden="true" />
-              {errorLabel ? <span className="truncate">{errorLabel}</span> : null}
-            </motion.span>
-          )}
-        </AnimatePresence>
+        <ActionPhaseOverlays
+          variant={variant}
+          isPending={state.isPending}
+          isSuccess={state.isSuccess}
+          actionError={state.actionError}
+          reducedMotion={reducedMotion}
+          successText={children}
+          contentGapClass={contentGapClass}
+          errorLabel={errorLabel}
+        />
       </button>
     );
   },
@@ -378,166 +463,60 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   },
   ref,
 ) {
-    const forcedState = useForcedState();
+  const forcedState = useForcedState();
   const reducedMotion = useStudioReducedMotion();
-  const [actionPhase, setActionPhase] = useState<'idle' | 'pending' | 'success'>('idle');
-  const [actionError, setActionError] = useState(false);
-  const mountedRef = useRef(true);
-  const resetTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-      if (resetTimerRef.current !== null) {
-        window.clearTimeout(resetTimerRef.current);
-      }
-    };
-  }, []);
-
-  const isDisabled = disabled || forcedState === 'disabled';
-  const isPending = loading || forcedState === 'loading' || actionPhase === 'pending';
-  const isSuccess = !isPending && !isDisabled && actionPhase === 'success';
-  const isLocked = isPending || isSuccess;
-  const interactive = !isDisabled && !isLocked;
-
-  const simulateHover = forcedState === 'hover' && interactive;
-  const simulateFocus = forcedState === 'focus-visible' && !isDisabled;
-  const simulateActive = forcedState === 'active' && interactive;
-
+  const state = useAsyncButtonAction({
+    disabled,
+    loading,
+    forcedState,
+    onClick,
+    onAction,
+    onActionError,
+    resetAfterMs,
+  });
   const { attachRef, getRimProps } = useMachinedRim<HTMLButtonElement>({
-    disabled: !interactive,
+    disabled: !state.interactive,
     pullPx: pull ? 1.5 : 0,
   });
-
-  const surface = getVariantSurface(variant, simulateHover, interactive);
-
-  const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
-    if (isDisabled || isLocked) {
-      e.preventDefault();
-      return;
-    }
-
-    onClick?.(e);
-    if (e.defaultPrevented || !onAction) return;
-
-    if (resetTimerRef.current !== null) {
-      window.clearTimeout(resetTimerRef.current);
-      resetTimerRef.current = null;
-    }
-    setActionError(false);
-
-    const scheduleReset = () => {
-      if (resetAfterMs > 0) {
-        resetTimerRef.current = window.setTimeout(() => {
-          if (mountedRef.current) {
-            setActionPhase('idle');
-            setActionError(false);
-          }
-          resetTimerRef.current = null;
-        }, resetAfterMs);
-      }
-    };
-
-    try {
-      const result = onAction();
-      if (result && typeof (result as PromiseLike<unknown>).then === 'function') {
-        setActionPhase('pending');
-        Promise.resolve(result).then(
-          () => {
-            if (!mountedRef.current) return;
-            setActionPhase('success');
-            scheduleReset();
-          },
-          (error) => {
-            if (!mountedRef.current) return;
-            setActionPhase('idle');
-            setActionError(true);
-            onActionError?.(error);
-            scheduleReset();
-          },
-        );
-      } else {
-        setActionPhase('success');
-        scheduleReset();
-      }
-    } catch (error) {
-      setActionPhase('idle');
-      setActionError(true);
-      onActionError?.(error);
-      scheduleReset();
-    }
-  };
+  const surface = getVariantSurface(variant, state.simulateHover, state.interactive);
 
   return (
     <button
       ref={attachRef(ref)}
       type={type}
-      disabled={isDisabled}
-      aria-disabled={isDisabled || isLocked || undefined}
-      aria-busy={isPending || undefined}
+      disabled={state.isDisabled}
+      aria-disabled={state.isDisabled || state.isLocked || undefined}
+      aria-busy={state.isPending || undefined}
       data-state={forcedState}
-      data-phase={actionPhase !== 'idle' ? actionPhase : undefined}
+      data-phase={state.dataPhase}
       data-forced-state={
-        simulateFocus ? 'focus-visible' : simulateActive ? 'active' : undefined
+        state.simulateFocus ? 'focus-visible' : state.simulateActive ? 'active' : undefined
       }
-      onClick={handleClick}
+      onClick={state.handleClick}
       className={`tactile-press machined-sheen ${pull ? 'machined-pull' : ''} focus-ring relative inline-flex shrink-0 select-none items-center justify-center border-0 p-0 disabled:cursor-not-allowed aria-disabled:cursor-default ${
         ICON_SIZE_CLASSES[size]
-      } ${surface.className} ${isDisabled ? 'opacity-40' : ''} ${className}`}
+      } ${surface.className} ${state.isDisabled ? 'opacity-40' : ''} ${className}`}
       style={{ ...surface.style, ...style }}
       {...getRimProps(rest)}
     >
       <span
-        aria-hidden={isLocked || actionError || undefined}
+        aria-hidden={state.isLocked || state.actionError || undefined}
         className={`inline-flex transition-opacity duration-120 ${
-          isLocked || actionError ? 'opacity-0' : 'opacity-100'
+          state.isLocked || state.actionError ? 'opacity-0' : 'opacity-100'
         }`}
       >
         {children}
       </span>
 
-      <AnimatePresence initial={false}>
-        {isPending && (
-          <motion.span
-            key="pending"
-            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.88 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88 }}
-            transition={{ duration: reducedMotion ? 0 : 0.14, ease: [0.23, 1, 0.32, 1] }}
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
-          >
-            <HairlineSpinner inverse={variant === 'primary'} />
-          </motion.span>
-        )}
-
-        {isSuccess && (
-          <motion.span
-            key="success"
-            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
-            transition={{ duration: reducedMotion ? 0 : 0.16, ease: [0.23, 1, 0.32, 1] }}
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
-          >
-            <DrawnCheckmark inverse={variant === 'primary'} />
-          </motion.span>
-        )}
-
-        {actionError && (
-          <motion.span
-            key="action-error"
-            role="alert"
-            initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-0 flex items-center justify-center gap-1.5 rounded-[inherit] bg-[var(--danger-surface)] px-1 text-[var(--danger-surface-ink)]"
-          >
-            <Warning size={14} weight="bold" aria-hidden="true" />
-            {errorLabel ? <span className="truncate">{errorLabel}</span> : <span className="sr-only">Action failed. Try again.</span>}
-          </motion.span>
-        )}
-      </AnimatePresence>
+      <ActionPhaseOverlays
+        variant={variant}
+        isPending={state.isPending}
+        isSuccess={state.isSuccess}
+        actionError={state.actionError}
+        reducedMotion={reducedMotion}
+        errorLabel={errorLabel}
+        compactError
+      />
     </button>
   );
 });
@@ -595,9 +574,7 @@ export function TactileButtonGroup({
     if (!(target instanceof HTMLButtonElement)) return;
     const buttons = getFocusableButtons();
     const idx = buttons.indexOf(target);
-    if (idx >= 0) {
-      syncRovingTabIndex(idx);
-    }
+    if (idx >= 0) syncRovingTabIndex(idx);
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {

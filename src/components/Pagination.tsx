@@ -15,8 +15,8 @@ export interface PaginationProps {
 }
 
 export function getPaginationItems(page: number, totalPages: number): Array<number | 'ellipsis'> {
-  const total = Math.max(1, Math.floor(totalPages));
-  const current = Math.max(1, Math.min(total, Math.floor(page)));
+  const total = Number.isFinite(totalPages) ? Math.max(1, Math.floor(totalPages)) : 1;
+  const current = Number.isFinite(page) ? Math.max(1, Math.min(total, Math.floor(page))) : 1;
   if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
   const pages = Array.from(new Set([1, total, current - 1, current, current + 1]))
     .filter((item) => item >= 1 && item <= total)
@@ -41,8 +41,8 @@ export function Pagination({
   const forcedState = useForcedState();
   const baseId = useId();
   const reducedMotion = useStudioReducedMotion();
-  const total = Math.max(1, Math.floor(totalPages));
-  const current = Math.max(1, Math.min(total, Math.floor(page)));
+  const total = Number.isFinite(totalPages) ? Math.max(1, Math.floor(totalPages)) : 1;
+  const current = Number.isFinite(page) ? Math.max(1, Math.min(total, Math.floor(page))) : 1;
   const isLoading = forcedState === 'loading';
   const isDisabled = disabled || forcedState === 'disabled' || isLoading;
   const items = getPaginationItems(current, total);

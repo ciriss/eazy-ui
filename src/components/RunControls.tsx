@@ -9,6 +9,7 @@ import {
 import { Avatar } from './Avatar';
 import { PixelRing } from './Spinner';
 import { useForcedState } from '../context/ForcedStateContext';
+import { formatClockSeconds } from '../utils/format';
 import {
   ArrowCounterClockwise,
   Check,
@@ -89,11 +90,7 @@ const PERMISSION_META: Record<
 
 const PERMISSION_ORDER: RunPermission[] = ['ask', 'edits', 'full'];
 
-function formatSeconds(totalSeconds: number): string {
-  const safe = Math.max(0, Math.round(totalSeconds));
-  const minutes = Math.floor(safe / 60);
-  return `${minutes}:${String(safe % 60).padStart(2, '0')}`;
-}
+const formatSeconds = (totalSeconds: number): string => formatClockSeconds(totalSeconds, 'round');
 
 function countWords(text: string): number {
   if (text.trim().length === 0) return 0;

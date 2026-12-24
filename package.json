@@ -32,13 +32,13 @@
     "preview": "vite preview",
     "deploy": "npm run build && cf deploy dist",
     "test": "vitest run",
-    "check": "tsc -b && node scripts/check-contract.mjs && vitest run",
+    "check": "node scripts/run-parallel.mjs \"tsc -b\" \"node scripts/check-contract.mjs\" \"vitest run\"",
     "verify:visual": "node scripts/verify-visual.mjs",
     "verify:interactions": "node scripts/verify-interactions.mjs",
     "verify:hit-targets": "node scripts/verify-hit-targets.mjs",
     "verify:performance": "node scripts/verify-performance.mjs",
     "verify:safari": "node scripts/verify-safari.mjs",
-    "verify": "npm run check && npm run build && npm run verify:visual && npm run verify:interactions && npm run verify:hit-targets && npm run verify:performance",
+    "verify": "npm run check && npm run build && node scripts/run-parallel.mjs \"npm run verify:visual\" \"npm run verify:interactions\" \"npm run verify:hit-targets\" \"npm run verify:performance\"",
     "ci": "npm run verify"
   },
   "dependencies": {

@@ -22,8 +22,9 @@ const TONE_COLORS: Record<ProgressTone, string> = {
 };
 
 function normalize(value: number, max: number) {
-  const safeMax = max > 0 ? max : 100;
-  return Math.max(0, Math.min(100, (value / safeMax) * 100));
+  const safeValue = Number.isFinite(value) ? value : 0;
+  const safeMax = Number.isFinite(max) && max > 0 ? max : 100;
+  return Math.max(0, Math.min(100, (safeValue / safeMax) * 100));
 }
 
 export function ProgressBar({
@@ -40,8 +41,9 @@ export function ProgressBar({
   const reducedMotion = useStudioReducedMotion();
   const isIndeterminate = indeterminate || forcedState === 'loading';
   const isDisabled = forcedState === 'disabled';
-  const safeMax = max > 0 ? max : 100;
-  const percentage = normalize(value, safeMax);
+  const safeMax = Number.isFinite(max) && max > 0 ? max : 100;
+  const safeValue = Number.isFinite(value) ? Math.min(safeMax, Math.max(0, value)) : 0;
+  const percentage = normalize(safeValue, safeMax);
   const color = TONE_COLORS[tone];
   if (variant === 'circle') {
     return (
@@ -75,7 +77,7 @@ export function ProgressBar({
         aria-label={label}
         aria-valuemin={isIndeterminate ? undefined : 0}
         aria-valuemax={isIndeterminate ? undefined : safeMax}
-        aria-valuenow={isIndeterminate ? undefined : Math.min(safeMax, Math.max(0, value))}
+        aria-valuenow={isIndeterminate ? undefined : safeValue}
         aria-busy={isIndeterminate || undefined}
         className={`well relative h-2 overflow-hidden rounded-[3px] transition-[transform,box-shadow] duration-200 ease-out ${
           forcedState === 'hover'
@@ -131,8 +133,9 @@ export function ProgressCircle({
   const forcedState = useForcedState();
   const reducedMotion = useStudioReducedMotion();
   const isIndeterminate = indeterminate || forcedState === 'loading';
-  const safeMax = max > 0 ? max : 100;
-  const percentage = normalize(value, safeMax);
+  const safeMax = Number.isFinite(max) && max > 0 ? max : 100;
+  const safeValue = Number.isFinite(value) ? Math.min(safeMax, Math.max(0, value)) : 0;
+  const percentage = normalize(safeValue, safeMax);
   const ticks = size >= 48 ? 24 : 16;
   const grain = Math.max(2.4, strokeWidth * 0.78);
   const orbit = (size - grain) / 2 - 0.6;
@@ -145,7 +148,7 @@ export function ProgressCircle({
       aria-label={label}
       aria-valuemin={isIndeterminate ? undefined : 0}
       aria-valuemax={isIndeterminate ? undefined : safeMax}
-      aria-valuenow={isIndeterminate ? undefined : Math.min(safeMax, Math.max(0, value))}
+      aria-valuenow={isIndeterminate ? undefined : safeValue}
       aria-busy={isIndeterminate || undefined}
       data-state={forcedState}
       className={`relative inline-flex items-center justify-center transition-[transform] duration-200 ease-out ${forcedState === 'disabled' ? 'opacity-45' : ''} ${forcedState === 'active' ? 'scale-105' : ''} ${className}`}

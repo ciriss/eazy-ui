@@ -15,6 +15,7 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
+import { formatToolDuration as formatDuration } from '../utils/format';
 import { PixelRing } from './Spinner';
 
 import { writeToClipboard } from '../utils/clipboard';
@@ -42,15 +43,6 @@ export interface ToolCallCardProps {
 const DEFAULT_MAX_CODE_HEIGHT = 260;
 const JSON_TOKEN = /("(?:\\.|[^"\\])*")(\s*:)?|(-?\d+(?:\.\d+)?)|\b(true|false|null)\b/g;
 
-function formatDuration(ms: number): string {
-  if (!Number.isFinite(ms) || ms <= 0) return '0.0s';
-  if (ms < 1000) return `${Math.max(0.1, Math.round(ms / 100) / 10).toFixed(1)}s`;
-  if (ms < 10000) return `${(ms / 1000).toFixed(1)}s`;
-  if (ms < 60000) return `${Math.round(ms / 1000)}s`;
-  const minutes = Math.floor(ms / 60000);
-  const seconds = Math.round((ms % 60000) / 1000);
-  return `${minutes}m ${String(seconds).padStart(2, '0')}s`;
-}
 
 /** Pretty-prints a payload without inventing values; strings are parsed when they are JSON. */
 function stringifyPayload(value: unknown): string {

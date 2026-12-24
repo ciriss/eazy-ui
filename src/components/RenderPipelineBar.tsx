@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { ArrowCounterClockwise, Check, Pause, Play, Warning } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
+import { formatTimecode } from '../utils/format';
 
 export interface PipelineStage {
   id: string;
@@ -31,12 +32,7 @@ export interface RenderPipelineBarProps {
   className?: string;
 }
 
-function formatClock(sec: number): string {
-  const safe = Math.max(0, sec);
-  const mins = Math.floor(safe / 60);
-  const rem = safe % 60;
-  return `${String(mins).padStart(2, '0')}:${rem.toFixed(1).padStart(4, '0')}`;
-}
+const formatClock = (sec: number): string => formatTimecode(sec * 1000);
 
 /**
  * Monotonic multi-stage render telemetry bar pairing stage checkpoints,

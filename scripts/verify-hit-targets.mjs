@@ -3,31 +3,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
 import { createStaticServer } from './verify/static-server.mjs';
 import { readLibrarySections, readStudioPrimitives } from './verify/studio-source.mjs';
+import { chunkItems, defaultConcurrency, launchChrome } from './verify/browser.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CHROME = [
-  process.env.CHROME_PATH,
-  process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium',
-].filter(Boolean).find((candidate) => {
-  try { return fs.statSync(candidate).isFile(); } catch { return false; }
-});
-if (!CHROME) throw new Error('Real Chrome was not found. Set CHROME_PATH and retry.');
 
 const MINIMUM = 24;
 const RECOMMENDED = 44;
 const server = await createStaticServer({ rootDir: path.join(ROOT, 'dist') });
-const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] });
+const { browser } = await launchChrome(['--no-sandbox']);
 const records = [];
 const errors = [];
 
-async function measure(page, scope) {
+async function measure(page, scope, targetList = records) {
   const targets = await page.evaluate(() => {
     const selector = 'button, a[href], input:not([type="hidden"]), select, textarea, [role="button"], [role="radio"], [role="tab"], [role="switch"], [role="slider"], [role="spinbutton"], [role="option"], [role="treeitem"], [role="separator"][tabindex]';
     const visible = (element) => {
@@ -76,7 +65,7 @@ async function measure(page, scope) {
       };
     });
   });
-  records.push({ scope, targets });
+  targetList.push({ scope, targets });
 }
 
 try {
@@ -95,19 +84,30 @@ try {
     ...readStudioPrimitives(ROOT).ids.map((id) => ({ section: 'components', id })),
     ...items,
   ];
-  for (const { section, id } of allItems) {
-    await page.goto(`${server.origin}/#section=${section}&item=${id}&view=stage`, { waitUntil: 'domcontentloaded' });
-    await page.locator(section === 'components' ? `[data-stage-component="${id}"]` : `[data-plate="${id}"]`).waitFor();
-    await page.waitForFunction((currentSection) => {
-      if (document.querySelector('[aria-label="Loading component stage"]')) return false;
-      if (currentSection !== 'components') {
-        const plate = document.querySelector('[data-plate]');
-        if (!plate || plate.textContent?.trim() === 'Loading plate') return false;
+  const shards = chunkItems(allItems, defaultConcurrency(4));
+  const shardRecords = await Promise.all(
+    shards.map(async (shard, idx) => {
+      const workerPage = idx === 0 ? page : await context.newPage();
+      if (idx > 0) workerPage.on('pageerror', (error) => errors.push(error.message));
+      const local = [];
+      for (const { section, id } of shard) {
+        await workerPage.goto(`${server.origin}/#section=${section}&item=${id}&view=stage`, { waitUntil: 'domcontentloaded' });
+        await workerPage.locator(section === 'components' ? `[data-stage-component="${id}"]` : `[data-plate="${id}"]`).waitFor();
+        await workerPage.waitForFunction((currentSection) => {
+          if (document.querySelector('[aria-label="Loading component stage"]')) return false;
+          if (currentSection !== 'components') {
+            const plate = document.querySelector('[data-plate]');
+            if (!plate || plate.textContent?.trim() === 'Loading plate') return false;
+          }
+          return true;
+        }, section);
+        await measure(workerPage, `${section}/${id}`, local);
       }
-      return true;
-    }, section);
-    await measure(page, `${section}/${id}`);
-  }
+      if (idx > 0) await workerPage.close();
+      return local;
+    }),
+  );
+  for (const local of shardRecords) records.push(...local);
 
   await page.goto(`${server.origin}/#view=library`, { waitUntil: 'domcontentloaded' });
   await page.getByLabel('Search the library').waitFor();

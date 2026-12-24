@@ -1,21 +1,9 @@
 import type { StatCardProps, StatCardRange } from '../../components/StatCard';
+import { buildUtcDayLabels } from '../../utils/format';
 
 /** Demo anchor, fixed so labels never depend on the visitor's clock. */
 const ANCHOR_UTC = Date.UTC(2026, 2, 4);
-const DAY_MS = 86_400_000;
-const DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  day: 'numeric',
-  timeZone: 'UTC',
-});
-
-function pointLabels(length: number): string[] {
-  const labels: string[] = [];
-  for (let offset = length - 1; offset >= 0; offset -= 1) {
-    labels.push(DATE_FORMAT.format(new Date(ANCHOR_UTC - offset * DAY_MS)));
-  }
-  return labels;
-}
+const pointLabels = (length: number) => buildUtcDayLabels(ANCHOR_UTC, length);
 
 /**
  * A deterministic wandering series: plausible day-to-day movement without a

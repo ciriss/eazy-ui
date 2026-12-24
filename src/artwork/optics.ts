@@ -18,7 +18,8 @@ const GLASS = [INK.marine, INK.lapis, INK.cobalt, INK.azure, INK.frost, INK.snow
 export function ramp(ctx: CanvasRenderingContext2D, x: number, y: number, x2: number, y2: number,
   colors: readonly string[] = GLASS) {
   const gradient = ctx.createLinearGradient(x, y, x2, y2);
-  colors.forEach((color, i) => gradient.addColorStop(i / (colors.length - 1), color));
+  const denom = Math.max(1, colors.length - 1);
+  colors.forEach((color, i) => gradient.addColorStop(i / denom, color));
   return gradient;
 }
 

@@ -7,6 +7,7 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
+import { formatMinutesSeconds as formatDuration } from '../utils/format';
 
 /** Lifecycle of one agent in the run. `waiting` means the run needs a person. */
 export type AgentRunStatus = 'queued' | 'running' | 'waiting' | 'done' | 'failed' | 'stopped';
@@ -146,13 +147,6 @@ function branchAgents(agent: TreeAgent): number {
   return 1 + (agent.children ?? []).reduce((sum, child) => sum + branchAgents(child), 0);
 }
 
-function formatDuration(seconds: number | undefined): string {
-  if (seconds === undefined || !Number.isFinite(seconds)) return '—';
-  if (seconds < 60) return `${Math.round(seconds)}s`;
-  const minutes = Math.floor(seconds / 60);
-  const rest = Math.round(seconds % 60);
-  return `${minutes}m ${String(rest).padStart(2, '0')}s`;
-}
 
 function defaultFormatCost(amount: number): string {
   return `$${amount.toFixed(2)}`;

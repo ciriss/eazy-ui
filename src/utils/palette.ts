@@ -1,48 +1,97 @@
-type Sample = { r: number; g: number; b: number; weight: number };
+const BIN_COUNT = 4096;
+const HEX = Array.from({ length: 256 }, (_, i) => i.toString(16).padStart(2, '0').toUpperCase());
 
-function distance(a: Sample, b: Sample) {
-  return 2 * (a.r - b.r) ** 2 + 4 * (a.g - b.g) ** 2 + 3 * (a.b - b.b) ** 2;
-}
+// Reusable scratch buffers keep thumbnail clustering allocation-free in the hot loop.
+const sumR = new Float64Array(BIN_COUNT);
+const sumG = new Float64Array(BIN_COUNT);
+const sumB = new Float64Array(BIN_COUNT);
+const binWeight = new Float64Array(BIN_COUNT);
+const usedKeys = new Int32Array(BIN_COUNT);
+const sampleR = new Float64Array(BIN_COUNT);
+const sampleG = new Float64Array(BIN_COUNT);
+const sampleB = new Float64Array(BIN_COUNT);
+const sqrtWeight = new Float64Array(BIN_COUNT);
+const minDist = new Float64Array(BIN_COUNT);
 
 /** Cluster a small RGBA thumbnail. Weight alpha, never replace clear pixels with black. */
-export function extractColors(pixels: Uint8ClampedArray, limit: number) {
-  const bins = new Map<number, Sample>();
-  for (let i = 0; i + 3 < pixels.length; i += 4) {
+export function extractColors(pixels: Uint8ClampedArray, limit: number): string[] {
+  const maxColors = Number.isFinite(limit) ? Math.floor(limit) : 0;
+  if (maxColors <= 0 || pixels.length < 4) return [];
+
+  let usedCount = 0;
+  for (let i = 0, end = pixels.length - 3; i < end; i += 4) {
     const weight = pixels[i + 3];
     if (!weight) continue;
-    const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
-    const key = (r >> 4) * 256 + (g >> 4) * 16 + (b >> 4);
-    let sample = bins.get(key);
-    if (!sample) {
-      sample = { r: 0, g: 0, b: 0, weight: 0 };
-      bins.set(key, sample);
+    const r = pixels[i];
+    const g = pixels[i + 1];
+    const b = pixels[i + 2];
+    const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+    if (binWeight[key] === 0) {
+      usedKeys[usedCount++] = key;
     }
-    sample.r += r * weight;
-    sample.g += g * weight;
-    sample.b += b * weight;
-    sample.weight += weight;
+    sumR[key] += r * weight;
+    sumG[key] += g * weight;
+    sumB[key] += b * weight;
+    binWeight[key] += weight;
   }
-  const samples = [...bins.values()].sort((a, b) => b.weight - a.weight);
-  for (const sample of samples) {
-    sample.r /= sample.weight;
-    sample.g /= sample.weight;
-    sample.b /= sample.weight;
+
+  if (usedCount === 0) return [];
+
+  const order = usedKeys.subarray(0, usedCount);
+  order.sort((a, b) => binWeight[b] - binWeight[a]);
+
+  for (let i = 0; i < usedCount; i++) {
+    const key = order[i];
+    const w = binWeight[key];
+    sampleR[i] = sumR[key] / w;
+    sampleG[i] = sumG[key] / w;
+    sampleB[i] = sumB[key] / w;
+    sqrtWeight[i] = Math.sqrt(w);
+    minDist[i] = Infinity;
+    sumR[key] = 0;
+    sumG[key] = 0;
+    sumB[key] = 0;
+    binWeight[key] = 0;
   }
-  if (!samples.length) return [];
-  const centers = [samples[0]];
-  while (centers.length < limit) {
-    let pick: Sample | undefined;
-    let score = 0;
-    for (const s of samples) {
-      const d = Math.min(...centers.map(c => distance(s, c)));
-      const candidate = d * Math.sqrt(s.weight);
-      if (candidate > score && d > 900) {
-        pick = s;
-        score = candidate;
+
+  const centerIndices: number[] = [0];
+  let lastCenter = 0;
+
+  while (centerIndices.length < maxColors) {
+    const cr = sampleR[lastCenter];
+    const cg = sampleG[lastCenter];
+    const cb = sampleB[lastCenter];
+    let pick = -1;
+    let bestScore = 0;
+
+    for (let i = 0; i < usedCount; i++) {
+      const dr = sampleR[i] - cr;
+      const dg = sampleG[i] - cg;
+      const db = sampleB[i] - cb;
+      const dNew = 2 * dr * dr + 4 * dg * dg + 3 * db * db;
+      let d = minDist[i];
+      if (dNew < d) {
+        d = dNew;
+        minDist[i] = d;
+      }
+      if (d > 900) {
+        const candidate = d * sqrtWeight[i];
+        if (candidate > bestScore) {
+          bestScore = candidate;
+          pick = i;
+        }
       }
     }
-    if (!pick) break;
-    centers.push(pick);
+
+    if (pick === -1) break;
+    centerIndices.push(pick);
+    lastCenter = pick;
   }
-  return centers.map(s => '#' + [s.r, s.g, s.b].map(n => Math.round(n).toString(16).padStart(2, '0')).join('').toUpperCase());
+
+  return centerIndices.map((idx) => {
+    const r = Math.min(255, Math.max(0, Math.round(sampleR[idx])));
+    const g = Math.min(255, Math.max(0, Math.round(sampleG[idx])));
+    const b = Math.min(255, Math.max(0, Math.round(sampleB[idx])));
+    return '#' + HEX[r] + HEX[g] + HEX[b];
+  });
 }

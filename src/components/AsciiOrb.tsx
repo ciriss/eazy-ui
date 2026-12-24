@@ -34,13 +34,39 @@ export function AsciiOrb({ state = 'idle', variant = 'orb', level, paused = fals
     const rings = Math.max(192, Math.min(600, Math.round(radius * 2.98)));
     const columns = Math.round(rings * 0.56);
     const { stamp, flush } = brush(3.65 * radius / rings, ['--accent-ink', '--viz-2', '--ink-2', '--ink-1']);
-    const section = Array.from({ length: columns }, (_, j) => {
+    const secCosV = new Float32Array(columns);
+    const secSinV = new Float32Array(columns);
+    const secFiber = new Float32Array(columns);
+    const secCos3V = new Float32Array(columns);
+    const secSin3V = new Float32Array(columns);
+    for (let j = 0; j < columns; j++) {
       const v = TAU * (j + grain(j) * 0.82) / columns;
-      const fiber = 0.3 + 0.31 * grain(j + 512) + 0.99 * (0.5 + 0.5 * Math.cos(9 * v + 1.63 * Math.sin(3 * v))) ** 4;
-      return [Math.cos(v), Math.sin(v), fiber, Math.cos(3 * v), Math.sin(3 * v)];
-    });
+      secCosV[j] = Math.cos(v);
+      secSinV[j] = Math.sin(v);
+      secFiber[j] = 0.3 + 0.31 * grain(j + 512) + 0.99 * (0.5 + 0.5 * Math.cos(9 * v + 1.63 * Math.sin(3 * v))) ** 4;
+      secCos3V[j] = Math.cos(3 * v);
+      secSin3V[j] = Math.sin(3 * v);
+    }
+    const total = rings * columns;
+    const pSize = new Float32Array(total);
+    const pScatter = new Float32Array(total);
+    const pLooseSq = new Float32Array(total);
+    const pDriftBase = new Float32Array(total);
+    const invCols = 5.9 / columns;
+    const invRings = 6.54 / rings;
+    for (let index = 0; index < total; index++) {
+      const seed = grain(index);
+      pSize[index] = 0.213 + 0.61 * seed + 0.13 * seed * seed;
+      pScatter[index] = (grain(index + 9419) - 0.5) * invCols;
+      const loose = Math.max(0, (grain(index + 401) - 0.9) * 10);
+      pLooseSq[index] = loose * loose;
+      pDriftBase[index] = (grain(index + 3517) - 0.5) * invRings;
+    }
     const shape = [...SHAPES[target.current.state]];
     let amplitude = 0;
+    const invFocusR2 = 1 / (radius * radius * 0.26);
+    const halfW = width * 0.5;
+    const halfH = height * 0.5;
 
     return ({ dt, time, still, focus }) => {
       const voice = target.current;
@@ -56,6 +82,10 @@ export function AsciiOrb({ state = 'idle', variant = 'orb', level, paused = fals
       const pitch = (0.5 - focus.y / height) * 1.15 * focus.strength + 0.075 * Math.sin(time * 1.2);
       const ca = Math.cos(tilt + pitch), sa = Math.sin(tilt + pitch);
       const cb = Math.cos(-0.49 + yaw), sb = Math.sin(-0.49 + yaw);
+      const dustAmp = 0.39 + 0.28 * amplitude;
+      const focusStrength = focus.strength;
+      const focusX = focus.x;
+      const focusY = focus.y;
 
       // Keep a grain attached to its stream as the voice changes the shape.
       for (let i = 0; i < rings; i++) {
@@ -69,38 +99,50 @@ export function AsciiOrb({ state = 'idle', variant = 'orb', level, paused = fals
         const twist = u - phase * 1.54 + 0.75 + 0.23 * Math.sin(fold);
         const c = Math.cos(twist), s = Math.sin(twist);
         const swell = Math.cos(fold - phase), lift = Math.sin(fold - phase);
+        const ySa = y * sa;
+        const lightSideCoeff = 0.6 * x + 0.36 * y;
+        const rowOffset = i * columns;
         for (let j = 0; j < columns; j++) {
-          const [sx, sy, fiber, a, b] = section[j];
-          const index = i * columns + j;
-          const seed = grain(index);
-          const scatter = (grain(index + 9419) - 0.5) * 5.9 / columns;
+          const sx = secCosV[j], sy = secSinV[j];
+          const index = rowOffset + j;
+          const scatter = pScatter[index];
           const rx = c * sx - s * sy, ry = s * sx + c * sy;
           const side = rx - scatter * ry, up = ry + scatter * rx;
-          const facing = side * y * sa + up * ca;
+          const facing = side * ySa + up * ca;
           if (facing < -0.54) continue;
-          const crest = 0.5 + 0.5 * (swell * a - lift * b);
-          const loose = Math.max(0, (grain(index + 401) - 0.9) * 10);
-          const dust = loose * loose * (0.2 + crest * 0.8);
-          const shell = size * (0.919 + 0.147 * crest + (0.39 + 0.28 * amplitude) * dust);
-          const drift = (grain(index + 3517) - 0.5) * 6.54 / rings - dust * 0.12;
+          const crest = 0.5 + 0.5 * (swell * secCos3V[j] - lift * secSin3V[j]);
+          const dust = pLooseSq[index] * (0.2 + crest * 0.8);
+          const shell = size * (0.919 + 0.147 * crest + dustAmp * dust);
+          const drift = pDriftBase[index] - dust * 0.12;
           const distance = r + shell * side;
           const px = (x - y * drift) * distance, pz = z + shell * up;
           const path = (y + x * drift) * distance;
           const py = path * ca - pz * sa;
-          const front = (path * sa + pz * ca + 1) / 2;
+          const front = (path * sa + pz * ca + 1) * 0.5;
           // Compress only the outer spray so loud syllables stay inside the frame.
-          const scale = radius * (1 - 0.22 * Math.max(0, px * px + py * py - 0.95));
-          const ax = width / 2 + scale * (px * cb - py * sb);
-          const ay = height / 2 + scale * (py * cb + px * sb);
-          const dx = ax - focus.x, dy = ay - focus.y;
-          const pull = focus.strength && focus.strength * Math.max(0, 1 - (dx * dx + dy * dy) / (radius * radius * 0.26)) ** 2;
-          const light = 0.5 + 0.5 * (up * 0.7 - side * (0.6 * x + 0.36 * y));
-          const rim = (1 - Math.abs(facing)) ** 3;
-          const shade = Math.max(0, 0.67 * light + 0.51 * front - 0.32 + 0.34 * pull);
-          const fade = Math.min(1, (facing + 0.54) * 3) * (1 - 0.43 * dust);
-          const opacity = (0.18 + 0.97 * shade + rim * 0.38) * fiber * (0.78 + 0.52 * crest);
+          const r2 = px * px + py * py;
+          const scale = r2 > 0.95 ? radius * (1 - 0.22 * (r2 - 0.95)) : radius;
+          const ax = halfW + scale * (px * cb - py * sb);
+          const ay = halfH + scale * (py * cb + px * sb);
+          let pull = 0;
+          let dx = 0, dy = 0;
+          if (focusStrength) {
+            dx = ax - focusX;
+            dy = ay - focusY;
+            const d = 1 - (dx * dx + dy * dy) * invFocusR2;
+            if (d > 0) pull = focusStrength * d * d;
+          }
+          const light = 0.5 + 0.5 * (up * 0.7 - side * lightSideCoeff);
+          const absFacing = facing < 0 ? -facing : facing;
+          const oneMinusF = 1 - absFacing;
+          const rim = oneMinusF * oneMinusF * oneMinusF;
+          const shadeRaw = 0.67 * light + 0.51 * front - 0.32 + 0.34 * pull;
+          const shade = shadeRaw > 0 ? shadeRaw : 0;
+          const f3 = (facing + 0.54) * 3;
+          const fade = (f3 < 1 ? f3 : 1) * (1 - 0.43 * dust);
+          const opacity = (0.18 + 0.97 * shade + rim * 0.38) * secFiber[j] * (0.78 + 0.52 * crest);
           stamp(ax - pull * (dx * 0.24 + dy * 0.22), ay - pull * (dy * 0.24 - dx * 0.22),
-            0.213 + 0.61 * seed + 0.13 * seed * seed, 0.04 + 0.93 * shade + rim * 0.24, opacity * fade);
+            pSize[index], 0.04 + 0.93 * shade + rim * 0.24, opacity * fade);
         }
       }
       flush();

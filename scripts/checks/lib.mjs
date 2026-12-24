@@ -14,8 +14,33 @@ export function toRepoPath(absolutePath) {
   return path.relative(ROOT, absolutePath).split(path.sep).join('/');
 }
 
+const readCache = new Map();
+const stringLineOffsets = new Map();
+
 export function read(repoPath) {
-  return fs.readFileSync(path.join(ROOT, repoPath), 'utf8');
+  let text = readCache.get(repoPath);
+  if (text === undefined) {
+    text = fs.readFileSync(path.join(ROOT, repoPath), 'utf8');
+    readCache.set(repoPath, text);
+  }
+  return text;
+}
+
+export function clearReadCache() {
+  readCache.clear();
+  stringLineOffsets.clear();
+}
+
+function getLineOffsets(text) {
+  let offsets = stringLineOffsets.get(text);
+  if (offsets) return offsets;
+  offsets = [];
+  for (let i = 0; i < text.length; i += 1) {
+    if (text.charCodeAt(i) === 10) offsets.push(i);
+  }
+  if (stringLineOffsets.size > 512) stringLineOffsets.clear();
+  stringLineOffsets.set(text, offsets);
+  return offsets;
 }
 
 export function exists(repoPath) {
@@ -41,11 +66,15 @@ export function walk(repoDir, extensions) {
 }
 
 export function lineOf(text, index) {
-  let line = 1;
-  for (let i = 0; i < index && i < text.length; i += 1) {
-    if (text[i] === '\n') line += 1;
+  const offsets = getLineOffsets(text);
+  let lo = 0;
+  let hi = offsets.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (offsets[mid] < index) lo = mid + 1;
+    else hi = mid;
   }
-  return line;
+  return lo + 1;
 }
 
 /** All regex matches with their 1-based line number. */
@@ -237,8 +266,14 @@ export function contrastRatio(foreground, background) {
   const fg = parseOklch(foreground) ?? parseHexSrgb(foreground);
   const bg = parseOklch(background) ?? parseHexSrgb(background);
   if (!fg || !bg) return null;
-  const fgRgb = Array.isArray(fg) ? fg : oklchToSrgb(fg);
+  const fgAlpha = Array.isArray(fg) ? 1 : Math.min(1, Math.max(0, fg.a));
+  const fgBase = Array.isArray(fg) ? fg : oklchToSrgb(fg);
   const bgRgb = Array.isArray(bg) ? bg : oklchToSrgb(bg);
+  // Composite translucent foreground over opaque background before measuring luminance.
+  const fgRgb =
+    fgAlpha < 1
+      ? fgBase.map((channel, index) => channel * fgAlpha + bgRgb[index] * (1 - fgAlpha))
+      : fgBase;
   const a = relativeLuminance(fgRgb);
   const b = relativeLuminance(bgRgb);
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);

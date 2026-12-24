@@ -54,10 +54,12 @@ function compactNumber(value: number): string {
 }
 
 function niceCeiling(value: number): number {
-  if (value <= 0) return 1;
+  if (!Number.isFinite(value) || value <= 0) return 1;
   const magnitude = 10 ** Math.floor(Math.log10(value));
   const step = magnitude / 2;
-  return Math.ceil(value / step) * step;
+  if (!Number.isFinite(step) || step <= 0) return value;
+  const ceiling = Math.ceil(value / step) * step;
+  return Number.isFinite(ceiling) && ceiling >= value ? ceiling : value;
 }
 
 const SERIES_COLORS = ['var(--accent)', 'var(--viz-2)', 'var(--viz-3)', 'var(--viz-4)', 'var(--viz-1)'];

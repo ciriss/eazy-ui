@@ -3,20 +3,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
 import { createStaticServer } from './verify/static-server.mjs';
+import { launchChrome } from './verify/browser.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
-const CHROME = [
-  process.env.CHROME_PATH,
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium',
-].filter(Boolean).find((candidate) => {
-  try { return fs.statSync(candidate).isFile(); } catch { return false; }
-});
-if (!CHROME) throw new Error('Real Chrome was not found. Set CHROME_PATH and retry.');
 
 const MAX_CHUNK_BYTES = 500 * 1024;
 const assetsDir = path.join(DIST, 'assets');
@@ -33,7 +24,7 @@ const record = (id, pass, detail, counts = {}) => {
 record('bundle:no-chunk-over-500kb', oversized.length === 0, oversized.length ? JSON.stringify(oversized) : `${assets.length} JS chunks; largest=${assets[0]?.file} ${assets[0]?.bytes} bytes`, { largest: assets[0], oversized });
 
 const server = await createStaticServer({ rootDir: DIST });
-const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] });
+const { browser } = await launchChrome(['--no-sandbox']);
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const requests = [];

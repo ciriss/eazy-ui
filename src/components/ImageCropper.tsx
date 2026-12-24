@@ -15,10 +15,16 @@ export interface ImageCropperProps {
 }
 
 function fit(width: number, height: number, zoom: number, x: number, y: number) {
-  const size = Math.max(1, Math.round(Math.min(width, height) / zoom));
+  const safeW = Number.isFinite(width) && width > 0 ? Math.round(width) : 1;
+  const safeH = Number.isFinite(height) && height > 0 ? Math.round(height) : 1;
+  const safeZoom = Number.isFinite(zoom) ? Math.max(1, zoom) : 1;
+  const maxSide = Math.min(safeW, safeH);
+  const size = Math.max(1, Math.min(maxSide, Math.round(maxSide / safeZoom)));
+  const cx = Number.isFinite(x) ? x : safeW / 2;
+  const cy = Number.isFinite(y) ? y : safeH / 2;
   return {
-    x: Math.max(0, Math.min(width - size, Math.round(x - size / 2))),
-    y: Math.max(0, Math.min(height - size, Math.round(y - size / 2))),
+    x: Math.max(0, Math.min(safeW - size, Math.round(cx - size / 2))),
+    y: Math.max(0, Math.min(safeH - size, Math.round(cy - size / 2))),
     size,
   };
 }

@@ -18,13 +18,15 @@ export function chartPaths(points: Array<PlotPoint | null>, baseline: number) {
   let segment = '';
   let startX = 0;
   let slope = 0;
-  for (const [index, point] of points.entries()) {
+  const len = points.length;
+  for (let index = 0; index < len; index++) {
+    const point = points[index];
     if (!point) continue;
-    const prev = points[index - 1];
-    const next = points[index + 1];
+    const prev = index > 0 ? points[index - 1] : null;
+    const next = index + 1 < len ? points[index + 1] : null;
     const rise = prev ? point.y - prev.y : 0;
     const run = next ? next.y - point.y : 0;
-    const tangent = !prev ? run : !next ? rise : rise * run > 0 ? 2 * rise * run / (rise + run) : 0;
+    const tangent = !prev ? run : !next ? rise : rise * run > 0 ? (2 * rise * run) / (rise + run) : 0;
     if (prev) {
       const dx = (point.x - prev.x) / 3;
       segment += `C${prev.x + dx} ${prev.y + slope / 3} ${point.x - dx} ${point.y - tangent / 3} ${point.x} ${point.y}`;

@@ -8,6 +8,7 @@ import {
 } from 'react';
 import subPulse from '../assets/sub-pulse.mp3';
 import { useForcedState } from '../context/ForcedStateContext';
+import { formatTimecode } from '../utils/format';
 import {
   Pause,
   Play,
@@ -53,12 +54,7 @@ export interface AudioTrackChipProps {
   className?: string;
 }
 
-function fmtSec(sec: number): string {
-  const safe = Math.round(Math.max(0, sec) * 10) / 10;
-  const m = Math.floor(safe / 60);
-  const s = safe % 60;
-  return `${String(m).padStart(2, '0')}:${s.toFixed(1).padStart(4, '0')}`;
-}
+const fmtSec = (sec: number): string => formatTimecode(sec * 1000);
 
 /** Waveform scrubbing is available even for a metadata-only track. */
 export function AudioTrackChip({

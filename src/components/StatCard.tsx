@@ -60,8 +60,8 @@ const NUMBER_FORMAT = new Intl.NumberFormat('en-US');
 function percentChange(series: number[]): number {
   const first = series[0];
   const last = series[series.length - 1];
-  if (!first || last === undefined) return 0;
-  return Number((((last - first) / first) * 100).toFixed(1));
+  if (!Number.isFinite(first) || !first || !Number.isFinite(last)) return 0;
+  return Number((((last - first) / Math.abs(first)) * 100).toFixed(1));
 }
 
 /** Drawing box of the sparkline. */

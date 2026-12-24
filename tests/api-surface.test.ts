@@ -6,13 +6,16 @@ import { describe, expect, it } from 'vitest';
 const ROOT = path.resolve(__dirname, '..');
 const SRC = `${path.join(ROOT, 'src')}${path.sep}`;
 
+let cachedProgram: ts.Program | null = null;
 function program() {
+  if (cachedProgram) return cachedProgram;
   const parsed = ts.getParsedCommandLineOfConfigFile(path.join(ROOT, 'tsconfig.app.json'), {}, {
     ...ts.sys,
     onUnRecoverableConfigFileDiagnostic: () => undefined,
   });
   if (!parsed) throw new Error('tsconfig.app.json could not be parsed');
-  return ts.createProgram(parsed.fileNames, parsed.options);
+  cachedProgram = ts.createProgram(parsed.fileNames, parsed.options);
+  return cachedProgram;
 }
 
 function unexportedReferencedTypes() {

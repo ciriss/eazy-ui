@@ -3,28 +3,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
 import { createStaticServer } from './verify/static-server.mjs';
+import { launchChrome } from './verify/browser.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CHROME = [
-  process.env.CHROME_PATH,
-  process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  '/usr/bin/google-chrome',
-  '/usr/bin/google-chrome-stable',
-  '/usr/bin/chromium',
-  '/usr/bin/chromium-browser',
-].filter(Boolean).find((candidate) => {
-  try {
-    return fs.statSync(candidate).isFile();
-  } catch {
-    return false;
-  }
-});
-
-if (!CHROME) throw new Error('Real Chrome was not found. Set CHROME_PATH and retry.');
 
 const checks = [];
 const record = (id, pass, detail) => {
@@ -33,11 +15,12 @@ const record = (id, pass, detail) => {
 };
 
 const server = await createStaticServer({ rootDir: path.join(ROOT, 'dist') });
-const browser = await chromium.launch({
-  executablePath: CHROME,
-  headless: true,
-  args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--mute-audio'],
-});
+const { browser } = await launchChrome([
+  '--no-sandbox',
+  '--disable-dev-shm-usage',
+  '--disable-gpu',
+  '--mute-audio',
+]);
 
 try {
   const context = await browser.newContext({
