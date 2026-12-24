@@ -1,10 +1,12 @@
-import { INK, ramp } from '../../src/artwork/optics.ts';
+import { GRAPHITE, INK, ramp } from '../../src/artwork/optics.ts';
 import { gallery } from './gallery.mjs';
 import { media } from './media.mjs';
 import { miniatures } from './miniatures.mjs';
 
 const { night, marine, lapis, cobalt, azure, frost, snow } = INK;
 const spectrum = [night, marine, lapis, cobalt, azure, frost, snow];
+const graphite = [GRAPHITE.night, GRAPHITE.marine, GRAPHITE.lapis, GRAPHITE.cobalt, GRAPHITE.azure, GRAPHITE.frost, GRAPHITE.snow];
+const QUIET = new Set(['cut', 'focus', 'saturn']);
 
 // Offline pigment, in a 1,000-unit-wide frame. Wet samples cover earlier
 // samples in draw order. A glancing surface can therefore both cast a
@@ -60,7 +62,7 @@ export function draw({ name, width, height }) {
     ctx.fillRect(0, 0, 1000, h);
   }
   function field(drawMarks, colors) {
-    const { mark, finish } = material(ctx, scale, colors);
+    const { mark, finish } = material(ctx, scale, colors ?? (QUIET.has(name) ? graphite : spectrum));
     drawMarks(mark);
     finish();
   }

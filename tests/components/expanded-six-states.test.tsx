@@ -52,12 +52,6 @@ import { BeatGrid } from '../../src/components/BeatGrid';
 import { EditReview } from '../../src/components/EditReview';
 import { BranchMap } from '../../src/components/BranchMap';
 import { ModelDuel } from '../../src/components/ModelDuel';
-import { AsciiWave } from '../../src/components/AsciiWave';
-import { AuroraVeil } from '../../src/components/AuroraVeil';
-import { ContourField } from '../../src/components/ContourField';
-import { LensText } from '../../src/components/LensText';
-import { DepthGallery } from '../../src/components/DepthGallery';
-import { FoilCard } from '../../src/components/FoilCard';
 import { FlipClock } from '../../src/components/FlipClock';
 import { Spinner } from '../../src/components/Spinner';
 import { CodeBlock } from '../../src/components/CodeBlock';
@@ -121,8 +115,6 @@ const INTERACTIVE_IDS = new Set<NewPrimitiveId>([
   'edit-review',
   'branch-map',
   'model-duel',
-  'depth-gallery',
-  'foil-card',
 ]);
 
 interface Fixture {
@@ -225,12 +217,6 @@ const FIXTURES: Fixture[] = [
   { id: 'ascii-orb', element: <AsciiOrb /> },
   { id: 'particle-text', element: <ParticleText text="Type" /> },
   { id: 'ascii-image', element: <AsciiImage src="/sample.png" alt="Sketch" /> },
-  { id: 'ascii-wave', element: <AsciiWave /> },
-  { id: 'aurora-veil', element: <AuroraVeil /> },
-  { id: 'contour-field', element: <ContourField /> },
-  { id: 'lens-text', element: <LensText text="Glass" /> },
-  { id: 'depth-gallery', element: <DepthGallery label="Gallery" items={[{ src: "/one.webp", label: "One" }, { src: "/two.webp", label: "Two" }]} /> },
-  { id: 'foil-card', element: <FoilCard title="Moon" subtitle="Pass" details="East hall" /> },
   { id: 'flip-clock', element: <FlipClock /> },
   { id: 'blend-pad', element: <BlendPad labels={['A', 'B', 'C', 'D']} /> },
   { id: 'beat-grid', element: <BeatGrid /> },

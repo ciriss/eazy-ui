@@ -500,19 +500,19 @@ try {
     return { moving: before !== after, painted: painted(), after };
   });
   await page.goto(`${server.origin}/#view=library`);
-  const contourCard = page.locator('[data-library-card="components/contour-field"]');
-  await contourCard.scrollIntoViewIfNeeded();
-  await contourCard.locator('canvas').waitFor();
+  const orbCard = page.locator('[data-library-card="components/ascii-orb"]');
+  await orbCard.scrollIntoViewIfNeeded();
+  await orbCard.locator('canvas').waitFor();
   await page.waitForFunction(() => {
-    const canvas = document.querySelector('[data-library-card="components/contour-field"] canvas');
+    const canvas = document.querySelector('[data-library-card="components/ascii-orb"] canvas');
     return canvas && canvas.width === canvas.clientWidth && canvas.getContext('2d').getImageData(0, 0, 1, 1).data[3] > 0;
   });
-  const previewLive = await readGlyphs(contourCard);
+  const previewLive = await readGlyphs(orbCard);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const previewStill = await readGlyphs(contourCard);
+  const previewStill = await readGlyphs(orbCard);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  const previewResumed = await readGlyphs(contourCard);
-  record('library:contour-preview', previewLive.painted && previewLive.moving && previewStill.painted &&
+  const previewResumed = await readGlyphs(orbCard);
+  record('library:orb-preview', previewLive.painted && previewLive.moving && previewStill.painted &&
     !previewStill.moving && previewResumed.painted && previewResumed.moving,
     'The catalog projection freezes and resumes without clearing its canvas or leaking an old frame');
 
@@ -576,60 +576,6 @@ try {
     stillImage.painted && !stillImage.moving && selection === dense.join('\n') &&
     dense.length > compact.length && dense.some(row => row.trim()) && exactCopy && await status.textContent() === 'Copy failed',
     `Columns ${dense[0].length} → ${compact[0].length} → ${medium[0].length} → ${dense[0].length}, exact copy=${exactCopy}, rejected write reported`);
-
-  for (const id of ['ascii-wave', 'aurora-veil', 'contour-field', 'lens-text']) {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await route(id);
-    const still = await readGlyphs();
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    const live = await readGlyphs();
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.locator('canvas.glyph-art').hover({ position: { x: 80, y: 80 } });
-    const held = await readGlyphs();
-    record(`${id}:motion`, live.painted && live.moving && still.painted && !still.moving &&
-      !held.moving && held.after === still.after, 'Moving frames settle and ignore pointer input in reduced motion');
-  }
-
-  await route('aurora-veil');
-  const veil = page.locator('canvas.glyph-art');
-  await veil.evaluate(el => { el.style.width = '1440px'; });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await readGlyphs();
-  const cappedWidth = await veil.evaluate(el => el.width);
-  await veil.evaluate(el => { el.style.width = '2048px'; });
-  await readGlyphs();
-  const edgeLit = await veil.evaluate((el, width) => el.width === width && el.clientWidth > width &&
-    el.getContext('2d').getImageData(el.width - 1, 0, 1, el.height).data.some((value, i) => i % 4 !== 3 && value > 0), cappedWidth);
-  record('aurora-veil:resize', edgeLit, 'A live field still reaches the right edge after resizing above the resolution cap');
-
-  await route('depth-gallery');
-  const gallery = page.getByRole('listbox', { name: 'Twilight studies' });
-  const selectedImage = () => gallery.getByRole('option', { selected: true }).getAttribute('aria-label');
-  await gallery.waitFor();
-  const images = await gallery.getByRole('option').locator('img').evaluateAll(async nodes => {
-    await Promise.all(nodes.map(el => el.decode()));
-    return new Set(nodes.filter(el => el.naturalWidth > 0).map(el => el.currentSrc)).size;
-  });
-  const bounds = await gallery.boundingBox();
-  await page.mouse.move(bounds.x + bounds.width * 0.5, bounds.y + bounds.height * 0.45);
-  await page.mouse.down();
-  await page.mouse.move(bounds.x + bounds.width * 0.24, bounds.y + bounds.height * 0.45, { steps: 6 });
-  await page.mouse.up();
-  const swiped = await selectedImage();
-  await gallery.press('End');
-  await gallery.press('ArrowRight');
-  record('depth-gallery:drag-and-wrap', images === 5 && swiped === 'Fjord' && await selectedImage() === 'Blue hour',
-    'Five distinct covers decode, drag selects the next, Right wraps from End to the first');
-
-  await route('foil-card');
-  const foil = page.locator('.foil-card');
-  await foil.press('Enter');
-  const revealed = await foil.getAttribute('aria-pressed') === 'true' &&
-    await page.getByRole('button', { name: /Evening session/ }).count() === 1;
-  await foil.press('Space');
-  record('foil-card:keyboard', revealed && await foil.getAttribute('aria-pressed') === 'false' &&
-    await page.getByRole('button', { name: /Evening session/ }).count() === 0,
-    'Enter and Space flip the card and expose only the current face');
 
   await route('image-palette');
   const swatches = page.getByRole('group', { name: 'Sampled colors' }).getByRole('button');
@@ -772,25 +718,7 @@ try {
   const coords = await phone.locator('.control-plane input').evaluateAll(nodes => nodes.map(n => Number(n.value)));
   record('blend-pad:touch', Math.abs(coords[0] - 75) <= 1 && Math.abs(coords[1] - 60) <= 1,
     `Tap at 75% right, 40% down produced [${coords}]`);
-  await phone.goto(`${server.origin}/#section=components&item=depth-gallery&view=stage`);
-  const strip = phone.getByRole('listbox', { name: 'Twilight studies' });
-  await strip.waitFor();
-  const area = await strip.boundingBox();
-  const point = fraction => ({ x: area.x + area.width * fraction, y: area.y + area.height * 0.45 });
-  // Start on the image to exercise implicit touch capture transferring to the list.
   const touch = await phone.context().newCDPSession(phone);
-  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point(0.5)] });
-  for (const x of [0.46, 0.42, 0.38, 0.34, 0.3]) {
-    await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point(x)] });
-  }
-  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  const activeImage = () => strip.getByRole('option', { selected: true }).getAttribute('aria-label');
-  const afterSwipe = await activeImage();
-  // Wait past Chromium's 300ms double-tap gesture window before tapping nearby on Linux Aura.
-  await phone.waitForTimeout(360);
-  await phone.touchscreen.tap(point(0.24).x, point(0.24).y);
-  record('depth-gallery:touch', afterSwipe === 'Fjord' && await activeImage() === 'Afterglow',
-    'A swipe moves one image, tapping its neighbor returns to the previous selection');
 
   async function dragAcross(target, distance) {
     const rect = await target.boundingBox();

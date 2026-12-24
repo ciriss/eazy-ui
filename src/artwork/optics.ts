@@ -6,6 +6,13 @@ export const INK = {
   edge: '#d3eeff', snow: '#f6fbff',
 } as const;
 
+// Cool graphite for media frames and crop samples. Same ranks as INK, less chroma.
+export const GRAPHITE = {
+  night: '#121318', shadow: '#1b1d24', marine: '#2c303a', lapis: '#434854',
+  cobalt: '#5d6370', azure: '#8b919d', mist: '#a7acb6', frost: '#c8ccd3',
+  edge: '#dee1e6', snow: '#f3f4f6',
+} as const;
+
 const GLASS = [INK.marine, INK.lapis, INK.cobalt, INK.azure, INK.frost, INK.snow];
 
 export function ramp(ctx: CanvasRenderingContext2D, x: number, y: number, x2: number, y2: number,

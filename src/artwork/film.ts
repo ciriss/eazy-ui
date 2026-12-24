@@ -1,6 +1,6 @@
-import { INK, threshold } from './optics';
+import { GRAPHITE, threshold } from './optics';
 
-const { night, marine, shadow, lapis, cobalt, azure, edge, frost, snow } = INK;
+const { night, marine, shadow, lapis, cobalt, azure, edge, frost, snow } = GRAPHITE;
 
 const stops = (colors: string[]) => colors.map((color, i) =>
   `<stop offset="${(i / (colors.length - 1)).toFixed(2)}" stop-color="${color}"/>`

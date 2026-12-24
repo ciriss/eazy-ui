@@ -1,11 +1,12 @@
-import { INK, threshold } from '../../src/artwork/optics.ts';
+import { GRAPHITE, INK, threshold } from '../../src/artwork/optics.ts';
 
 const { night, shadow, marine, lapis, cobalt, azure, edge } = INK;
+const GRAPHITE_INK = GRAPHITE;
 const { PI, sin, cos, sqrt, abs, max, min } = Math;
 
 function aperture({ base, field, random, h }) {
   // At the initial 125% zoom all three corners must still fit a square.
-  base(70, 760, 920, 30, [night, shadow, marine, lapis, cobalt]);
+  base(70, 760, 920, 30, [GRAPHITE_INK.night, GRAPHITE_INK.shadow, GRAPHITE_INK.marine, GRAPHITE_INK.lapis, GRAPHITE_INK.cobalt]);
   field(mark => {
     for (let j = 0; j <= 672; j++) {
       const t = j / 672;
@@ -34,7 +35,7 @@ function aperture({ base, field, random, h }) {
 }
 
 function iris({ base, field, random, h }) {
-  base(0, 63, 985, 640, [cobalt, lapis, marine, shadow, night]);
+  base(0, 63, 985, 640, [GRAPHITE_INK.cobalt, GRAPHITE_INK.lapis, GRAPHITE_INK.marine, GRAPHITE_INK.shadow, GRAPHITE_INK.night]);
   const cx = 340, cy = 0.52 * h;
   field(mark => {
     // Radial fibres in the iris terminate at the exact focal point.
@@ -159,7 +160,7 @@ function pinwheel({ base, field, h, random }) {
 function saturn({ base, field, h, random }) {
   // The text conversion sees luminance. Separate the rings and leave a
   // dark gap between them and the lit hemisphere, even after downsampling.
-  base(114, 462, 895, 43, [night, shadow, marine]);
+  base(114, 462, 895, 43, [GRAPHITE_INK.night, GRAPHITE_INK.shadow, GRAPHITE_INK.marine]);
   field(mark => {
     const tilt = -0.375;
     const c = cos(tilt), s = sin(tilt);

@@ -86,7 +86,6 @@ const EXPANSION_STAGES: { [K in NewPrimitiveId]?: LazyStageComponent } = {
   'password-field': GeneralStage,
   'code-block': GeneralStage,
   'rating': GeneralStage,
-  'halftone-sky': MediaToolsStage,
   'image-palette': MediaToolsStage,
   'gradient-editor': MediaToolsStage,
   'focal-point': MediaToolsStage,
@@ -101,12 +100,6 @@ const EXPANSION_STAGES: { [K in NewPrimitiveId]?: LazyStageComponent } = {
   'edit-review': CreativeStage,
   'branch-map': CreativeStage,
   'model-duel': CreativeStage,
-  'ascii-wave': CreativeStage,
-  'aurora-veil': CreativeStage,
-  'contour-field': CreativeStage,
-  'lens-text': CreativeStage,
-  'depth-gallery': CreativeStage,
-  'foil-card': CreativeStage,
   'flip-clock': CreativeStage,
 };
 

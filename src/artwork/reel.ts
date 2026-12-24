@@ -1,10 +1,11 @@
 import type { ReelPreset } from '../data/primitives';
 import { grain } from '../utils/glyphs';
-import { INK, ramp } from './optics';
+import { GRAPHITE, ramp } from './optics';
 import { particleSurface } from './particles';
 
 export type ReelScene = ReelPreset['proceduralScene'];
-const { night, shadow, marine, lapis, cobalt } = INK;
+const { night, shadow, marine, lapis, cobalt, azure, frost, snow } = GRAPHITE;
+const REEL_INK = [night + '00', marine + 'bc', lapis, cobalt, azure, frost, snow];
 const { sin, cos, PI } = Math;
 
 interface Projection {
@@ -157,7 +158,7 @@ export function reelPainter(ctx: CanvasRenderingContext2D, scene: ReelScene) {
   const backdrop = prism ? ramp(ctx, width * 0.16, height * 0.15, width, height, [night, shadow, marine, lapis])
     : orbit ? ramp(ctx, width * 0.5, height, width * 0.36, 0, [night, shadow, marine])
     : ramp(ctx, width * 0.21, height * 0.75, width, 0, [night, shadow, marine, cobalt]);
-  const { point, deposit, paint } = particleSurface(ctx);
+  const { point, deposit, paint } = particleSurface(ctx, REEL_INK);
   const draw = (prism ? crystal : orbit ? rings : monolith)({ unit, portrait, cx: width / 2, cy: height / 2, point, deposit });
 
   return (progress: number) => {

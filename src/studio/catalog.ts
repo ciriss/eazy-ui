@@ -5,25 +5,61 @@ import type { PrimitiveId } from '../types/studio';
 // Only the catalog uses this order. The registry still owns categories, keys and indices.
 const COLLECTIONS = [
   {
-    id: 'visuals', label: 'Visual effects',
+    id: 'conversation', label: 'Chat & review',
     items: [
-      'aurora-veil', 'lens-text', 'ascii-image',
-      'ascii-orb', 'ascii-wave', 'particle-text',
-      'contour-field', 'halftone-sky',
+      'prompt-box', 'chat-stream', 'ai-answer',
+      'message-actions', 'edit-review', 'model-duel',
+      'prompt-library', 'model-picker', 'source-map',
     ],
   },
   {
-    id: 'media', label: 'Media previews',
+    id: 'agents', label: 'Agents & runs',
     items: [
-      'depth-gallery', 'foil-card', 'squircle-reel-card',
-      'filmstrip-scrubber', 'contact-sheet', 'before-after-curtain',
+      'agent-plan', 'approval-card', 'decision-card',
+      'agent-tree', 'trace-waterfall', 'branch-map',
+      'run-controls', 'thinking-trace', 'tool-call-card',
     ],
   },
   {
-    id: 'editing', label: 'Image controls',
+    id: 'charts', label: 'Charts & tables',
     items: [
-      'image-cropper', 'focal-point', 'segmented-control',
-      'split-pane', 'breadcrumbs', 'action-popover',
+      'trend-chart', 'usage-meter',
+      'stat-card', 'context-window', 'data-table',
+    ],
+  },
+  {
+    id: 'forms', label: 'Form inputs',
+    items: [
+      'text-field', 'password-field', 'pin-input',
+      'select-field', 'combobox', 'multi-select',
+      'number-input', 'tag-input', 'switch-field',
+      'file-dropzone', 'sketch-pad', 'selection-controls',
+    ],
+  },
+  {
+    id: 'controls', label: 'Buttons & controls',
+    items: [
+      'tactile-button', 'copy-button', 'dialog',
+      'precision-slider', 'rating', 'tooltip',
+      'segmented-control', 'action-popover',
+      'aspect-ratio-picker', 'stage-capsule', 'pagination',
+    ],
+  },
+  {
+    id: 'panels', label: 'Panels & lists',
+    items: [
+      'trace-sidebar', 'file-tree', 'command-palette',
+      'revision-stack', 'code-block', 'accordion',
+      'split-pane', 'breadcrumbs',
+    ],
+  },
+  {
+    id: 'feedback', label: 'Status & feedback',
+    items: [
+      'avatar', 'badge', 'notification-stack',
+      'skeleton', 'spinner', 'thinking-loader',
+      'inline-alert', 'undo-toast', 'progress',
+      'export-sheet', 'recovery-state', 'render-pipeline-bar',
     ],
   },
   {
@@ -41,60 +77,19 @@ const COLLECTIONS = [
     ],
   },
   {
-    id: 'charts', label: 'Charts & tables',
+    id: 'media', label: 'Media previews',
     items: [
-      'trend-chart', 'usage-meter',
-      'stat-card', 'context-window', 'data-table',
+      'squircle-reel-card', 'filmstrip-scrubber',
+      'contact-sheet', 'before-after-curtain',
     ],
   },
   {
-    id: 'conversation', label: 'Chat & review',
-    items: [
-      'prompt-box', 'chat-stream', 'ai-answer',
-      'message-actions', 'edit-review', 'model-duel',
-      'prompt-library', 'model-picker', 'source-map',
-    ],
+    id: 'editing', label: 'Image controls',
+    items: ['image-cropper', 'focal-point'],
   },
   {
-    id: 'agents', label: 'Agents & runs',
-    items: [
-      'agent-plan', 'approval-card', 'decision-card',
-      'agent-tree', 'trace-waterfall', 'branch-map',
-      'run-controls', 'thinking-trace', 'tool-call-card',
-    ],
-  },
-  {
-    id: 'forms', label: 'Form inputs',
-    items: [
-      'text-field', 'password-field', 'pin-input',
-      'select-field', 'combobox', 'multi-select',
-      'number-input', 'tag-input', 'switch-field',
-      'file-dropzone', 'sketch-pad', 'selection-controls',
-    ],
-  },
-  {
-    id: 'controls', label: 'Buttons & controls',
-    items: [
-      'tactile-button', 'copy-button', 'dialog',
-      'precision-slider', 'rating', 'tooltip',
-      'aspect-ratio-picker', 'stage-capsule', 'pagination',
-    ],
-  },
-  {
-    id: 'panels', label: 'Panels & lists',
-    items: [
-      'trace-sidebar', 'file-tree', 'command-palette',
-      'revision-stack', 'code-block', 'accordion',
-    ],
-  },
-  {
-    id: 'feedback', label: 'Status & feedback',
-    items: [
-      'avatar', 'badge', 'notification-stack',
-      'skeleton', 'spinner', 'thinking-loader',
-      'inline-alert', 'undo-toast', 'progress',
-      'export-sheet', 'recovery-state', 'render-pipeline-bar',
-    ],
+    id: 'visuals', label: 'Visual effects',
+    items: ['particle-text', 'ascii-orb', 'ascii-image'],
   },
 ] satisfies { id: string; label: string; items: PrimitiveId[] }[];
 

@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { BeatGrid, BlendPad, BranchMap, DepthGallery, EditReview, FlipClock, FoilCard, ModelDuel, type BeatPattern } from '../../src';
+import { BeatGrid, BlendPad, BranchMap, EditReview, FlipClock, ModelDuel, type BeatPattern } from '../../src';
 
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
 
@@ -87,46 +87,6 @@ it('BranchMap navigates between parents, children and peers while updating the a
   await user.keyboard('{ArrowLeft}{Home}');
   expect(document.activeElement).toBe(button('Root'));
   expect(onChange.mock.calls.flat()).toEqual(['b', 'c', 'd', 'c', 'a']);
-});
-
-it('DepthGallery keeps one selected image and one tab stop across wraps and jumps', async () => {
-  const user = userEvent.setup();
-  const onChange = vi.fn();
-  const items = ['Blue', 'Dawn', 'Red', 'Green', 'Moon', 'Dusk'].map(label => ({ src: label + '.webp', label }));
-  const view = render(<DepthGallery label="Lake" items={items} onChange={onChange} />);
-  const list = screen.getByRole('listbox', { name: 'Lake' });
-  await user.tab();
-  expect(document.activeElement).toBe(list);
-  await user.keyboard('{ArrowLeft}');
-  expect(screen.getByRole('option', { selected: true }).getAttribute('aria-label')).toBe('Dusk');
-  expect(list.getAttribute('aria-activedescendant')).toBe(screen.getByRole('option', { selected: true }).id);
-  await user.keyboard('{ArrowRight}{End}{Home}');
-  await user.click(screen.getByRole('option', { name: 'Red' }));
-  expect(onChange.mock.calls.flat()).toEqual([5, 0, 5, 0, 2]);
-  expect(screen.getByRole('option', { selected: true }).getAttribute('aria-posinset')).toBe('3');
-  view.rerender(<DepthGallery label="Lake" items={items} onChange={onChange} disabled />);
-  await user.click(screen.getByRole('option', { name: 'Dawn' }));
-  expect(onChange).toHaveBeenCalledTimes(5);
-  view.rerender(<DepthGallery label="Lake" items={items.slice(0, 1)} />);
-  expect(screen.getAllByRole('option')).toHaveLength(1);
-  expect(list.tabIndex).toBe(-1);
-  view.rerender(<DepthGallery label="Lake" items={[]} />);
-  expect(screen.queryByRole('listbox')).toBeNull();
-});
-
-it('FoilCard exposes only the visible side and flips with native keyboard input', async () => {
-  const user = userEvent.setup();
-  const props = { title: 'Moon', subtitle: 'Entry', details: 'East hall' };
-  const view = render(<FoilCard {...props} />);
-  await user.tab();
-  expect(document.activeElement).toBe(button('Moon Entry'));
-  await user.keyboard(' ');
-  expect(button('Moon East hall').getAttribute('aria-pressed')).toBe('true');
-  await user.keyboard('{Enter}');
-  expect(button('Moon Entry').getAttribute('aria-pressed')).toBe('false');
-  view.rerender(<FoilCard {...props} disabled />);
-  await user.click(button('Moon Entry'));
-  expect(button('Moon Entry').getAttribute('aria-pressed')).toBe('false');
 });
 
 it('FlipClock turns only changed digits, pads local time, and accepts an invalid date safely', () => {

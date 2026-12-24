@@ -77,7 +77,7 @@ function apiSurfaceMetrics() {
     .filter(meta => meta.category === 'CREATIVE' || meta.category === 'GENERAL')
     .map(meta => path.join(SRC, 'components', `${meta.name}.tsx`)));
   const artwork = new Set([
-    'AsciiWave', 'AuroraVeil', 'ContourField', 'LensText', 'DepthGallery', 'FoilCard', 'FlipClock',
+    'FlipClock',
   ].map(name => path.join(SRC, 'components', `${name}.tsx`)));
   const utilities = new Set([
     'ImageCropper', 'TimeRange', 'FileTree', 'MultiSelect', 'SplitPane', 'PasswordField', 'CodeBlock', 'Rating',
@@ -85,7 +85,6 @@ function apiSurfaceMetrics() {
   // New public modules have their own reviewed limits. A new component
   // cannot consume any spare allowance in another family.
   const limits = new Map<string, number>([
-    ['HalftoneSky', 4],
     ['ImagePalette', 4],
     ['GradientEditor', 4],
     ['FocalPoint', 6],

@@ -1,7 +1,6 @@
 import type { PrimitiveSpec } from '../../types/studio';
 
 type GroupId =
-  | 'halftone-sky'
   | 'image-palette'
   | 'gradient-editor'
   | 'focal-point'
@@ -10,15 +9,6 @@ type GroupId =
   | 'copy-button';
 
 export const MEDIA_TOOLS_SPECS: Record<GroupId, PrimitiveSpec> = {
-  'halftone-sky': {
-    props: [
-      { name: 'tone', type: '"day" | "twilight" | "ink"', default: 'day', description: 'Ink and background palette.' },
-      { name: 'pitch', type: 'number', default: '2.8', description: 'Space between dots in CSS pixels, clamped to 1.5–9.' },
-      { name: 'paused', type: 'boolean', default: 'false', description: 'Stop the cloud layer.' },
-      { name: 'label', type: 'string', description: 'Accessible image name. Omit for decoration.' },
-    ],
-    notes: 'The cloud mask is independent of the text layer. Pause drift for a static surface. Decorative skies are hidden from screen readers.',
-  },
   'image-palette': {
     props: [
       { name: 'src', type: 'string', description: 'Readable image URL or object URL.' },

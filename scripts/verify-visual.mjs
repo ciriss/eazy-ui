@@ -69,7 +69,7 @@ const THEMES = [
 ];
 
 /** Representative primitives whose six-state fidelity is also proven in light. */
-const LIGHT_STATE_SPOT_IDS = ['tactile-button', 'approval-card', 'trend-chart', 'tabs', 'ascii-orb', 'foil-card', 'depth-gallery', 'lens-text', 'color-picker', 'beat-grid', 'date-range-picker', 'image-cropper', 'file-tree', 'time-range', 'rating'];
+const LIGHT_STATE_SPOT_IDS = ['tactile-button', 'approval-card', 'trend-chart', 'tabs', 'ascii-orb', 'filmstrip-scrubber', 'focal-point', 'particle-text', 'color-picker', 'beat-grid', 'date-range-picker', 'image-cropper', 'file-tree', 'time-range', 'rating'];
 
 /** Forced-state presets exposed by the workbench bar (`STATE_OPTIONS` in App.tsx). */
 const INTERACTIVE_STATES = [

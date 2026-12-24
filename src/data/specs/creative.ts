@@ -9,12 +9,6 @@ type GroupId =
   | 'edit-review'
   | 'branch-map'
   | 'model-duel'
-  | 'ascii-wave'
-  | 'aurora-veil'
-  | 'contour-field'
-  | 'lens-text'
-  | 'depth-gallery'
-  | 'foil-card'
   | 'flip-clock';
 
 export const CREATIVE_SPECS: Record<GroupId, PrimitiveSpec> = {
@@ -96,53 +90,6 @@ export const CREATIVE_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Lock the comparison.' },
     ],
     notes: 'Answers stay in the supplied order. Choosing a response reveals both sources. Reset hides them again. Changing either answer resets an uncontrolled choice.',
-  },
-  'ascii-wave': {
-    props: [
-      { name: 'label', type: 'string', description: 'Accessible name for the drawing.' },
-      { name: 'paused', type: 'boolean', default: 'false', description: 'Draw a still frame and ignore pointer movement.' },
-    ],
-    notes: 'Grains follow the slope of the wave and lift off the crest. Tap or move the pointer to bend the surface.',
-  },
-  'aurora-veil': {
-    props: [
-      { name: 'label', type: 'string', description: 'Accessible name for the drawing.' },
-      { name: 'paused', type: 'boolean', default: 'false', description: 'Draw a still frame and ignore pointer movement.' },
-    ],
-    notes: 'Move the pointer or touch the canvas to shift the folds. Overlapping edges trace the shape of the curtain.',
-  },
-  'contour-field': {
-    props: [
-      { name: 'label', type: 'string', description: 'Accessible name for the drawing.' },
-      { name: 'paused', type: 'boolean', default: 'false', description: 'Draw a still frame and ignore pointer movement.' },
-    ],
-    notes: 'Each line follows a slope. Moving the pointer lifts a local ridge.',
-  },
-  'lens-text': {
-    props: [
-      { name: 'text', type: 'string', description: 'The word to draw and announce.' },
-      { name: 'paused', type: 'boolean', default: 'false', description: 'Draw a still frame and ignore pointer movement.' },
-    ],
-    notes: 'A moving lens magnifies the letters beneath it. Reduced motion keeps the lens still.',
-  },
-  'depth-gallery': {
-    props: [
-      { name: 'items', type: 'ReadonlyArray<{ src: string, label: string }>', description: 'Image URLs and accessible captions.' },
-      { name: 'label', type: 'string', description: 'Name of this gallery.' },
-      { name: 'defaultIndex', type: 'number', default: '0', description: 'Initial image, counted from zero.' },
-      { name: 'onChange', type: '(index: number) => void', description: 'Receives the selected image index.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Lock the selection.' },
-    ],
-    notes: 'Click a side image, drag or press Left or Right to browse. Home and End select the first and last images.',
-  },
-  'foil-card': {
-    props: [
-      { name: 'title', type: 'string', description: 'Short title shown on both sides.' },
-      { name: 'subtitle', type: 'string', description: 'Short label on the front.' },
-      { name: 'details', type: 'string', description: 'Text revealed on the back.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable tilt and flipping.' },
-    ],
-    notes: 'Click or press Enter or Space to turn the card over. Reduced motion switches sides instantly.',
   },
   'flip-clock': {
     props: [
