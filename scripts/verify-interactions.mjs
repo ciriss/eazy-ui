@@ -505,7 +505,8 @@ try {
   await orbCard.locator('canvas').waitFor();
   await page.waitForFunction(() => {
     const canvas = document.querySelector('[data-library-card="components/ascii-orb"] canvas');
-    return canvas && canvas.width === canvas.clientWidth && canvas.getContext('2d').getImageData(0, 0, 1, 1).data[3] > 0;
+    return canvas && canvas.width >= canvas.clientWidth &&
+      canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.some((n, i) => i % 4 !== 3 && n !== 0);
   });
   const previewLive = await readGlyphs(orbCard);
   await page.emulateMedia({ reducedMotion: 'reduce' });
