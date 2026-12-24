@@ -753,6 +753,14 @@ describe('honest async outcomes and optional actions', () => {
     expect(screen.queryByRole('button', { name: 'Prompt dispatched' })).toBeNull();
   });
 
+  it('PromptBox keeps the dispatch button primary while the check is showing', async () => {
+    const user = userEvent.setup();
+    render(<PromptBox />);
+    await user.click(screen.getByRole('button', { name: 'Dispatch prompt' }));
+    const validated = await screen.findByRole('button', { name: 'Prompt validated' });
+    expect(validated.className).toContain('primary-action');
+  });
+
   it('uses one disclosure for the whole stack and keeps removal available for the last image', async () => {
     const user = userEvent.setup();
     const { container } = render(<PromptBox />);
@@ -789,6 +797,20 @@ describe('honest async outcomes and optional actions', () => {
     upload();
     unmount();
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:upload-2');
+  });
+
+  it('TactileButton keeps the success label intact on text-only actions', async () => {
+    const user = userEvent.setup();
+    render(
+      <TactileButton onAction={() => undefined} resetAfterMs={0}>
+        Preview
+      </TactileButton>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Preview' }));
+    const button = await screen.findByRole('button', { name: 'Preview' });
+    expect(button.getAttribute('data-phase')).toBe('success');
+    expect(button.textContent).toContain('Preview');
+    expect(button.querySelector('.truncate')).toBeNull();
   });
 
   it('TactileButton and IconButton expose rejected actions as retryable errors', async () => {

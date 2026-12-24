@@ -672,7 +672,24 @@ try {
   await route('prompt-box');
   const dispatch = page.getByRole('button', { name: 'Dispatch prompt' });
   await dispatch.click();
-  await page.getByRole('button', { name: 'Prompt validated' }).waitFor();
+  const validated = page.getByRole('button', { name: 'Prompt validated' });
+  await validated.waitFor();
+  const sentAppearance = await validated.evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    const icon = el.querySelector('svg[viewBox="0 0 18 18"]');
+    const iconRect = icon?.getBoundingClientRect();
+    return {
+      primary: el.className.includes('primary-action'),
+      bg: getComputedStyle(el).backgroundColor,
+      dx: iconRect ? +((iconRect.left + iconRect.width / 2) - (rect.left + rect.width / 2)).toFixed(2) : 99,
+      dy: iconRect ? +((iconRect.top + iconRect.height / 2) - (rect.top + rect.height / 2)).toFixed(2) : 99,
+    };
+  });
+  record(
+    'prompt-box:dispatch-sent-primary',
+    sentAppearance.primary && Math.abs(sentAppearance.dx) <= 1 && Math.abs(sentAppearance.dy) <= 1,
+    `Sent primary=${sentAppearance.primary}, bg=${sentAppearance.bg}, check offset ${sentAppearance.dx}/${sentAppearance.dy}px`,
+  );
   await page.getByRole('button', { name: 'Dispatch prompt' }).waitFor();
   const returnOffsets = await page.evaluate(async () => {
     const samples = [];
@@ -703,6 +720,36 @@ try {
     'prompt-box:dispatch-return-center',
     returnOffsets.length > 8 && maxReturnOffset <= 1,
     `Return sampled ${returnOffsets.length} visible icon frames; max horizontal offset ${maxReturnOffset}px`,
+  );
+
+  await route('tactile-button');
+  const preview = page.getByRole('button', { name: 'Preview', exact: true });
+  const idlePreviewWidth = await preview.evaluate((el) => el.getBoundingClientRect().width);
+  await preview.click();
+  await page.waitForFunction(() => {
+    const button = [...document.querySelectorAll('[data-stage-component="tactile-button"] button')]
+      .find((el) => el.getAttribute('data-phase') === 'success' && (el.textContent || '').includes('Preview'));
+    return Boolean(button);
+  });
+  const previewSuccess = await preview.evaluate((el) => {
+    const visible = [...el.querySelectorAll('span')].find((node) => {
+      const style = getComputedStyle(node);
+      return style.visibility !== 'hidden' && Number(style.opacity) > 0.8 && (node.textContent || '').trim() === 'Preview' && node.childElementCount === 0;
+    });
+    return {
+      width: el.getBoundingClientRect().width,
+      phase: el.getAttribute('data-phase'),
+      label: visible?.textContent?.trim() ?? '',
+      clipped: visible ? visible.scrollWidth > visible.clientWidth + 1 : true,
+    };
+  });
+  record(
+    'tactile-button:preview-success-label',
+    previewSuccess.phase === 'success'
+      && previewSuccess.label === 'Preview'
+      && !previewSuccess.clipped
+      && Math.abs(previewSuccess.width - idlePreviewWidth) <= 1,
+    `Preview success label "${previewSuccess.label}", clipped=${previewSuccess.clipped}, width ${idlePreviewWidth.toFixed(1)}→${previewSuccess.width.toFixed(1)}`,
   );
 
   const phone = await browser.newPage({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });

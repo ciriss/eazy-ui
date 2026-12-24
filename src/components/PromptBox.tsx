@@ -403,6 +403,7 @@ export function PromptBox({
     !submitting &&
     !sent &&
     (value.trim().length > 0 || attachments.length > 0);
+  const dispatchActive = canSend || sent || submitting || isLoading;
 
   const submit = async () => {
     if (!canSend) return;
@@ -822,7 +823,7 @@ export function PromptBox({
                   }
                   data-forced-state={forceFocus ? 'focus-visible' : undefined}
                   className={`focus-ring relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-[11px] transition-colors duration-150 ${
-                    canSend
+                    dispatchActive
                       ? 'primary-action'
                       : 'bg-[var(--bg-raised)] text-[var(--ink-4)]'
                   }`}
@@ -836,7 +837,9 @@ export function PromptBox({
                           animate={{ opacity: 1, scale: 1 }}
                           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
                           transition={reducedMotion ? { duration: 0 } : { duration: 0.14 }}
-                          className="inline-flex text-[var(--ink-4)]"
+                          className={`inline-flex ${
+                            dispatchActive ? 'text-[var(--ink-on-accent)]' : 'text-[var(--ink-4)]'
+                          }`}
                         >
                           <PixelRing size={16} spinning={!reducedMotion} durationMs={1100} />
                         </motion.span>
