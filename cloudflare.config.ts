@@ -4,7 +4,8 @@ export default defineConfig({
   worker: {
     name: 'eazy-ui',
     compatibilityDate: '2026-12-14',
-    workersDev: true,
+    workersDev: false,
+    previewUrls: true,
     domains: ['ui.eazyreel.ai'],
     assets: {
       notFoundHandling: 'single-page-application',

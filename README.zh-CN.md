@@ -48,7 +48,7 @@ pnpm run build
 pnpm run preview
 ```
 
-仓库已内置 [cloudflare.config.ts](cloudflare.config.ts)，采用 **Cloudflare Workers Static Assets**（`single-page-application` 模式）托管静态资源。Worker 对外地址是 [https://ui.eazyreel.ai](https://ui.eazyreel.ai)，`workers.dev` 地址仍保持可用。使用 `cf` CLI 部署：
+仓库已内置 [cloudflare.config.ts](cloudflare.config.ts)，采用 **Cloudflare Workers Static Assets**（`single-page-application` 模式）托管静态资源。Worker 对外地址是 [https://ui.eazyreel.ai](https://ui.eazyreel.ai)。生产环境的 `workers.dev` 路由已关闭。使用 `cf` CLI 部署：
 
 ```bash
 pnpm exec cf auth login   # CI 环境可配置 CLOUDFLARE_API_TOKEN 环境变量
