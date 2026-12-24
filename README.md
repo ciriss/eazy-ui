@@ -48,7 +48,7 @@ pnpm run build
 pnpm run preview
 ```
 
-The repository includes [cloudflare.config.ts](cloudflare.config.ts) preconfigured for **Cloudflare Workers Static Assets** (`single-page-application` routing with logs and traces enabled). The Worker serves [https://ui.eazyreel.ai](https://ui.eazyreel.ai); the `workers.dev` URL remains enabled. To deploy with the `cf` CLI:
+The repository includes [cloudflare.config.ts](cloudflare.config.ts) preconfigured for **Cloudflare Workers Static Assets** (`single-page-application` routing with logs and traces enabled). The Worker serves [https://ui.eazyreel.ai](https://ui.eazyreel.ai). The production `workers.dev` route is disabled. To deploy with the `cf` CLI:
 
 ```bash
 pnpm exec cf auth login   # or set CLOUDFLARE_API_TOKEN in CI
