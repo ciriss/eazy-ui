@@ -15,11 +15,11 @@ import {
   Clock,
   ShieldCheck,
   ShieldWarning,
-  SpinnerGap,
   X,
 } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
+import { PixelRing } from './Spinner';
 import type { KeyValueItem } from '../layout';
 
 export type ApprovalRisk = 'low' | 'medium' | 'high';
@@ -320,7 +320,7 @@ export function ApprovalCard({
                   ) : null}
                   {isLoading ? (
                     <span className="inline-flex h-[19px] shrink-0 items-center gap-1 rounded-[5px] bg-[var(--bg-track)] px-1.5 text-[length:var(--t-micro)] font-medium text-[var(--ink-3)]">
-                      <SpinnerGap size={9} weight="bold" className="animate-spin" aria-hidden="true" />
+                      <PixelRing size={9} />
                       Checking
                     </span>
                   ) : riskMeta ? (
@@ -410,7 +410,7 @@ export function ApprovalCard({
               <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 empty:hidden">
                 {isLoading ? (
                   <span className="inline-flex items-center gap-1.5 font-mono text-[length:var(--t-micro)] text-[var(--ink-3)]">
-                    <SpinnerGap size={11} weight="bold" className="animate-spin" aria-hidden="true" />
+                    <PixelRing size={11} />
                     Reading the request
                     <span aria-hidden="true" className="skeleton-sweep h-[9px] w-12 rounded-[3px] bg-[var(--bg-track)]" />
                   </span>
@@ -425,7 +425,7 @@ export function ApprovalCard({
                   >
                     <span
                       aria-hidden="true"
-                      className={`flex size-[18px] shrink-0 items-center justify-center rounded-[4px] border transition-[background-color,border-color,color] duration-150 ease-[var(--ease-out)] ${
+                      className={`flex size-5 shrink-0 items-center justify-center rounded-[3px] border transition-[background-color,border-color,color] duration-150 ease-[var(--ease-out)] ${
                         always
                           ? 'border-transparent bg-[var(--accent)] text-[var(--ink-on-accent)]'
                           : 'border-[var(--line-strong)] bg-transparent text-transparent group-hover:border-[var(--ink-3)]'
@@ -483,7 +483,7 @@ export function ApprovalCard({
                     className="btn tactile-press focus-ring !h-8 pointer-coarse:min-h-11 !gap-1.5 primary-action !px-3"
                   >
                     {processing || isLoading ? (
-                      <SpinnerGap size={12} weight="bold" className="animate-spin" aria-hidden="true" />
+                      <PixelRing size={12} />
                     ) : (
                       <Check size={12} weight="bold" aria-hidden="true" />
                     )}
@@ -499,9 +499,9 @@ export function ApprovalCard({
           )}
 
           {hasCountdown ? (
-            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--line-soft)]">
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--line-soft)]">
               <div
-                className="h-full origin-left bg-[var(--accent)]"
+                className="phase-grain h-full origin-left bg-[var(--accent)]"
                 style={{
                   transform: `scaleX(${Math.max(0, Math.min(1, remaining / (expiresIn ?? 1))).toFixed(4)})`,
                   opacity: timerPaused ? 0.45 : 0.9,
@@ -524,7 +524,7 @@ export function ApprovalCard({
         <div ref={resolvedRef} tabIndex={-1} className="flex items-center gap-3 px-4 py-3.5 outline-none">
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--r-sm)]"
             style={{
               backgroundColor: isApproved ? 'var(--success-soft)' : 'var(--danger-soft)',
               color: isApproved ? 'var(--success-ink)' : 'var(--danger-ink)',

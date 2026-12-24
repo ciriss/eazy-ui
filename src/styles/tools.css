@@ -48,14 +48,34 @@
 }
 .focal-cross::before { width: 200vw; height: 1px; }
 .focal-cross::after { height: 200vh; width: 1px; }
-.focal-point .plane-pin { width: 26px; height: 26px; box-shadow: 0 0 0 4px var(--media-scrim); }
+.focal-point .plane-pin {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0 4px var(--media-scrim);
+}
+.focal-point .plane-pin::after { display: none; }
 .gradient-sample {
+  position: relative;
+  overflow: hidden;
   aspect-ratio: 2;
   border-radius: var(--r-md);
   box-shadow: var(--rim-top);
 }
+.gradient-sample::after,
+.gradient-stops label::after,
+.palette-tool > [role="group"] button::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, var(--ink-on-media) 0.55px, transparent 0.92px) 0 0 / 4px 4px;
+  opacity: 0.22;
+}
 .gradient-stops { margin-top: 12px; display: flex; align-items: center; gap: 5px; }
-.gradient-stops label { position: relative; flex: 1; height: 36px; border-radius: var(--r-xs); box-shadow: inset 0 0 0 1px var(--line); }
+.gradient-stops label { position: relative; overflow: hidden; flex: 1; height: 36px; border-radius: var(--r-xs); box-shadow: inset 0 0 0 1px var(--line); }
 .gradient-stops input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .gradient-stops button { min-width: 36px; min-height: 36px; }
 @media (pointer: coarse) {
@@ -63,6 +83,8 @@
 }
 .palette-tool img { display: block; width: 100%; aspect-ratio: 1.8; object-fit: cover; border-radius: var(--r-md) var(--r-md) 0 0; }
 .palette-tool > [role="group"] button {
+  position: relative;
+  overflow: hidden;
   min-width: 0;
   flex: 1;
   height: 58px;

@@ -16,6 +16,7 @@ import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
 
 import { writeToClipboard } from '../utils/clipboard';
+import { PixelRing } from './Spinner';
 
 export type MessageActionKey = 'copy' | 'regenerate' | 'feedback' | 'speak';
 
@@ -366,12 +367,11 @@ export function MessageActions({
                     simulateHover ? 'bg-[var(--bg-raised)] text-[var(--ink-1)]' : ''
                   }`}
                 >
-                  <ArrowClockwise
-                    size={14}
-                    weight="bold"
-                    aria-hidden="true"
-                    className={spinning ? 'animate-spin' : ''}
-                  />
+                  {spinning ? (
+                    <PixelRing size={14} />
+                  ) : (
+                    <ArrowClockwise size={14} weight="bold" aria-hidden="true" />
+                  )}
                 </button>
               )}
               {canChangeVersion && (
@@ -557,12 +557,5 @@ export function MessageActions({
 }
 
 function CircleSpin() {
-  return (
-    <ArrowClockwise
-      size={14}
-      weight="bold"
-      aria-hidden="true"
-      className="animate-spin text-[var(--ink-3)]"
-    />
-  );
+  return <PixelRing size={14} className="text-[var(--ink-3)]" />;
 }

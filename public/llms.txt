@@ -70,12 +70,12 @@
 - **Pagination** (`#section=components&item=pagination&view=stage`) — Compact page navigation with adaptive ranges and connected controls. [Studio module (src/components/Pagination.tsx)]
 - **InlineAlert** (`#section=components&item=inline-alert&view=stage`) — Persistent semantic feedback with optional action and dismiss controls. [export { InlineAlert } (src/components/InlineAlert.tsx)]
 - **Progress** (`#section=components&item=progress&view=stage`) — Determinate and indeterminate linear and circular progress indicators. [export { ProgressBar } (src/components/Progress.tsx)]
-- **Badge** (`#section=components&item=badge&view=stage`) — A small status label that carries the color: soft tones, a leading dot or icon and a round count up to 99 plus. [export { Badge } (src/components/Badge.tsx)]
+- **Badge** (`#section=components&item=badge&view=stage`) — A small status label that carries the color: soft tones, a leading dot or icon and a square count up to 99 plus. [export { Badge } (src/components/Badge.tsx)]
 - **Avatar** (`#section=components&item=avatar&view=stage`) — A person, workspace or agent mark: initials on a soft tone, a status dot and an overlapping group ending in +N. [export { Avatar } (src/components/Avatar.tsx)]
 - **NumberInput** (`#section=components&item=number-input&view=stage`) — A field for one number: minus and plus that repeat while held, arrow keys, min, max, step and a unit. [export { NumberInput } (src/components/NumberInput.tsx)]
 - **TagInput** (`#section=components&item=tag-input&view=stage`) — Several values in one field as chips: paste a list, duplicates flash, Backspace edits and arrows move. [export { TagInput } (src/components/TagInput.tsx)]
 - **Skeleton** (`#section=components&item=skeleton&view=stage`) — Sized placeholders with a quiet pulse and optional delay. [export { Skeleton } (src/components/Skeleton.tsx)]
-- **Spinner** (`#section=components&item=spinner&view=stage`) — A small turning arc for work that runs now: a faint ring in the text color, any size, announced only when labeled. [export { Spinner } (src/components/Spinner.tsx)]
+- **Spinner** (`#section=components&item=spinner&view=stage`) — A small turning ring of grains for work that runs now: discrete marks in the text color, any size, announced only when labeled. [export { Spinner } (src/components/Spinner.tsx)]
 
 ### AGENTS & RUNS
 
@@ -140,7 +140,7 @@
 - **SplitPane** (`#section=components&item=split-pane&view=stage`) — Resize two adjacent views by dragging the divider or using the keyboard. [export { SplitPane } (src/components/SplitPane.tsx)]
 - **PasswordField** (`#section=components&item=password-field&view=stage`) — Reveal a password while editing. Leaving the field masks it again. [export { PasswordField } (src/components/PasswordField.tsx)]
 - **CodeBlock** (`#section=components&item=code-block&view=stage`) — Read and copy plain code with its original spacing and line breaks. [export { CodeBlock } (src/components/CodeBlock.tsx)]
-- **Rating** (`#section=components&item=rating&view=stage`) — Choose one to five stars with a pointer or arrow keys. [export { Rating } (src/components/Rating.tsx)]
+- **Rating** (`#section=components&item=rating&view=stage`) — Choose a score from one to five with a pointer or arrow keys. [export { Rating } (src/components/Rating.tsx)]
 - **CopyButton** (`#section=components&item=copy-button&view=stage`) — Copy plain text with confirmation or failure feedback. [export { CopyButton } (src/components/CopyButton.tsx)]
 
 ## Screens (3)

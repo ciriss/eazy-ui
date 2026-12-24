@@ -15,6 +15,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { WarningCircle } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
+import { PixelRing } from './Spinner';
 
 export type TactileButtonVariant = 'primary' | 'secondary' | 'quiet' | 'danger';
 export type TactileButtonSize = 'sm' | 'md' | 'lg';
@@ -58,13 +59,11 @@ const ICON_SIZE_CLASSES: Record<TactileButtonSize, string> = {
 function HairlineSpinner({ inverse }: { inverse?: boolean }) {
   const reducedMotion = useStudioReducedMotion();
   return (
-    <motion.span
-      aria-hidden="true"
-      animate={reducedMotion ? {} : { rotate: 360 }}
-      transition={{ duration: 0.95, repeat: Infinity, ease: 'linear' }}
-      className={`block h-3.5 w-3.5 rounded-full border-[1.5px] border-t-transparent ${
-        inverse ? 'border-[var(--ink-on-accent)]/85' : 'border-[var(--ink-3)]'
-      }`}
+    <PixelRing
+      size={14}
+      spinning={!reducedMotion}
+      durationMs={950}
+      className={inverse ? 'text-[var(--ink-on-accent)]' : 'text-[var(--ink-3)]'}
     />
   );
 }

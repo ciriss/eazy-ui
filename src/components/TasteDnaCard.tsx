@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, LockSimple, LockSimpleOpen, Swatches } from '@phosphor-icons/react';
+import { Check, LockSimple, LockSimpleOpen } from '@phosphor-icons/react';
+import { PixelLoader } from './PixelLoader';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
 
@@ -307,7 +308,7 @@ export function TasteDnaCard({
               aria-hidden="true"
               className="item-emblem"
             >
-              <Swatches size={19} weight="duotone" />
+              <PixelLoader decorative active={false} pixelSize={3} gap={2} />
             </span>
             <h3 className="truncate text-[length:var(--t-body)] font-semibold tracking-tight text-[var(--ink-1)]">
               {profile.name}
@@ -375,7 +376,7 @@ export function TasteDnaCard({
                     className="tactile-press focus-ring group relative flex min-w-0 flex-col justify-between rounded-[var(--r-sm)] text-left focus-visible:z-10"
                   >
                     <span
-                      className="flex h-16 w-full items-center justify-center rounded-[var(--r-sm)] shadow-[inset_0_0_0_1px_var(--line-strong)] transition-transform duration-200 group-hover:-translate-y-0.5"
+                      className="grain-swatch flex h-16 w-full items-center justify-center rounded-[var(--r-sm)] shadow-[inset_0_0_0_1px_var(--line-strong)] transition-transform duration-200 group-hover:-translate-y-0.5"
                       style={{ background: swatch.color }}
                     >
                       <AnimatePresence initial={false}>
@@ -431,7 +432,7 @@ export function TasteDnaCard({
             <div
               role="img"
               aria-label={`Easing curve cubic-bezier(${profile.motionCurve.join(', ')})`}
-              className="well flex flex-col items-center justify-center rounded-[var(--r-sm)] p-1.5"
+              className="lattice-wash well flex flex-col items-center justify-center rounded-[var(--r-sm)] p-1.5"
             >
               <svg viewBox="0 0 92 44" className="h-11 w-full overflow-visible">
                 <line
@@ -440,7 +441,6 @@ export function TasteDnaCard({
                   x2="84"
                   y2="12"
                   stroke="var(--line-strong)"
-                  strokeDasharray="2 2"
                   strokeWidth="1"
                 />
                 <path

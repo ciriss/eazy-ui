@@ -22,39 +22,14 @@ function fmt(ms: number): string {
   return `${(clamped / 1000).toFixed(1)}s`;
 }
 
-/** Marks the current step. */
-function PulseDot({ running, size = 7 }: { running: boolean; size?: number }) {
-  const reducedMotion = useStudioReducedMotion();
+/** Marks the current step with the shared 2×2 grain tick. */
+function PulseDot({ running }: { running: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className="relative inline-flex shrink-0 items-center justify-center"
-      style={{ width: size, height: size }}
-    >
-      <span
-        className="absolute inset-0 rounded-full"
-        style={{
-          background: running ? 'var(--accent)' : 'var(--ink-4)',
-          transition: 'background-color 240ms var(--ease-out)',
-        }}
-      />
-      {running && !reducedMotion && (
-        <>
-          <motion.span
-            className="absolute rounded-full border border-[var(--accent)]"
-            animate={{ scale: [1, 2.6], opacity: [0.55, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }}
-            style={{ inset: 0 }}
-          />
-          <motion.span
-            className="absolute rounded-full border border-[var(--accent)]"
-            animate={{ scale: [1, 2.6], opacity: [0.4, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut', delay: 0.8 }}
-            style={{ inset: 0 }}
-          />
-        </>
-      )}
-    </span>
+      className="live-mark"
+      style={{ color: running ? 'var(--accent-ink)' : 'var(--ink-4)' }}
+    />
   );
 }
 
@@ -271,7 +246,7 @@ export function ThinkingTrace({
                         </span>
                       )}
 
-                      <span data-status={step.live} className="trace-step relative flex size-5 shrink-0 items-center justify-center rounded-full">
+                      <span data-status={step.live} className="trace-step relative flex size-5 shrink-0 items-center justify-center rounded-[5px]">
                         <AnimatePresence mode="wait" initial={false}>
                           {step.live === 'done' ? (
                             <motion.span
@@ -301,7 +276,7 @@ export function ThinkingTrace({
                               }
                               className="inline-flex items-center justify-center"
                             >
-                              <PulseDot running size={7} />
+                              <PulseDot running />
                             </motion.span>
                           ) : (
                             <motion.span
@@ -310,7 +285,7 @@ export function ThinkingTrace({
                               animate={{ scale: 1, opacity: 1 }}
                               exit={{ opacity: 0 }}
                               transition={{ duration: reducedMotion ? 0 : 0.12 }}
-                              className="block h-[7px] w-[7px] rounded-full border border-[var(--line-strong)]"
+                              className="grain-dot block h-[7px] w-[7px] border border-[var(--line-strong)]"
                             />
                           )}
                         </AnimatePresence>

@@ -3,12 +3,12 @@ import { useForcedState } from '../context/ForcedStateContext';
 import {
   CaretRight,
   Check,
-  CircleNotch,
   LockSimple,
   Scissors,
   Trash,
 } from '@phosphor-icons/react';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
+import { PixelRing } from './Spinner';
 
 /** Palette role of a part. Maps to the muted --viz-* series or the neutral ink. */
 export type ContextPartColor = 'ink' | 'warm' | 'blue' | 'green' | 'amber' | 'violet';
@@ -539,7 +539,7 @@ export function ContextWindow({
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
                 {compactPhase === 'compacting' ? (
-                  <CircleNotch size={11} weight="bold" className="animate-spin" />
+                  <PixelRing size={11} />
                 ) : compactPhase === 'done' || compactedIds.length > 0 ? (
                   <Check size={11} weight="bold" />
                 ) : (

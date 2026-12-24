@@ -80,7 +80,7 @@ export interface NumberInputProps {
  *
  * States: hover lifts the step buttons, focus-visible firms the field edge and
  * outlines the buttons, active presses the field in, loading turns the steppers
- * inert and read-only with a turning arc, disabled removes the field from the
+ * inert and read-only with a grain ring, disabled removes the field from the
  * form and drops it to 45%.
  */
 export function NumberInput({

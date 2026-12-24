@@ -415,7 +415,7 @@ export function BeforeAfterCurtain({
               >
                 <span
                   ref={handleRef}
-                  className={`machined-sheen absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--bg-panel)]/92 text-[var(--ink-1)] backdrop-blur-md transition-transform ${
+                  className={`machined-sheen absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[var(--r-sm)] bg-[var(--bg-panel)]/92 text-[var(--ink-1)] backdrop-blur-md transition-transform ${
                     engaged
                       ? 'scale-105 shadow-[0_0_0_1px_var(--accent),var(--shadow-2)]'
                       : hovered

@@ -398,7 +398,7 @@ export function TraceSidebar({
                               />
                             ) : isActive ? (
                               <span
-                                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                                className="grain-dot h-1.5 w-1.5 bg-[var(--accent)]"
                                 aria-hidden="true"
                               />
                             ) : null}

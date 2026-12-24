@@ -166,6 +166,34 @@
 
 [SplitPane 示例](../src/studio/stages/general.tsx)左侧只留标题和语音状态，右侧在深蓝底上绘制随状态起伏的细粒波形，标题排在波形下方。拖住分隔线，细方格标出正在移动的边界，松手后只留细线和握柄。用 `Home`、`End` 把两边分别缩到最窄，再输入长标题、切换语音状态。检查分栏高度是否稳定，标题能否换行，控件是否仍然可达。语音预览属于示例，通用分栏继续接受调用方传入的任意内容。
 
+## 第三轮　把偏离的表面收回同一套语言
+
+这一轮对照目录和舞台，把仍像通用模板的表面收回颗粒与流形。操作、读数和状态色保持原样。
+
+- **对话与思考**　[ChatStream](../src/components/ChatStream.tsx) 的助手标记和加载态改用 [PixelLoader](../src/components/PixelLoader.tsx)。[ThinkingTrace](../src/components/ThinkingTrace.tsx) 的当前步骤改用已有的 `live-mark` 细粒，不再向外扩雷达环。[ThinkingLoader](../src/components/ThinkingLoader.tsx) 的阶段条补上网点。
+- **反馈与空态**　[NotificationStack](../src/components/NotificationStack.tsx) 右上角改成点阵、环轨和流形肋线。[EmptyState](../src/components/EmptyState.tsx)、[RecoveryState](../src/components/RecoveryState.tsx) 和 [FileDropzone](../src/components/FileDropzone.tsx) 加上坐标点阵，去掉虚线框。RecoveryState 舞台补回主次操作。等待结果的凹槽改用同一套点阵，不再画虚线。
+- **加载与进度**　[Spinner](../src/components/Spinner.tsx)、按钮、徽标和各处进行中标记改成离散颗粒环，替换通用圆弧。[Progress](../src/components/Progress.tsx) 的填充补上网点，圆环改成一圈离散颗粒，不再画连续弧。[RunControls](../src/components/RunControls.tsx) 的上下文用量同样改成颗粒环。倒计时细条同样带上网点。[CopyButton](../src/components/CopyButton.tsx) 和 [MessageActions](../src/components/MessageActions.tsx) 的进行中状态改用同一套颗粒环。
+- **创作控件**　[BeatGrid](../src/components/BeatGrid.tsx) 按下的垫只保留强调色和网点，行与行靠标签区分。[BlendPad](../src/components/BlendPad.tsx) 仍用四角颜色表示混合，表面叠一层细粒，十字准线改成实线。[TasteDnaCard](../src/components/TasteDnaCard.tsx)、[ColorPicker](../src/components/ColorPicker.tsx)、[GradientEditor](../src/components/GradientEditor.tsx) 和 [ImagePalette](../src/components/ImagePalette.tsx) 的色块改用同一套网点。ColorPicker 的饱和度平面恢复铺满控件。
+- **状态点与用量**　徽标、通知、追踪和版本轴上的状态点改成小方粒。[UsageMeter](../src/components/UsageMeter.tsx) 的堆叠条和限额条补上网点。用量环仍按数据系列着色，入场从疏点填到色面。
+
+## 第四轮　把仍像通用控件的定位件收回同一套语言
+
+这一轮对照舞台，把还在用圆形滑块、圆形定位针和圆形步骤盘的表面收回颗粒与流形。单选、开关、圆形头像和胶囊导航保持原样。
+
+- **定位与滑块**　[ColorPicker](../src/components/ColorPicker.tsx) 和 [BlendPad](../src/components/BlendPad.tsx) 的 `.plane-pin` 改成小方定位件。[FocalPoint](../src/components/FocalPoint.tsx) 仍用圆形镜片标出瞳心。色相条滑块改成小方粒。[ImageCropper](../src/components/ImageCropper.tsx) 的缩放滑块和 [GradientEditor](../src/components/GradientEditor.tsx) 的角度滑块改用与 [RangeSlider](../src/components/RangeSlider.tsx) 相同的机加工键帽。
+- **步骤与状态**　[AgentPlan](../src/components/AgentPlan.tsx) 的步骤盘、[ThinkingTrace](../src/components/ThinkingTrace.tsx) 的步骤格、[BranchMap](../src/components/BranchMap.tsx) 的节点、[Avatar](../src/components/Avatar.tsx) 的状态点和日历今日标记改成小方粒。[SourceMap](../src/components/SourceMap.tsx) 的连线端点同样改成方粒。
+- **发送与播放**　[PromptBox](../src/components/PromptBox.tsx) 和 [ChatStream](../src/components/ChatStream.tsx) 的发送键改成与 [TactileButton](../src/components/TactileButton.tsx) 相同的圆角方键。[BeforeAfterCurtain](../src/components/BeforeAfterCurtain.tsx)、[AudioTrackChip](../src/components/AudioTrackChip.tsx) 和 [SquircleReelCard](../src/components/SquircleReelCard.tsx) 的播放握柄改成方键。波形柱改成细方粒。
+- **舞台标本**　[Tooltip](../src/components/Tooltip.tsx) 舞台补上静态提示面。[CopyButton](../src/components/CopyButton.tsx) 舞台改成复制一条真实样式声明。[PinInput](../src/components/PinInput.tsx) 空格补上坐标点阵。[ModelDuel](../src/components/ModelDuel.tsx) 的选项井补上同一套点阵。
+
+## 第五轮　收回仍偏离的定位件、计数和标本
+
+这一轮对照舞台实拍，把还像通用模板的表面收回颗粒与流形。单选、开关、圆形头像和镜片准星保持原样。
+
+- **取色定位**　[ColorPicker](../src/components/ColorPicker.tsx) 和 [BlendPad](../src/components/BlendPad.tsx) 的定位针改成更小圆角的方键，并加上内框。[FocalPoint](../src/components/FocalPoint.tsx) 仍用圆形镜片。色相条滑块改成带握齿的竖向键帽，轨道两端收成小圆角。
+- **进度与计数**　[RenderPipelineBar](../src/components/RenderPipelineBar.tsx) 的进行中填充改回单一数据色并保留网点，去掉彩虹渐变。[Badge](../src/components/Badge.tsx) 的纯计数改成小方粒。
+- **评分与时钟**　[Rating](../src/components/Rating.tsx) 改用五枚机加工方粒，选中后填强调色和网点。读屏名称仍用 `1 star` / `N stars`。[FlipClock](../src/components/FlipClock.tsx) 的冒号改成两枚方粒。
+- **操作与标本**　[UsageMeter](../src/components/UsageMeter.tsx) 的 Add credits 收成与 [TactileButton](../src/components/TactileButton.tsx) 相同的圆角方键。[ApprovalCard](../src/components/ApprovalCard.tsx) 的 Always allow 勾选框收紧圆角。[Dialog](../src/components/Dialog.tsx) 舞台在入口下方补上对话框本体的静态标本，真实弹层仍由 Rename 打开。
+
 ## 下次评审清单
 
 - [ ] **配色复核**　同一数据、同一主题下，比较入场前后与减少动态效果时的画面。原来用于区分数据的颜色是否保留？重点色覆盖的区域是否扩大？

@@ -30,7 +30,7 @@ export function BlendPad({ labels, value, defaultValue = [50, 50], onChange, dis
     const start = mix.slice(0, index).reduce((a, b) => a + b, 0);
     return (
       <span key={index} className="flex min-w-0 items-center gap-1.5">
-        <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ backgroundColor: `var(${colors[index]})` }} />
+        <span aria-hidden="true" className="grain-dot size-2" style={{ backgroundColor: `var(${colors[index]})` }} />
         <span className="truncate">{labels[index]}</span>
         <span className="font-mono text-[length:var(--t-meta)] text-[var(--ink-3)]">{Math.round(start + mix[index]) - Math.round(start)}%</span>
       </span>
@@ -48,7 +48,7 @@ export function BlendPad({ labels, value, defaultValue = [50, 50], onChange, dis
       >
         <div className="blend-field" aria-hidden="true" style={{
           backgroundImage: colors.map((color, i) =>
-            `radial-gradient(ellipse ${64 + mix[i] * 0.6}% ${85 + mix[i] * 0.6}% at ${i % 2 * 100}% ${i > 1 ? 100 : 0}%, var(${color}), transparent)`,
+            `radial-gradient(ellipse ${58 + mix[i] * 0.45}% ${78 + mix[i] * 0.45}% at ${i % 2 * 100}% ${i > 1 ? 100 : 0}%, color-mix(in srgb, var(${color}) 78%, var(--bg-media)), transparent)`,
           ).join(','),
         }} />
         <svg className="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
@@ -56,8 +56,8 @@ export function BlendPad({ labels, value, defaultValue = [50, 50], onChange, dis
             <path key={i} d={`M0 ${i * 6 - 10} C${x * 0.85} ${i * 7 - y}, ${15 + x * 0.85} ${i * 7 + 60 - y}, 100 ${i * 6 - 10}`}
               stroke="var(--ink-on-media)" strokeOpacity={i % 5 ? 0.18 : 0.35} strokeWidth={0.75} vectorEffect="non-scaling-stroke" />
           ))}
-          <path d={`M0 ${100 - y} H100 M${x} 0 V100`} stroke="var(--ink-on-media)" strokeOpacity={0.72}
-            strokeWidth={1} strokeDasharray="2 4" vectorEffect="non-scaling-stroke" />
+          <path d={`M0 ${100 - y} H100 M${x} 0 V100`} stroke="var(--ink-on-media)" strokeOpacity={0.55}
+            strokeWidth={1} vectorEffect="non-scaling-stroke" />
         </svg>
       </ControlPlane>
       <div>{legend(2)}{legend(3)}</div>

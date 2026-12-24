@@ -43,7 +43,7 @@
   height: 8px;
   width: 8px;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
+  border-radius: 1.5px;
   background: currentColor;
   box-shadow: 0 0 0 2px var(--bg-panel), 0 0 0 5px color-mix(in srgb, currentColor 18%, transparent);
 }

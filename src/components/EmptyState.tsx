@@ -24,14 +24,21 @@ export function EmptyState({ title, description, icon, action, tone = 'neutral' 
   return (
     <div
       role={tone === 'neutral' ? 'status' : 'alert'}
-      className={`flex min-w-0 flex-col items-center gap-2 rounded-[var(--r-lg)] border bg-[var(--bg-panel)] px-6 py-10 text-center ${TONE_BORDER_CLASS[tone]}`}
+      className={`lattice-wash machined-sheen relative flex min-w-0 flex-col items-center gap-2 overflow-hidden rounded-[var(--r-lg)] border bg-[var(--bg-panel)] px-6 py-10 text-center shadow-[var(--rim-full),var(--shadow-1)] ${TONE_BORDER_CLASS[tone]}`}
     >
-      {icon ? <span aria-hidden="true" className={`mb-2 grid size-11 place-items-center rounded-[var(--r-md)] bg-[color-mix(in_srgb,currentColor_10%,transparent)] ${TONE_ICON_CLASS[tone]}`}>{icon}</span> : null}
-      <p className="m-0 text-[length:var(--t-subtitle)] font-semibold leading-6 tracking-tight text-[var(--ink-1)]">{title}</p>
-      {description ? (
-        <p className="m-0 max-w-[40ch] text-[length:var(--t-small)] leading-5 text-[var(--ink-3)]">{description}</p>
+      {icon ? (
+        <span
+          aria-hidden="true"
+          className={`relative z-[1] mb-2 grid size-11 place-items-center rounded-[var(--r-md)] bg-[color-mix(in_srgb,currentColor_10%,transparent)] shadow-[var(--rim-sunken)] ${TONE_ICON_CLASS[tone]}`}
+        >
+          {icon}
+        </span>
       ) : null}
-      {action ? <div className="mt-2">{action}</div> : null}
+      <p className="relative z-[1] m-0 text-[length:var(--t-subtitle)] font-semibold leading-6 tracking-tight text-[var(--ink-1)]">{title}</p>
+      {description ? (
+        <p className="relative z-[1] m-0 max-w-[40ch] text-[length:var(--t-small)] leading-5 text-[var(--ink-3)]">{description}</p>
+      ) : null}
+      {action ? <div className="relative z-[1] mt-2">{action}</div> : null}
     </div>
   );
 }

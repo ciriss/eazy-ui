@@ -814,7 +814,7 @@ const BASE_SPECS: Record<Exclude<PrimitiveId, NewPrimitiveId>, PrimitiveSpec> = 
       { name: 'tone', type: "'neutral' | 'success' | 'danger'", default: "'neutral'", description: 'Semantic progress color.' },
       { name: 'size / strokeWidth', type: 'number', description: 'ProgressCircle dimensions.' },
     ],
-    notes: 'Exports ProgressBar and ProgressCircle. Indeterminate motion is reduced to a static state by the shared Reduced preference.',
+    notes: 'Exports ProgressBar and ProgressCircle. The fill carries a fine grain; the circle is a ring of discrete grains rather than a continuous arc. Indeterminate motion is reduced to a static state by the shared Reduced preference.',
   },
 };
 const NEW_SPECS: Record<NewPrimitiveId, PrimitiveSpec> = {

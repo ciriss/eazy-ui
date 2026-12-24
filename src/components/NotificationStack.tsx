@@ -112,21 +112,52 @@ function NoticePattern({ kind }: { kind: NoticePattern }) {
       height="64"
       viewBox="-32 -32 64 64"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="1.15"
-      className="pointer-events-none absolute bottom-2.5 right-3"
+      className="pointer-events-none absolute bottom-2.5 right-3 text-[var(--ink-3)]"
     >
-      {Array.from({ length: 10 }, (_, index) => (
-        <g key={index} opacity={(index + 2) / 12}>
-          {kind === 'grid' ? (
-            <rect x="-18" y="-18" width="36" height="36" rx="6" transform={`rotate(${index * 5})`} />
-          ) : kind === 'orbit' ? (
-            <ellipse rx="25" ry="15" transform={`rotate(${index * 18})`} />
-          ) : (
-            <path d="M-26 0h19M7 0h19" transform={`rotate(${index * 18})`} />
-          )}
-        </g>
-      ))}
+      {kind === 'grid'
+        ? Array.from({ length: 36 }, (_, index) => {
+            const col = index % 6;
+            const row = Math.floor(index / 6);
+            const radius = 0.7 + ((index * 5) % 4) * 0.22;
+            return (
+              <circle
+                key={index}
+                cx={col * 7 - 17.5}
+                cy={row * 7 - 17.5}
+                r={radius}
+                fill="currentColor"
+                opacity={0.34 + ((col + row) % 3) * 0.14}
+              />
+            );
+          })
+        : kind === 'orbit'
+          ? [18, 13, 8].map((radius, ring) =>
+              Array.from({ length: 10 + ring * 4 }, (_, index) => {
+                const angle = (index / (10 + ring * 4)) * Math.PI * 2;
+                return (
+                  <circle
+                    key={`${ring}-${index}`}
+                    cx={Math.cos(angle) * radius}
+                    cy={Math.sin(angle) * radius * 0.72}
+                    r={0.85}
+                    fill="currentColor"
+                    opacity={0.38 + ring * 0.14}
+                  />
+                );
+              }),
+            )
+          : Array.from({ length: 7 }, (_, rib) => {
+              const y = rib * 5 - 15;
+              return (
+                <path
+                  key={rib}
+                  d={`M-24 ${y} C-8 ${y - 7}, 8 ${y + 7}, 24 ${y}`}
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  strokeOpacity={rib % 2 ? 0.4 : 0.58}
+                />
+              );
+            })}
     </svg>
   );
 }
@@ -329,7 +360,7 @@ export function NotificationStack({
           </div>
         </div>
       ) : remaining.length === 0 ? (
-        <div className="flex h-[86px] flex-col items-center justify-center gap-1 rounded-[var(--r-md)] border border-dashed border-[var(--line-strong)] bg-[var(--bg-sunken)]">
+        <div className="lattice-wash flex h-[86px] flex-col items-center justify-center gap-1 rounded-[var(--r-md)] border border-[var(--line-strong)] bg-[var(--bg-sunken)]">
           <span className="font-mono text-[length:var(--t-micro)] uppercase tracking-[0.12em] text-[var(--ink-3)]">
             No open notices
           </span>
@@ -374,7 +405,7 @@ export function NotificationStack({
                   <NoticePattern kind={notice.pattern ?? 'grid'} />
                   <span
                     aria-hidden="true"
-                    className="mt-[5px] h-[7px] w-[7px] shrink-0 rounded-full"
+                    className="grain-dot mt-[5px] h-[7px] w-[7px]"
                     style={{ backgroundColor: tone.dot }}
                   />
                   <div className="min-w-0 flex-1">
@@ -440,7 +471,7 @@ export function NotificationStack({
               }}
             >
               <div className="flex items-start gap-2.5 px-3.5 pb-3 pt-3">
-                <span className="mt-[5px] h-[7px] w-[7px] shrink-0 rounded-full bg-[var(--ink-4)]" />
+                <span className="grain-dot mt-[5px] h-[7px] w-[7px] bg-[var(--ink-4)]" />
                 <div className="min-w-0 flex-1">
                   <h3 className="m-0 pr-12 text-[length:var(--t-small)] font-medium text-[var(--ink-1)]">
                     {notice.title}

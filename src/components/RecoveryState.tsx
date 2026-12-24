@@ -110,8 +110,8 @@ export function RecoveryState({
       <div
         ref={rimRef}
         {...rimProps}
-        className="machined-sheen rounded-[inherit] p-5 transition-colors duration-150"
-        style={simulateHover ? { background: 'var(--bg-raised)' } : undefined}
+        className="lattice-wash machined-sheen overflow-hidden rounded-[inherit] p-5 transition-colors duration-150"
+        style={simulateHover ? { backgroundColor: 'var(--bg-raised)' } : undefined}
       >
         <div className="flex items-start gap-3.5">
           <span

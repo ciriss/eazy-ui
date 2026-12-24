@@ -13,8 +13,8 @@ import {
   Check,
   ChatCircleDots,
   Question,
-  SpinnerGap,
 } from '@phosphor-icons/react';
+import { PixelRing } from './Spinner';
 
 export type DecisionKind = 'decision' | 'pick' | 'approval';
 
@@ -286,7 +286,7 @@ export function DecisionCard({
               className="item-emblem"
             >
               {isLoading ? (
-                <SpinnerGap size={13} weight="bold" className="animate-spin" />
+                <PixelRing size={13} />
               ) : (
                 <Question size={14} weight="bold" />
               )}
@@ -300,7 +300,7 @@ export function DecisionCard({
                 ) : null}
                 {isLoading ? (
                   <span className="inline-flex shrink-0 items-center gap-1 rounded-[4px] bg-[var(--bg-track)] px-1.5 font-mono text-[length:var(--t-micro)] text-[var(--ink-3)]">
-                    <SpinnerGap size={9} weight="bold" className="animate-spin" aria-hidden="true" />
+                    <PixelRing size={9} />
                     reading
                   </span>
                 ) : isApproval ? (
@@ -366,7 +366,7 @@ export function DecisionCard({
             {isLoading ? (
               <div className="flex flex-col gap-1">
                 <div className="mb-1 flex items-center gap-2 rounded-[var(--r-sm)] bg-[var(--bg-surface)] px-2.5 py-2">
-                  <SpinnerGap size={12} weight="bold" className="animate-spin text-[var(--ink-3)]" aria-hidden="true" />
+                  <PixelRing size={12} className="text-[var(--ink-3)]" />
                   <span className="font-mono text-[length:var(--t-micro)] text-[var(--ink-3)]">
                     Reading the decision
                   </span>
@@ -377,7 +377,7 @@ export function DecisionCard({
                     aria-hidden="true"
                     className="flex w-full items-start gap-2.5 rounded-[var(--r-sm)] border border-transparent px-2 py-2"
                   >
-                    <span className="skeleton-sweep mt-px h-[19px] w-[19px] shrink-0 rounded-full bg-[var(--bg-track)]" />
+                    <span className="skeleton-sweep mt-px h-[19px] w-[19px] shrink-0 rounded-[5px] bg-[var(--bg-track)]" />
                     <span className="min-w-0 flex-1">
                       <span
                         className="skeleton-sweep block h-[14px] rounded-[4px] bg-[var(--bg-track)]"

@@ -212,7 +212,7 @@ export function LibraryRail({
                           : 'text-[var(--ink-3)] hover:bg-[var(--bg-panel)] hover:text-[var(--ink-1)]'
                       }`}
                     >
-                      <span aria-hidden="true" className={`size-1.5 shrink-0 rounded-full ${active ? 'bg-current' : 'bg-[var(--line-strong)]'}`} />
+                      <span aria-hidden="true" className={`grain-dot size-1.5 shrink-0 ${active ? 'bg-current' : 'bg-[var(--line-strong)]'}`} />
                       <span className="min-w-0 truncate text-[length:var(--t-small)]">{entry.name}</span>
                     </button>
                   );

@@ -215,12 +215,12 @@ export function RevisionStack({
                   <div className="pointer-events-none relative z-10 flex flex-col items-center self-stretch pt-1.5">
                     <span
                       aria-hidden="true"
-                      className="relative flex size-2.5 items-center justify-center rounded-full border border-[var(--line-strong)] bg-[var(--bg-panel)]"
+                      className="relative flex size-2.5 items-center justify-center rounded-[2px] border border-[var(--line-strong)] bg-[var(--bg-panel)]"
                     >
                       {isSelected && (
                         <motion.span
                           layoutId={`rev-spine-node-${uid}`}
-                          className="absolute inset-[-1px] rounded-full bg-[var(--accent)] shadow-[0_0_0_4px_var(--accent-tint)]"
+                          className="absolute inset-[-1px] rounded-[2px] bg-[var(--accent)] shadow-[0_0_0_4px_var(--accent-tint)]"
                           transition={springTransition}
                         />
                       )}

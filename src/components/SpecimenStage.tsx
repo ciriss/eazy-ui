@@ -3,9 +3,9 @@ import { useState } from 'react';
 import {
   Aperture,
   ArrowCounterClockwise,
+  Plus,
   Rectangle,
   Square,
-  Sparkle,
   Trash,
 } from '@phosphor-icons/react';
 import { FILMSTRIP_FRAMES } from '../data/primitives';
@@ -48,7 +48,7 @@ export function TactileButtonSpecimen({ }: { forcedState: InteractiveState }) {
           <TactileButton
             variant="primary"
             size={size}
-            leadingIcon={<Sparkle size={13} weight="fill" />}
+            leadingIcon={<Plus size={13} weight="bold" />}
             onAction={() => setAction('Create')}
           >
             Create
@@ -366,6 +366,8 @@ export function RecoveryStateSpecimen({ }: { forcedState: InteractiveState }) {
       <RecoveryState
         tone={tone}
         diagnosticDetail={tone === 'qa-blocked' ? 'Frame · 9:16\nLayer · Caption\nEdge · Bottom' : undefined}
+        onPrimaryAction={() => undefined}
+        onSecondaryAction={() => undefined}
       />
 
       <SegmentedControl<RecoveryTone>

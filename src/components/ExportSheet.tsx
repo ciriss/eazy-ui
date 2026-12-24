@@ -333,7 +333,7 @@ export function ExportSheet({
                         </div>
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-shell)]">
                           <div
-                            className={`h-full rounded-full bg-[var(--accent)] ${
+                            className={`progress-value relative h-full overflow-hidden rounded-full bg-[var(--accent)] ${
                               exporting && onExportMp4 ? 'skeleton-sweep' : ''
                             }`}
                             style={{

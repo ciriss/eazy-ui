@@ -14,7 +14,7 @@ import {
 import { useForcedState } from '../context/ForcedStateContext';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { SpinnerGap } from '@phosphor-icons/react';
+import { PixelRing } from './Spinner';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 
 export interface TooltipProps {
@@ -185,7 +185,7 @@ export function Tooltip({
                   className="tooltip-surface pointer-events-auto fixed z-[100]"
                 >
                   {forcedState === 'loading' ? (
-                    <SpinnerGap size={12} className="shrink-0 animate-spin" aria-hidden="true" />
+                    <PixelRing size={12} className="shrink-0" />
                   ) : null}
                   {content}
                 </motion.div>

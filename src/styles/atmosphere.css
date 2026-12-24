@@ -202,12 +202,23 @@
   box-shadow: 0 1px 0 var(--line);
 }
 .clock-dots {
-  width: 0.092em;
-  height: 0.092em;
-  margin-inline: 0.065em;
-  border-radius: 50%;
-  box-shadow: 0 0.14em var(--ink-3), 0 -0.14em var(--ink-3);
+  position: relative;
+  width: 0.1em;
+  height: 0.34em;
+  margin-inline: 0.07em;
 }
+.clock-dots::before,
+.clock-dots::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 0.1em;
+  height: 0.1em;
+  border-radius: 1.5px;
+  background: var(--ink-3);
+}
+.clock-dots::before { top: 0; }
+.clock-dots::after { bottom: 0; }
 .clock-fall { animation: flip-fall var(--dur-slow) ease-in both; }
 .clock-land { animation: flip-land var(--dur-slow) var(--ease-out) both; }
 @keyframes flip-fall {

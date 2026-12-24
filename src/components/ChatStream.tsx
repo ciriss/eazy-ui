@@ -1,10 +1,11 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { motion } from 'motion/react';
-import { ArrowUp, Check, Copy, Sparkle } from '@phosphor-icons/react';
+import { ArrowUp, Check, Copy } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { CHAT_TRANSCRIPT, type ChatMessage, type PromptAttachment } from '../data/primitives';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
+import { PixelLoader } from './PixelLoader';
 
 import { writeToClipboard } from '../utils/clipboard';
 
@@ -172,7 +173,9 @@ export function ChatStream({
             >
               <div className={`mb-1.5 flex max-w-full items-center gap-1.5 ${isUser ? 'flex-row-reverse' : ''}`}>
                 <span className="flex items-center gap-1.5 text-[length:var(--t-small)] font-semibold tracking-tight text-[var(--ink-1)]">
-                  {!isUser && <Sparkle aria-hidden="true" size={16} weight="fill" className="text-[var(--accent-ink)]" />}
+                  {!isUser && (
+                    <PixelLoader decorative active={false} pixelSize={2.5} gap={1.5} className="text-[var(--accent-ink)]" />
+                  )}
                   {isUser ? 'You' : 'Agent'}
                 </span>
                 {message.meta && (
@@ -252,11 +255,7 @@ export function ChatStream({
 
         {isLoading && (
           <div className="flex items-center gap-2.5 border-b border-[var(--line-soft)] py-5">
-            <span
-              className={`h-1.5 w-1.5 rounded-full bg-[var(--accent)] ${
-                reducedMotion ? '' : 'animate-pulse'
-              }`}
-            />
+            <PixelLoader decorative active pattern="wave" pixelSize={3} gap={1.5} />
             <span className="text-[length:var(--t-small)] text-[var(--ink-3)]">
               Thinking…
             </span>
@@ -299,7 +298,7 @@ export function ChatStream({
               dispatchTurn();
             }}
             aria-label="Send turn"
-            className={`tactile-press focus-ring flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-150 ${
+            className={`tactile-press focus-ring flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] transition-colors duration-150 ${
               canSend || forceActive
                 ? 'primary-action'
                 : 'bg-[var(--bg-raised)] text-[var(--ink-4)]'

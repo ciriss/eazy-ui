@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
+import { PixelRing } from './Spinner';
 
 export type BadgeTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';
 export type BadgeSize = 'sm' | 'md';
@@ -118,13 +119,9 @@ export function Badge({
 
   const leading =
     isLoading ? (
-      <span
-        aria-hidden="true"
-        className="h-[7px] w-[7px] shrink-0 animate-spin rounded-full border border-current border-t-transparent opacity-80"
-        style={{ animationDuration: '900ms' }}
-      />
+      <PixelRing size={8} durationMs={900} className="shrink-0 opacity-80" />
     ) : showDot ? (
-      <span aria-hidden="true" className={live ? 'live-mark' : 'size-1.5 shrink-0 rounded-full bg-current'} />
+      <span aria-hidden="true" className={live ? 'live-mark' : 'grain-dot size-1.5 bg-current'} />
     ) : icon ? (
       <span aria-hidden="true" className="flex shrink-0 items-center">
         {icon}
@@ -141,7 +138,7 @@ export function Badge({
       className={`focus-ring inline-flex max-w-full align-middle leading-[1.45] ${forcedState === 'active' ? 'tactile-press' : ''} ${
         isStacked
           ? `flex-col items-start rounded-[var(--r-sm)] ${STACKED_SIZE_CLASS[size]}`
-          : `${SIZE_CLASS[size]} items-center ${count !== undefined && children == null ? 'justify-center rounded-full' : 'rounded-[var(--r-xs)]'}`
+          : `${SIZE_CLASS[size]} items-center rounded-[var(--r-xs)] ${count !== undefined && children == null ? 'min-w-5 justify-center px-1.5' : ''}`
       } ${isDisabled ? 'pointer-events-none opacity-45' : ''}`}
       style={{
         color: style.color,

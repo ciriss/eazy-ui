@@ -209,8 +209,7 @@ export function Avatar({
       {isLoading ? (
         <span
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse rounded-[inherit] bg-[var(--bg-track)]"
-          style={{ animationDuration: '1400ms' }}
+          className="skeleton-sweep absolute inset-0 rounded-[inherit] bg-[var(--bg-track)]"
         />
       ) : kind === 'agent' ? (
         <span
@@ -229,7 +228,7 @@ export function Avatar({
                 <span
                   key={cell}
                   className={`rounded-[1px] ${lit ? 'bg-[var(--accent-on-media)]' : ''} ${
-                    working && lit ? 'animate-pulse' : ''
+                    working && lit ? 'skeleton-sweep' : ''
                   }`}
                   style={
                     working && lit
@@ -262,7 +261,7 @@ export function Avatar({
       {status ? (
         <span
           aria-hidden="true"
-          className={`absolute -bottom-0 -right-0 rounded-full ${DOT_SIZE_CLASS[size]}`}
+          className={`grain-dot absolute -bottom-0 -right-0 ${DOT_SIZE_CLASS[size]}`}
           style={{
             backgroundColor: STATUS_COLOR[status],
             boxShadow: `0 0 0 ${DOT_RING_PX[size]}px ${surface}`,

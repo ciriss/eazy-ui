@@ -4,13 +4,13 @@ import { motion } from 'motion/react';
 import {
   CheckCircle,
   Info,
-  SpinnerGap,
   Warning,
   X,
   XCircle,
 } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { TactileButton } from './TactileButton';
+import { PixelRing } from './Spinner';
 
 export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
 
@@ -111,7 +111,7 @@ export function InlineAlert({
       <div className="flex items-start gap-3">
         <span className="grid size-8 shrink-0 place-items-center rounded-[var(--r-sm)] transition-colors duration-200"
           style={{ color: styles.iconColor, backgroundColor: `color-mix(in srgb, ${styles.color} 15%, transparent)` }} aria-hidden="true">
-          {isLoading ? <SpinnerGap size={17} className="animate-spin" /> : <Icon size={18} weight="duotone" />}
+          {isLoading ? <PixelRing size={17} /> : <Icon size={18} weight="duotone" />}
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="m-0 text-[length:var(--t-small)] font-semibold text-[var(--ink-1)]">{title}</h3>
@@ -149,9 +149,9 @@ export function InlineAlert({
         ) : null}
       </div>
       {hasTimer ? (
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--line-soft)]">
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--line-soft)]">
           <div
-            className="h-full origin-left"
+            className="phase-grain h-full origin-left"
             style={{
               backgroundColor: styles.color,
               transform: `scaleX(${progress.toFixed(4)})`,

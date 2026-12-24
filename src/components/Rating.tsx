@@ -1,5 +1,4 @@
 import { useId, useState } from 'react';
-import { Star } from '@phosphor-icons/react';
 import { useForcedState } from '../context/ForcedStateContext';
 
 export interface RatingProps {
@@ -35,7 +34,7 @@ export function Rating({ label, name, value, defaultValue = 0, onChange, disable
                 if (value === undefined) setLocal(n);
                 onChange?.(n);
               }} />
-            <Star size={30} aria-hidden="true" weight={n <= (preview || score) ? 'fill' : 'regular'} />
+            <span className="rating-mark" aria-hidden="true" />
           </label>
         ))}
       </div>

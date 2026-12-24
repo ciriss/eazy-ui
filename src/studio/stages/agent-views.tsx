@@ -1,4 +1,3 @@
-import { Sparkle } from '@phosphor-icons/react';
 import { useState } from 'react';
 import type { StageRendererMap, StageRendererProps } from './types';
 import type { InteractiveState } from '../../types/studio';
@@ -7,6 +6,7 @@ import { TraceWaterfall } from '../../components/TraceWaterfall';
 import { ContextWindow } from '../../components/ContextWindow';
 import { MessageActions } from '../../components/MessageActions';
 import { ModelPicker } from '../../components/ModelPicker';
+import { PixelLoader } from '../../components/PixelLoader';
 
 type AgentViewsId =
   'agent-tree'
@@ -46,7 +46,7 @@ function MessageActionsDemo({
       <div className="group panel flex flex-col gap-3 rounded-[var(--r-lg)] px-5 py-4">
         <div className="flex items-baseline justify-between gap-2">
           <span className="flex items-center gap-1.5 text-[length:var(--t-small)] font-semibold text-[var(--ink-1)]">
-            <Sparkle aria-hidden="true" size={16} weight="fill" className="text-[var(--accent-ink)]" />
+            <PixelLoader decorative active={false} pixelSize={2.5} gap={1.5} className="text-[var(--accent-ink)]" />
             Assistant
           </span>
           <span

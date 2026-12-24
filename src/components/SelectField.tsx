@@ -6,7 +6,8 @@ import {
   type SelectHTMLAttributes,
 } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
-import { CaretDown, SpinnerGap, WarningCircle } from '@phosphor-icons/react';
+import { CaretDown, WarningCircle } from '@phosphor-icons/react';
+import { PixelRing } from './Spinner';
 import type { Option } from '../types/option';
 
 export type SelectOption = Option;
@@ -108,7 +109,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(
             aria-hidden="true"
           >
             {isLoading ? (
-              <SpinnerGap size={14} className="animate-spin" />
+              <PixelRing size={14} />
             ) : (
               <CaretDown size={13} weight="bold" />
             )}

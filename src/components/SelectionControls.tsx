@@ -6,7 +6,8 @@ import {
   type InputHTMLAttributes,
 } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
-import { Check, Minus, SpinnerGap } from '@phosphor-icons/react';
+import { Check, Minus } from '@phosphor-icons/react';
+import { PixelRing } from './Spinner';
 import { AnimatePresence, motion } from 'motion/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { mergeRefs } from '../hooks/useTactilePhysics';
@@ -94,7 +95,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                 exit={{ opacity: 0, scale: 0.6 }}
                 transition={{ duration: reducedMotion ? 0 : 0.12 }}
               >
-                <SpinnerGap size={12} className="animate-spin text-[var(--ink-3)]" />
+                <PixelRing size={12} className="text-[var(--ink-3)]" />
               </motion.span>
             ) : indeterminate ? (
               <motion.span
@@ -212,7 +213,7 @@ export function RadioGroup({
                       exit={{ opacity: 0 }}
                       transition={{ duration: reducedMotion ? 0 : 0.1 }}
                     >
-                      <SpinnerGap size={10} className="animate-spin text-[var(--ink-3)]" />
+                      <PixelRing size={10} className="text-[var(--ink-3)]" />
                     </motion.span>
                   ) : (
                     <motion.span

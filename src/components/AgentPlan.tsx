@@ -1,11 +1,13 @@
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
 import { ActionPopover } from './ActionPopover';
+import { PixelRing } from './Spinner';
 import { useForcedState } from '../context/ForcedStateContext';
 import {
   ArrowDown,
@@ -14,7 +16,6 @@ import {
   CheckCircle,
   ListChecks,
   Plus,
-  SpinnerGap,
   Trash,
   X,
 } from '@phosphor-icons/react';
@@ -103,6 +104,8 @@ export function AgentPlan({
   const [internalSteps, setInternalSteps] = useState<PlanStep[]>(defaultSteps);
   const [internalStatus, setInternalStatus] = useState<AgentPlanStatus>('draft');
   const [editingId, setEditingId] = useState<string | null>(null);
+  const renameInputRef = useRef<HTMLInputElement>(null);
+  const skipRenameBlurRef = useRef(false);
   const [draftTitle, setDraftTitle] = useState('');
   const [addText, setAddText] = useState('');
   const [measured, setMeasured] = useState<Record<string, number>>({});
@@ -175,14 +178,27 @@ export function AgentPlan({
 
   const beginRename = (step: PlanStep) => {
     if (!canEdit) return;
+    skipRenameBlurRef.current = true;
     setEditingId(step.id);
     setDraftTitle(step.title);
   };
 
-  const saveRename = () => {
+  useLayoutEffect(() => {
     if (editingId === null) return;
+    const field = renameInputRef.current;
+    field?.focus();
+    field?.select();
+    const frame = window.requestAnimationFrame(() => {
+      skipRenameBlurRef.current = false;
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [editingId]);
+
+  const saveRename = () => {
+    if (editingId === null || skipRenameBlurRef.current) return;
     const trimmed = draftTitle.trim();
-    if (trimmed.length > 0) {
+    const current = list.find((step) => step.id === editingId);
+    if (trimmed.length > 0 && trimmed !== current?.title) {
       commit(
         list.map((step) => (step.id === editingId ? { ...step, title: trimmed } : step)),
         `Renamed step to ${trimmed}`,
@@ -280,7 +296,7 @@ export function AgentPlan({
   const footerLeft =
     effectiveStatus === 'running' ? (
       <span className="inline-flex min-w-0 items-center gap-2 text-[length:var(--t-meta)] tabular-nums text-[var(--ink-3)]">
-        {!paused && <SpinnerGap size={11} weight="bold" className="animate-spin text-[var(--accent-ink)]" />}
+        {!paused && <PixelRing size={11} className="text-[var(--accent-ink)]" />}
         <span>{paused ? 'Paused' : 'Running'} · {completedCount}/{list.length}</span>
         {!paused && <span className="text-[var(--ink-4)]">{formatDuration(runElapsed)}</span>}
       </span>
@@ -332,7 +348,7 @@ export function AgentPlan({
 
       <div className="px-2.5 py-2">
         {list.length === 0 ? (
-          <p className="m-0 rounded-[var(--r-sm)] border border-dashed border-[var(--line)] px-2.5 py-3 text-center font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">
+          <p className="lattice-wash well m-0 rounded-[var(--r-sm)] px-2.5 py-3 text-center font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">
             No steps yet
           </p>
         ) : (
@@ -392,7 +408,7 @@ export function AgentPlan({
                   <div className="min-w-0 flex-1 pt-px">
                     {isEditing ? (
                       <input
-                        autoFocus
+                        ref={renameInputRef}
                         value={draftTitle}
                         onChange={(event) => setDraftTitle(event.target.value)}
                         onBlur={saveRename}
@@ -401,10 +417,12 @@ export function AgentPlan({
                           if (event.nativeEvent.isComposing || event.keyCode === 229) return;
                           if (event.key === 'Enter') {
                             event.preventDefault();
+                            skipRenameBlurRef.current = false;
                             saveRename();
                             focusRow(index);
                           } else if (event.key === 'Escape') {
                             event.preventDefault();
+                            skipRenameBlurRef.current = false;
                             setEditingId(null);
                             setDraftTitle('');
                             focusRow(index);
@@ -427,6 +445,7 @@ export function AgentPlan({
                               type="button"
                               tabIndex={-1}
                               aria-label={`Rename ${step.title}`}
+                              onMouseDown={(event) => event.preventDefault()}
                               onClick={() => beginRename(step)}
                               className="focus-ring -my-1 min-h-7 min-w-6 rounded-[4px] text-left [overflow-wrap:anywhere] hover:text-[var(--accent-ink)]"
                             >

@@ -67,7 +67,7 @@ export const ESSENTIALS_EXTRA_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'name', type: 'string', description: 'Sends the plain number through a hidden input.' },
     ],
     notes:
-      'The field is one joined control: a recessed value well inside a hairline frame, a mono unit label on its own hairline, and a divided 32px stepper ladder at the end. Minus and plus step once on pointer down, pause 380ms, then repeat every 70ms; the interval reads a ref of the last emitted value so a hold keeps moving. Typing is clamped to min and max, steps land on multiples of the step counted from min, and the display is Intl-formatted with tabular figures while aria-valuetext includes the unit. Loading makes the field read-only, turns the steppers inert and shows a 12px arc; disabled removes the input from the form.',
+      'The field is one joined control: a recessed value well inside a hairline frame, a mono unit label on its own hairline, and a divided 32px stepper ladder at the end. Minus and plus step once on pointer down, pause 380ms, then repeat every 70ms; the interval reads a ref of the last emitted value so a hold keeps moving. Typing is clamped to min and max, steps land on multiples of the step counted from min, and the display is Intl-formatted with tabular figures while aria-valuetext includes the unit. Loading makes the field read-only, turns the steppers inert and shows a 12px grain ring; disabled removes the input from the form.',
   },
   'tag-input': {
     props: [
@@ -104,13 +104,13 @@ export const ESSENTIALS_EXTRA_SPECS: Record<GroupId, PrimitiveSpec> = {
   'spinner': {
     props: [
       { name: 'size', type: 'number', default: '14', description: 'Width and height in pixels.' },
-      { name: 'label', type: 'string', description: 'Announced as a status when present; without it the arc is hidden from screen readers.' },
+      { name: 'label', type: 'string', description: 'Announced as a status when present; without it the mark is hidden from screen readers.' },
       { name: 'tone', type: "'current' | 'muted' | 'accent'", default: "'current'", description: 'Drawn in the surrounding text ink by default.' },
       { name: 'phases', type: 'string[]', description: 'Replaces the ring with a sequence of thinking steps.' },
       { name: 'done', type: 'boolean | string', description: 'Ends the sequence with an optional completion message.' },
       { name: 'variant', type: "'plain' | 'pill'", default: "'pill'", description: 'Framing for a sequence of steps.' },
     ],
     notes:
-      'An SVG ring at 16% of the ink with an arc in solid currentColor, one turn every 750ms, linear. With a label the wrapper is role status with an aria-label; without one the whole mark is aria-hidden so the text next to it is not read twice. Loading shortens the turn to 620ms and keeps aria-busy on; disabled stops the rotation and fades the mark to 40% without announcing anything.',
+      'A ring of discrete grains in currentColor, opacity climbing around the circle, one turn every 750ms, linear. With a label the wrapper is role status with an aria-label; without one the whole mark is aria-hidden so the text next to it is not read twice. Loading shortens the turn to 620ms and keeps aria-busy on; disabled stops the rotation and fades the mark to 40% without announcing anything.',
   },
 };

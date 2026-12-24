@@ -166,11 +166,11 @@ export function RenderPipelineBar({
           {resolvedStatus === 'failed' ? (
             <WarningCircle size={15} weight="bold" className="shrink-0 text-[var(--danger-ink)]" />
           ) : resolvedStatus === 'ready' ? (
-            <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--success-soft)] text-[var(--success-ink)]">
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-[5px] bg-[var(--success-soft)] text-[var(--success-ink)]">
               <Check size={10} weight="bold" />
             </span>
           ) : (
-            <span aria-hidden="true" className={isRunning ? 'live-mark text-[var(--accent-ink)]' : 'size-2 rounded-full bg-[var(--ink-4)]'} />
+            <span aria-hidden="true" className={isRunning ? 'live-mark text-[var(--accent-ink)]' : 'grain-dot size-2 bg-[var(--ink-4)]'} />
           )}
 
           <div className="min-w-0">
@@ -244,7 +244,7 @@ export function RenderPipelineBar({
                   ? 'var(--danger)'
                   : resolvedStatus === 'ready'
                     ? 'var(--success)'
-                    : 'linear-gradient(90deg, var(--accent), var(--viz-5) 58%, var(--viz-2))',
+                    : 'var(--viz-5)',
               transition: reducedMotion ? 'none' : 'width 160ms linear',
             }}
           />
@@ -283,7 +283,7 @@ export function RenderPipelineBar({
               <span className="relative z-10 flex min-w-0 items-center gap-2">
                 <span
                   aria-hidden="true"
-                  className={`grid size-5 shrink-0 place-items-center rounded-full text-[length:var(--t-micro)] tabular-nums ${
+                  className={`grid size-5 shrink-0 place-items-center rounded-[5px] text-[length:var(--t-micro)] tabular-nums ${
                     stageState === 'active'
                       ? 'bg-[var(--accent)] text-[var(--ink-on-accent)]'
                       : stageState === 'done'

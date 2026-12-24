@@ -72,8 +72,8 @@ export const MEDIA_TOOLS_STAGES: StageRendererMap<GroupId> = {
   'sketch-pad': ({}) => <Surface width={492}><SketchPad label="Sketch" defaultValue={sketch} /></Surface>,
   'copy-button': ({}) => (
     <div className="panel flex w-full max-w-[364px] items-center justify-between gap-2 rounded-[var(--r-md)] py-2 pl-4 pr-2">
-      <code className="truncate text-[length:var(--t-small)]">var(--accent-ink)</code>
-      <CopyButton text="var(--accent-ink)" />
+      <code className="truncate text-[length:var(--t-small)]">outline: 2px solid var(--focus-ring)</code>
+      <CopyButton text="outline: 2px solid var(--focus-ring)" />
     </div>
   ),
 };

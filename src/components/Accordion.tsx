@@ -118,7 +118,7 @@ export function Accordion({
                   aria-hidden="true"
                   animate={{ rotate: isOpen ? 90 : 0 }}
                   transition={{ duration: reducedMotion ? 0 : 0.17, ease: [0.23, 1, 0.32, 1] }}
-                  className={`grid size-7 shrink-0 place-items-center rounded-full transition-colors duration-200 ${
+                  className={`grid size-7 shrink-0 place-items-center rounded-[var(--r-xs)] transition-colors duration-200 ${
                     isOpen ? 'text-[var(--accent-ink)]' : 'text-[var(--ink-3)]'
                   }`}
                 >

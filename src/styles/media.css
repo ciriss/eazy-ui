@@ -12,17 +12,23 @@
 
 .recovery-icon {
   color: var(--accent-ink);
-  background: var(--accent-tint);
+  background:
+    radial-gradient(circle, color-mix(in srgb, currentColor 38%, transparent) 0.65px, transparent 1px) center / 5px 5px,
+    var(--accent-tint);
 }
 
 .recovery-icon[data-tone="qa-blocked"], .recovery-icon[data-tone="offline"] {
   color: var(--warning-ink);
-  background: var(--warning-soft);
+  background:
+    radial-gradient(circle, color-mix(in srgb, currentColor 38%, transparent) 0.65px, transparent 1px) center / 5px 5px,
+    var(--warning-soft);
 }
 
 .recovery-icon[data-tone="render-failed"] {
   color: var(--danger-ink);
-  background: var(--danger-soft);
+  background:
+    radial-gradient(circle, color-mix(in srgb, currentColor 38%, transparent) 0.65px, transparent 1px) center / 5px 5px,
+    var(--danger-soft);
 }
 
 .prompt-shell {
@@ -81,7 +87,7 @@
   position: absolute;
   inset: 12px;
   background: var(--media-scrim);
-  border-radius: 50%;
+  border-radius: var(--r-sm);
   box-shadow: var(--rim-full);
   backdrop-filter: blur(7px);
   transition: scale var(--dur-base) var(--ease-spring);

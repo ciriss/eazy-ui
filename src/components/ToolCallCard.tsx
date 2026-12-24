@@ -11,11 +11,11 @@ import {
   Check,
   CheckCircle,
   ClipboardText,
-  SpinnerGap,
   WarningCircle,
   Wrench,
 } from '@phosphor-icons/react';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
+import { PixelRing } from './Spinner';
 
 import { writeToClipboard } from '../utils/clipboard';
 
@@ -358,12 +358,12 @@ export function ToolCallCard({
         >
           {isLoading ? (
             <>
-              <SpinnerGap size={11} weight="bold" className="animate-spin text-[var(--ink-3)]" />
+              <PixelRing size={11} className="text-[var(--ink-3)]" />
               <span className="text-[var(--ink-3)]">Connecting</span>
             </>
           ) : effectiveStatus === 'running' ? (
             <>
-              <SpinnerGap size={11} weight="bold" className="animate-spin text-[var(--ink-3)]" />
+              <PixelRing size={11} className="text-[var(--ink-3)]" />
               <span className="text-[var(--ink-3)]">{formatDuration(liveElapsed)}</span>
             </>
           ) : effectiveStatus === 'success' ? (
@@ -401,7 +401,7 @@ export function ToolCallCard({
             {isLoading ? (
               <>
                 <div className="flex items-center gap-2">
-                  <SpinnerGap size={11} weight="bold" className="animate-spin text-[var(--ink-3)]" aria-hidden="true" />
+                  <PixelRing size={11} className="text-[var(--ink-3)]" />
                   <span className="font-mono text-[length:var(--t-micro)] text-[var(--ink-3)]">
                     Reading arguments and result
                   </span>
@@ -415,7 +415,7 @@ export function ToolCallCard({
                     />
                   ))}
                 </div>
-                <p className="m-0 rounded-[var(--r-sm)] border border-dashed border-[var(--line)] px-2.5 py-2 font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">
+                <p className="lattice-wash well m-0 rounded-[var(--r-sm)] px-2.5 py-2 font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">
                   Waiting for the tool
                 </p>
               </>
@@ -461,7 +461,7 @@ export function ToolCallCard({
                 disabled={isDisabled}
               />
             ) : (
-              <p className="m-0 rounded-[var(--r-sm)] border border-dashed border-[var(--line)] px-2.5 py-2 font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">
+              <p className="lattice-wash well m-0 rounded-[var(--r-sm)] px-2.5 py-2 font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">
                 Waiting for result
               </p>
             )}

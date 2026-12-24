@@ -3,7 +3,6 @@ import { useForcedState } from '../context/ForcedStateContext';
 import {
   CaretRight,
   CheckCircle,
-  Circle,
   Clock,
   WarningCircle,
 } from '@phosphor-icons/react';
@@ -184,7 +183,7 @@ function StatusGlyph({ status }: { status: AgentRunStatus }) {
   if (status === 'waiting') {
     return <Clock size={12} weight="bold" className="text-[var(--warning)]" />;
   }
-  return <Circle size={8} weight="bold" className="text-[var(--ink-4)]" />;
+  return <span aria-hidden="true" className="grain-dot size-2 bg-[var(--ink-4)]" />;
 }
 
 interface AgentRowProps extends FlatNode {
@@ -577,7 +576,7 @@ export function AgentTree({
               className="skeleton-sweep flex h-8 items-center gap-2.5 rounded-[var(--r-sm)] py-1.5"
               style={{ paddingLeft: `${8 + (row === 0 ? 0 : Math.min(row, 2) * 14)}px` }}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--bg-hover)]" />
+              <span className="grain-dot h-1.5 w-1.5 bg-[var(--bg-hover)]" />
               <span className="h-2 w-[38%] rounded-[3px] bg-[var(--bg-hover)]" />
               <span className="ml-auto mr-1 h-2 w-10 rounded-[3px] bg-[var(--bg-hover)]" />
             </div>

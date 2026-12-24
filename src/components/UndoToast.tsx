@@ -317,13 +317,13 @@ export function UndoToast({
             {(isLoading || onExpire) && (
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--line-soft)]"
+                className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--line-soft)]"
               >
                 {isLoading ? (
                   <div className="skeleton-sweep h-full w-full bg-[var(--bg-raised)]" />
                 ) : (
                   <motion.div
-                    className="h-full origin-left bg-[var(--accent)]"
+                    className="phase-grain h-full origin-left bg-[var(--accent)]"
                     style={{
                       scaleX: progress,
                       opacity: effectivePaused ? 0.55 : 0.95,

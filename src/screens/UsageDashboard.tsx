@@ -273,7 +273,7 @@ const MODEL_COLUMNS: Array<DataColumn<ModelRow>> = [
       <span className="flex items-center justify-end gap-2">
         <span aria-hidden="true" className="hidden h-1 w-14 overflow-hidden rounded-full bg-[var(--bg-track)] sm:block">
           <span
-            className="block h-full rounded-full bg-[var(--accent)]"
+            className="fill-grain block h-full rounded-full bg-[var(--accent)]"
             style={{ width: `${Math.round(row.share * 100)}%` }}
           />
         </span>

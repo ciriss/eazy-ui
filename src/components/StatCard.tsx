@@ -362,7 +362,7 @@ export function StatCard({
           {series.length > 1 ? (
             <div className="stat-delta mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span
-                className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,currentColor_10%,transparent)] px-2 py-0.5 text-[length:var(--t-meta)] font-medium tabular-nums"
+                className="inline-flex items-center gap-1 rounded-[var(--r-xs)] bg-[color-mix(in_srgb,currentColor_10%,transparent)] px-2 py-0.5 text-[length:var(--t-meta)] font-medium tabular-nums"
                 style={{ color: deltaTone }}
               >
                 <DeltaIcon size={12} weight="bold" aria-hidden="true" />
@@ -459,7 +459,6 @@ export function StatCard({
                     stroke="var(--accent)"
                     strokeOpacity="0.72"
                     strokeWidth="1"
-                    strokeDasharray="2 3"
                     vectorEffect="non-scaling-stroke"
                   />
                 ) : null}
@@ -487,7 +486,7 @@ export function StatCard({
               {readoutIndex !== null && geometry.coords[readoutIndex] ? (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--bg-panel)]"
+                  className="grain-dot pointer-events-none absolute h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 bg-[var(--bg-panel)]"
                   style={{
                     left: `${geometry.coords[readoutIndex].x}%`,
                     top: `${(geometry.coords[readoutIndex].y / SPARK_HEIGHT) * 100}%`,

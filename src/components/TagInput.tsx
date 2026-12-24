@@ -54,7 +54,7 @@ const FLASH_MS = 900;
  * the arrows walk the chips while the input keeps its single Tab stop.
  *
  * States: hover and focus firm the recessed field, active presses it in,
- * loading turns the field read-only with a turning arc while the values are
+ * loading turns the field read-only with a grain ring while the values are
  * checked, disabled removes it from the form and drops it to 45%.
  */
 export function TagInput({
@@ -392,7 +392,7 @@ export function TagInput({
               data-chip={tag}
               className={`group inline-flex max-w-full items-center gap-1 py-0.5 ${avatar ? 'rounded-full' : 'rounded-[var(--r-inset)]'} text-[length:var(--t-meta)] transition-[background-color,box-shadow,color,opacity,transform] duration-[160ms] ease-[var(--ease-out)] ${
                 avatar ? 'pl-0.5 pr-1' : 'pl-2 pr-1'
-              } ${isFlashed ? 'animate-pulse' : ''} ${isLoading ? 'opacity-55' : ''}`}
+              } ${isFlashed ? 'skeleton-sweep' : ''} ${isLoading ? 'opacity-55' : ''}`}
               style={{
                 backgroundColor: isFlashed
                   ? 'var(--warning-soft)'
@@ -412,7 +412,7 @@ export function TagInput({
               {avatar ? (
                 <span
                   aria-hidden="true"
-                  className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-tint)] text-[length:var(--t-micro)] font-semibold uppercase text-[var(--accent-ink)]"
+                  className="flex size-5 shrink-0 items-center justify-center rounded-[var(--r-xs)] bg-[var(--accent-tint)] text-[length:var(--t-micro)] font-semibold uppercase text-[var(--accent-ink)]"
                 >
                   {Array.from(tag)[0] ?? '?'}
                 </span>
@@ -433,7 +433,7 @@ export function TagInput({
                   removeAt(index);
                 }}
                 onKeyDown={handleChipKeyDown(index)}
-                className="focus-ring -m-1 grid h-7 w-7 shrink-0 place-items-center rounded-full text-[var(--ink-4)] transition-[background-color,color] duration-[140ms] ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-1)] disabled:pointer-events-none sm:size-6"
+                className="focus-ring -m-1 grid h-7 w-7 shrink-0 place-items-center rounded-[var(--r-xs)] text-[var(--ink-4)] transition-[background-color,color] duration-[140ms] ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-1)] disabled:pointer-events-none sm:size-6"
               >
                 <X size={9} weight="bold" aria-hidden="true" />
               </button>

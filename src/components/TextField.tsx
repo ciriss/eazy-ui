@@ -7,7 +7,8 @@ import {
   type ReactNode,
 } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
-import { SpinnerGap, WarningCircle, X } from '@phosphor-icons/react';
+import { WarningCircle, X } from '@phosphor-icons/react';
+import { Spinner } from './Spinner';
 
 import { mergeRefs } from '../hooks/useTactilePhysics';
 
@@ -124,11 +125,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             }}
           />
           {isLoading ? (
-            <SpinnerGap
-              size={15}
-              className="shrink-0 animate-spin text-[var(--ink-3)]"
-              aria-label="Loading"
-            />
+            <Spinner size={15} label="Loading" tone="muted" />
           ) : (
             <>
               {clearable && onClear && hasValue && !readOnly ? (

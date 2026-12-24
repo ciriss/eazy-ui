@@ -133,9 +133,12 @@ export function ProgressCircle({
   const isIndeterminate = indeterminate || forcedState === 'loading';
   const safeMax = max > 0 ? max : 100;
   const percentage = normalize(value, safeMax);
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const targetOffset = circumference * (1 - percentage / 100);
+  const ticks = size >= 48 ? 24 : 16;
+  const grain = Math.max(2.4, strokeWidth * 0.78);
+  const orbit = (size - grain) / 2 - 0.6;
+  const filled = Math.round((percentage / 100) * ticks);
+  const cx = size / 2;
+  const cy = size / 2;
   return (
     <div
       role="progressbar"
@@ -148,29 +151,31 @@ export function ProgressCircle({
       className={`relative inline-flex items-center justify-center transition-[transform] duration-200 ease-out ${forcedState === 'disabled' ? 'opacity-45' : ''} ${forcedState === 'active' ? 'scale-105' : ''} ${className}`}
       style={{ width: size, height: size }}
     >
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className={isIndeterminate ? 'animate-spin' : '-rotate-90'}>
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke="var(--bg-track)"
-          strokeWidth={strokeWidth}
-        />
-        <motion.circle
-          initial={false}
-          animate={{ strokeDashoffset: isIndeterminate ? 0 : targetOffset }}
-          transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 410, damping: 34 }}
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          fill="none"
-          stroke={TONE_COLORS[tone]}
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeDasharray={isIndeterminate ? `${circumference * 0.28} ${circumference * 0.72}` : circumference}
-          className="transition-[stroke] duration-200"
-        />
+      <svg
+        width={size}
+        height={size}
+        viewBox={`0 0 ${size} ${size}`}
+        className={isIndeterminate && !reducedMotion ? 'animate-spin' : undefined}
+      >
+        {Array.from({ length: ticks }, (_, index) => {
+          const t = index / ticks;
+          const angle = t * Math.PI * 2 - Math.PI / 2;
+          const lit = isIndeterminate || index < filled;
+          const opacity = isIndeterminate ? 0.22 + t * 0.78 : lit ? 0.96 : 0.22;
+          const side = isIndeterminate ? grain * (0.78 + t * 0.28) : grain;
+          return (
+            <rect
+              key={index}
+              x={cx + Math.cos(angle) * orbit - side / 2}
+              y={cy + Math.sin(angle) * orbit - side / 2}
+              width={side}
+              height={side}
+              rx={side * 0.28}
+              fill={lit ? TONE_COLORS[tone] : 'var(--ink-4)'}
+              opacity={opacity}
+            />
+          );
+        })}
       </svg>
       {!isIndeterminate ? (
         <span className="absolute font-semibold tabular-nums text-[length:var(--t-meta)] text-[var(--ink-1)] transition-colors duration-200">
