@@ -2,7 +2,7 @@
 
 > Open-source React 19 + TypeScript component studio and reference library for AI products, featuring dual-theme design tokens (dark graphite and light cool paper), six-state interactive stages, and real-Chrome quality contracts.
 
-- Live Studio: https://eazy-ui.clerix33.workers.dev/
+- Live Studio: https://ui.eazyreel.ai/
 - GitHub Repository: https://github.com/ciriss/eazy-ui
 - License: MIT (bundled Inter and JetBrains Mono fonts under SIL OFL 1.1)
 - Design Tokens: src/styles/tokens.css (:root dark theme, [data-theme="light"] light theme)

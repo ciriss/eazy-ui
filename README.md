@@ -1,6 +1,6 @@
 # eazy-ui
 
-English · [简体中文](README.zh-CN.md) · [Live Studio](https://eazy-ui.clerix33.workers.dev) · [llms.txt](https://eazy-ui.clerix33.workers.dev/llms.txt)
+English · [简体中文](README.zh-CN.md) · [Live Studio](https://ui.eazyreel.ai) · [llms.txt](https://ui.eazyreel.ai/llms.txt)
 
 An open-source React component studio and reference library for AI products, featuring dual-theme design tokens (`dark` graphite and `light` cool paper), six-state interactive specimen stages, and executable quality contracts verified in real Chrome.
 
@@ -48,7 +48,7 @@ pnpm run build
 pnpm run preview
 ```
 
-The repository includes [cloudflare.config.ts](cloudflare.config.ts) preconfigured for **Cloudflare Workers Static Assets** (`single-page-application` routing with logs and traces enabled). To deploy with the `cf` CLI:
+The repository includes [cloudflare.config.ts](cloudflare.config.ts) preconfigured for **Cloudflare Workers Static Assets** (`single-page-application` routing with logs and traces enabled). The Worker serves [https://ui.eazyreel.ai](https://ui.eazyreel.ai); the `workers.dev` URL remains enabled. To deploy with the `cf` CLI:
 
 ```bash
 pnpm exec cf auth login   # or set CLOUDFLARE_API_TOKEN in CI
