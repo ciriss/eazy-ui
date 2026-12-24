@@ -1,6 +1,6 @@
 # eazy-ui
 
-[English](README.md) · 简体中文 · [在线预览 Studio](https://eazy-ui.clerix33.workers.dev) · [llms.txt](https://eazy-ui.clerix33.workers.dev/llms.txt)
+[English](README.md) · 简体中文 · [在线预览 Studio](https://ui.eazyreel.ai) · [llms.txt](https://ui.eazyreel.ai/llms.txt)
 
 面向 AI 产品的开源 React 组件 Studio 与源码参考库。内置冷石墨深色与冷白浅色双主题设计变量、六态交互舞台（Stage）与规格检查器（Spec），并通过静态契约与真实 Chrome 自动化套件验证视觉、无障碍与交互行为。
 
@@ -48,7 +48,7 @@ pnpm run build
 pnpm run preview
 ```
 
-仓库已内置 [cloudflare.config.ts](cloudflare.config.ts)，采用 **Cloudflare Workers Static Assets**（`single-page-application` 模式）托管静态资源。使用 `cf` CLI 部署：
+仓库已内置 [cloudflare.config.ts](cloudflare.config.ts)，采用 **Cloudflare Workers Static Assets**（`single-page-application` 模式）托管静态资源。Worker 对外地址是 [https://ui.eazyreel.ai](https://ui.eazyreel.ai)，`workers.dev` 地址仍保持可用。使用 `cf` CLI 部署：
 
 ```bash
 pnpm exec cf auth login   # CI 环境可配置 CLOUDFLARE_API_TOKEN 环境变量

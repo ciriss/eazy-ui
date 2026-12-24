@@ -5,6 +5,7 @@ export default defineConfig({
     name: 'eazy-ui',
     compatibilityDate: '2026-12-14',
     workersDev: true,
+    domains: ['ui.eazyreel.ai'],
     assets: {
       notFoundHandling: 'single-page-application',
     },
