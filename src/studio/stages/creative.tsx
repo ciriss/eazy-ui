@@ -2,45 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowCounterClockwise, Check, Copy, ImageSquare, PencilSimple, Warning } from '@phosphor-icons/react';
 import { AsciiImage } from '../../components/AsciiImage';
 import { AsciiOrb } from '../../components/AsciiOrb';
-import { AsciiWave } from '../../components/AsciiWave';
-import { AuroraVeil } from '../../components/AuroraVeil';
 import { BeatGrid } from '../../components/BeatGrid';
 import { BlendPad } from '../../components/BlendPad';
 import { BranchMap, type BranchNode } from '../../components/BranchMap';
-import { ContourField, createContourField } from '../../components/ContourField';
-import TerrainWorker from '../../artwork/terrain.worker.ts?worker&inline';
-import { DepthGallery } from '../../components/DepthGallery';
 import { EditReview } from '../../components/EditReview';
 import { FlipClock } from '../../components/FlipClock';
-import { FoilCard } from '../../components/FoilCard';
-import { LensText } from '../../components/LensText';
 import { ModelDuel } from '../../components/ModelDuel';
 import { ParticleText } from '../../components/ParticleText';
 import { SegmentedControl } from '../../components/SegmentedControl';
 import { VOICE_MODES } from '../../data/primitives';
 import { writeToClipboard } from '../../utils/clipboard';
-import blueHour from '../../assets/gallery/blue-hour.webp';
-import ember from '../../assets/gallery/ember.webp';
-import afterglow from '../../assets/gallery/afterglow.webp';
-import fjord from '../../assets/gallery/fjord.webp';
-import eclipse from '../../assets/gallery/eclipse.webp';
 import saturn from '../../assets/saturn.webp';
 import type { StageRendererMap, StageRendererProps } from './types';
 
 type CreativeId =
   | 'ascii-orb' | 'particle-text' | 'ascii-image' | 'blend-pad'
   | 'beat-grid' | 'edit-review' | 'branch-map' | 'model-duel'
-  | 'ascii-wave' | 'aurora-veil' | 'contour-field' | 'lens-text'
-  | 'depth-gallery' | 'foil-card' | 'flip-clock';
-
-// Include the small worker in this lazy group. A quick filter change can
-// then discard a preview without interrupting an extra module request.
-const ContourPreview = createContourField(() => new TerrainWorker());
-
-const STUDIES = [
-  { src: blueHour, label: 'Blue hour' }, { src: ember, label: 'Ember' },
-  { src: afterglow, label: 'Afterglow' }, { src: fjord, label: 'Fjord' }, { src: eclipse, label: 'Eclipse' },
-];
+  | 'flip-clock';
 
 function VoiceStage({ preview }: StageRendererProps) {
   const [mode, setMode] = useState(VOICE_MODES[0].value);
@@ -144,16 +122,6 @@ export const CREATIVE_STAGES: StageRendererMap<CreativeId> = {
   'ascii-orb': ({ ...props }) => <VoiceStage {...props} />,
   'particle-text': ({ ...props }) => <TextStage {...props} />,
   'ascii-image': ({ ...props }) => <ImageStage {...props} />,
-  'ascii-wave': ({}) => <AsciiWave />,
-  'aurora-veil': ({}) => <AuroraVeil />,
-  'contour-field': ({ preview }) => preview ? <ContourPreview /> : <ContourField />,
-  'lens-text': ({}) => <LensText text="Refract." />,
-  'depth-gallery': ({}) => <DepthGallery label="Twilight studies" items={STUDIES} defaultIndex={2} />,
-  'foil-card': ({ preview }) => (
-    <div className={preview ? 'w-[73%] max-w-[444px]' : 'w-full max-w-[444px]'}>
-      <FoilCard title="Nocturne" subtitle="Studio pass" details={'Evening session\nGallery 4 · West entrance'} />
-    </div>
-  ),
   'flip-clock': ({ preview }) => (
     <div className={preview ? 'w-[82%] max-w-[668px]' : 'w-full max-w-[668px]'}><FlipClock /></div>
   ),

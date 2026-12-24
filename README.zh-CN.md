@@ -10,7 +10,7 @@
 
 `eazy-ui` 以可直接在线部署预览的交互式组件 Studio 形态分发，同时提供结构清晰的 React 19 + TypeScript 组件源码：
 
-- **94 个组件（11 个功能分类）**：涵盖人机协同与 Agent 工作流（`ApprovalCard`、`AgentPlan`、`ToolCallCard`、`TraceWaterfall`、`ContextWindow`、`AiAnswer`、`ModelDuel`、`EditReview`、`BranchMap` 等）、数据与用量可视化（`TrendChart`、`StatCard`、`UsageMeter`、`DataTable`）、通用应用控件与创作工具（`Combobox`、`MultiSelect`、`DateRangePicker`、`TimeRange`、`Dialog`、`SplitPane`、`FileTree`、`CodeBlock`、`ImageCropper`、`ImagePalette`、`GradientEditor`、`FocalPoint`、`AspectRatioPicker`、`SketchPad`）以及粒子与画布视觉控件（`AsciiOrb`、`AsciiWave`、`AsciiImage`、`ParticleText`、`HalftoneSky`、`AuroraVeil`、`ContourField`、`LensText`、`DepthGallery`、`FoilCard`、`FlipClock`）。
+- **87 个组件（11 个功能分类）**：涵盖人机协同与 Agent 工作流（`ApprovalCard`、`AgentPlan`、`ToolCallCard`、`TraceWaterfall`、`ContextWindow`、`AiAnswer`、`ModelDuel`、`EditReview`、`BranchMap` 等）、数据与用量可视化（`TrendChart`、`StatCard`、`UsageMeter`、`DataTable`）、通用应用控件与创作工具（`Combobox`、`MultiSelect`、`DateRangePicker`、`TimeRange`、`Dialog`、`SplitPane`、`FileTree`、`CodeBlock`、`ImageCropper`、`ImagePalette`、`GradientEditor`、`FocalPoint`、`AspectRatioPicker`、`SketchPad`）以及粒子与画布视觉控件（`AsciiOrb`、`AsciiImage`、`ParticleText`、`FlipClock`）。
 - **3 个完整页面（Screens）**：`Agent Run`、`Approval Inbox`、`Usage Dashboard`。
 - **3 个组合区块（Blocks）**：`KPI Board`、`Agent Overview`、`Mission Timeline`。
 - **6 幅矢量插图（Illustrations）** 与 **6 组动效展板（Motion Plates）**，统一遵循双主题色板与减少动态效果（Reduced Motion）降级规则。

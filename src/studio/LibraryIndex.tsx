@@ -51,8 +51,7 @@ function readCatalog() {
 
 // Previews that lay out their own content to fill the card.
 const ARTWORK = [
-  'ascii-orb', 'lens-text', 'aurora-veil', 'depth-gallery', 'ascii-wave',
-  'foil-card', 'contour-field', 'particle-text', 'flip-clock', 'ascii-image', 'halftone-sky',
+  'ascii-orb', 'particle-text', 'flip-clock', 'ascii-image',
 ];
 const PREVIEW_WIDTH: Partial<Record<PrimitiveId, number>> = {
   'trend-chart': 760, 'usage-meter': 390, 'agent-plan': 380, 'prompt-box': 410, 'audio-track-chip': 360, 'thinking-loader': 390,

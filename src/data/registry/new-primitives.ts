@@ -289,51 +289,6 @@ export const NEW_PRIMITIVE_META: PrimitiveMetaSeed[] = [
   },
 
   {
-    id: 'ascii-wave',
-    name: 'AsciiWave',
-    category: 'CREATIVE',
-    summary: 'Fine particles trace a wave as it curls and breaks.',
-    available: true,
-  },
-  {
-    id: 'aurora-veil',
-    name: 'AuroraVeil',
-    category: 'CREATIVE',
-    summary: 'Overlapping blue folds that shift with a touch or pointer.',
-    available: true,
-  },
-  {
-    id: 'contour-field',
-    name: 'ContourField',
-    category: 'CREATIVE',
-    summary: 'A landscape of shifting contours that rises under the pointer.',
-    available: true,
-  },
-  {
-    id: 'lens-text',
-    name: 'LensText',
-    category: 'CREATIVE',
-    summary: 'Magnify a word through a moving glass lens.',
-    available: true,
-  },
-
-  {
-    id: 'depth-gallery',
-    name: 'DepthGallery',
-    category: 'CREATIVE',
-    summary: 'Browse a curved stack of images with a swipe or the arrow keys.',
-    available: true,
-    keys: '← → browse',
-  },
-  {
-    id: 'foil-card',
-    name: 'FoilCard',
-    category: 'CREATIVE',
-    summary: 'Flip a light-catching pass to read the details on the back.',
-    available: true,
-    keys: '↵ flip',
-  },
-  {
     id: 'flip-clock',
     name: 'FlipClock',
     category: 'CREATIVE',
@@ -466,13 +421,6 @@ export const NEW_PRIMITIVE_META: PrimitiveMetaSeed[] = [
     summary: 'Choose a score from one to five with a pointer or arrow keys.',
     available: true,
     keys: '← → rate',
-  },
-  {
-    id: 'halftone-sky',
-    name: 'HalftoneSky',
-    category: 'CREATIVE',
-    summary: 'Billows of light drawn with a single dot screen.',
-    available: true,
   },
   {
     id: 'image-palette',

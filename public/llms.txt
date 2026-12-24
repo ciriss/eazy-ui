@@ -14,7 +14,7 @@
 - Public component props intentionally omit className and style; compose external spacing and grids with Stack, Grid, Surface, Section, and Page.
 - Every interactive component supports pointer, touch (>= 24x24 CSS px hit targets), keyboard navigation, and reduced motion via useStudioReducedMotion().
 
-## Components (94)
+## Components (87)
 
 ### INPUT & REASONING
 
@@ -114,14 +114,7 @@
 - **EditReview** (`#section=components&item=edit-review&view=stage`) — Review suggested edits in context and accept, reject or undo each change. [export { EditReview } (src/components/EditReview.tsx)]
 - **BranchMap** (`#section=components&item=branch-map&view=stage`) — Explore alternate replies and trace the path back through a conversation. [export { BranchMap } (src/components/BranchMap.tsx)]
 - **ModelDuel** (`#section=components&item=model-duel&view=stage`) — Compare two answers side by side and reveal their sources after choosing. [export { ModelDuel } (src/components/ModelDuel.tsx)]
-- **AsciiWave** (`#section=components&item=ascii-wave&view=stage`) — Fine particles trace a wave as it curls and breaks. [export { AsciiWave } (src/components/AsciiWave.tsx)]
-- **AuroraVeil** (`#section=components&item=aurora-veil&view=stage`) — Overlapping blue folds that shift with a touch or pointer. [export { AuroraVeil } (src/components/AuroraVeil.tsx)]
-- **ContourField** (`#section=components&item=contour-field&view=stage`) — A landscape of shifting contours that rises under the pointer. [export { ContourField } (src/components/ContourField.tsx)]
-- **LensText** (`#section=components&item=lens-text&view=stage`) — Magnify a word through a moving glass lens. [export { LensText } (src/components/LensText.tsx)]
-- **DepthGallery** (`#section=components&item=depth-gallery&view=stage`) — Browse a curved stack of images with a swipe or the arrow keys. [export { DepthGallery } (src/components/DepthGallery.tsx)]
-- **FoilCard** (`#section=components&item=foil-card&view=stage`) — Flip a light-catching pass to read the details on the back. [export { FoilCard } (src/components/FoilCard.tsx)]
 - **FlipClock** (`#section=components&item=flip-clock&view=stage`) — A split-flap clock with separate leaves for each digit. [export { FlipClock } (src/components/FlipClock.tsx)]
-- **HalftoneSky** (`#section=components&item=halftone-sky&view=stage`) — Billows of light drawn with a single dot screen. [export { HalftoneSky } (src/components/HalftoneSky.tsx)]
 
 ### GENERAL
 

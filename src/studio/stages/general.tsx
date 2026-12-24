@@ -237,7 +237,7 @@ function CropStage({ preview, forcedState }: StageRendererProps) {
 
   return (
     <div className="panel w-full max-w-[376px] rounded-[var(--r-lg)] px-4 pt-4 pb-2">
-      <ImageCropper src={src} alt={file?.name ?? 'Triangular aperture in stacked blue glass'} onChange={setCrop} />
+      <ImageCropper src={src} alt={file?.name ?? 'Triangular aperture in stacked graphite plates'} onChange={setCrop} />
       {!preview && (
         <div className="flex items-center justify-between gap-1 border-t border-[var(--line)] pt-1">
           <input ref={picker} type="file" accept="image/*" hidden aria-label="Choose local image" disabled={blocked}

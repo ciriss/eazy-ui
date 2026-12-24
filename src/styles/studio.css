@@ -347,11 +347,8 @@
 }
 [data-artwork] .preview-host { inset: 0; container-type: size; }
 [data-artwork] .preview-content { transform: none; width: 100%; }
-[data-artwork] :is(.glyph-art, .halftone-sky) { border-radius: 0; }
+[data-artwork] .glyph-art { border-radius: 0; }
 .preview-field + div { padding-inline: 16px; }
-[data-artwork] .halftone-sky,
-:is([data-library-card="components/lens-text"], [data-library-card="components/aurora-veil"],
-   [data-library-card="components/ascii-wave"], [data-library-card="components/contour-field"]) .glyph-art { height: 100cqh; }
 [data-library-card="components/ascii-orb"] .preview-content { width: min(100cqh, 100%); }
 [data-library-card="components/particle-text"] .preview-host { inset: 0 6%; }
 [data-artwork] .preview-field:has(.ascii-image, .scene-media) { background: var(--bg-media); }
@@ -395,7 +392,7 @@
   .voice-editor select + span { display: none; }
 }
 
-.canvas-field:has(.depth-gallery, .foil-card, .flip-clock) { background-image: none; }
+.canvas-field:has(.flip-clock) { background-image: none; }
 
 [data-library-card="components/trend-chart"] .preview-field,
 [data-library-card="components/trend-chart"]:first-child + [data-library-card="components/usage-meter"] .preview-field {

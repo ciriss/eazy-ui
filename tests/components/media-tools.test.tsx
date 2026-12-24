@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AspectRatioPicker, CopyButton, FocalPoint, GradientEditor, HalftoneSky, ImagePalette, SketchPad } from '../../src';
+import { AspectRatioPicker, CopyButton, FocalPoint, GradientEditor, ImagePalette, SketchPad } from '../../src';
 import { extractColors } from '../../src/utils/palette';
 
 it('does not sample transparent pixels or manufacture missing colors', () => {
@@ -74,11 +74,4 @@ it('commits, cancels and undoes keyboard sketches', async () => {
   expect(change).toHaveBeenLastCalledWith(['M300 156l0.1 0L306 156']);
   await user.click(screen.getByLabelText('Undo stroke'));
   expect(change).toHaveBeenLastCalledWith([]);
-});
-
-it('keeps the sky decorative unless explicitly named', () => {
-  const { rerender } = render(<HalftoneSky />);
-  expect(screen.queryByRole('img')).toBeNull();
-  rerender(<HalftoneSky label="Clouds" paused />);
-  expect(screen.getByRole('img').dataset.still).toBe('true');
 });
