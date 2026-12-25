@@ -298,11 +298,11 @@ function ActionPhaseOverlays({
           }
           transition={{ duration: reducedMotion ? 0 : 0.16, ease: [0.23, 1, 0.32, 1] }}
           className={`pointer-events-none absolute inset-0 flex items-center justify-center ${
-            contentGapClass ? `${contentGapClass} px-2.5` : ''
+            contentGapClass ?? ''
           }`}
         >
           <DrawnCheckmark inverse={variant === 'primary'} />
-          {successText && <span className="truncate">{successText}</span>}
+          {successText && <span className="whitespace-nowrap">{successText}</span>}
         </motion.span>
       )}
 
@@ -313,13 +313,13 @@ function ActionPhaseOverlays({
           initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className={`pointer-events-none absolute inset-0 flex items-center justify-center gap-1.5 rounded-[inherit] bg-[var(--danger-surface)] ${
-            compactError ? 'px-1' : 'px-2.5'
+          className={`pointer-events-none absolute inset-0 flex items-center justify-center rounded-[inherit] bg-[var(--danger-surface)] ${
+            compactError ? 'gap-1.5 px-1' : contentGapClass ?? 'gap-1.5'
           } text-[var(--danger-surface-ink)]`}
         >
           <Warning size={14} weight="bold" aria-hidden="true" />
           {errorLabel ? (
-            <span className="truncate">{errorLabel}</span>
+            <span className="whitespace-nowrap">{errorLabel}</span>
           ) : compactError ? (
             <span className="sr-only">Action failed. Try again.</span>
           ) : null}
@@ -420,6 +420,17 @@ export const TactileButton = forwardRef<HTMLButtonElement, TactileButtonProps>(
               </kbd>
             )}
           </span>
+          {onAction && (
+            <span
+              aria-hidden="true"
+              className={`invisible col-start-1 row-start-1 inline-flex items-center ${contentGapClass}`}
+            >
+              <span className="inline-block h-3.5 w-3.5 shrink-0" />
+              {children !== undefined && children !== null && children !== '' && (
+                <span>{children}</span>
+              )}
+            </span>
+          )}
         </span>
 
         <ActionPhaseOverlays
