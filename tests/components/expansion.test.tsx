@@ -68,6 +68,7 @@ describe('expansion primitives', () => {
     render(<SuggestionRow label="Follow up" items={[{ id: 'short', label: 'Make it shorter' }]} onSelect={onSelect} />);
     await user.click(screen.getByRole('button', { name: 'Make it shorter' }));
     expect(onSelect).toHaveBeenCalledWith('short');
+    expect(screen.getByRole('button', { name: 'Make it shorter' }).getAttribute('aria-pressed')).toBe('true');
   });
 
   it('expands a citation to its snippet', async () => {

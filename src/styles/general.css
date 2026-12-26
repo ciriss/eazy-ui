@@ -275,6 +275,19 @@ html:has(.app-dialog[open]) { overflow: hidden; }
   color: var(--ink-on-accent);
   font-weight: 600;
 }
+.calendar-day[data-endpoint]::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink-on-accent) 72%, transparent) 0.52px,
+    transparent 0.88px
+  ) 0 0 / 3px 3px;
+  opacity: 0.48;
+}
 .calendar-day:is(:hover, [data-forced-state="hover"]):not(:disabled) {
   box-shadow: inset 0 0 0 1.5px currentColor;
 }

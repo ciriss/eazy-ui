@@ -82,7 +82,7 @@ export const EXPANSION_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'onSelect', type: '(id: string) => void', description: 'Receives the chosen chip id.' },
       { name: 'disabled', type: 'boolean', description: 'Block selection.' },
     ],
-    notes: 'Arrow keys move between chips. Home and End jump to the ends of the row.',
+    notes: 'Arrow keys move between chips. Home and End jump to the ends of the row. The chosen chip stays pressed.',
   },
   'citation-chip': {
     props: [
