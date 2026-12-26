@@ -5,10 +5,15 @@
 .suggestion-chip:is(:hover, [data-forced-state="hover"]):not(:disabled),
 .citation-chip:is(:hover, [data-forced-state="hover"]):not(:disabled),
 .attachment-chip:is(:hover, [data-forced-state="hover"]),
+.attachment-chip[data-forced-state="focus-visible"],
+.attachment-chip[data-forced-state="active"],
 .stepper-step:is(:hover, [data-forced-state="hover"]):not(:disabled),
 .heatmap-cell:is(:hover, [data-forced-state="hover"]),
 .spark-hit:is(:hover, [data-forced-state="hover"]),
+.spark-hit[data-forced-state="active"],
 .memory-note[data-state="hover"],
+.memory-note[data-forced-state="focus-visible"],
+.select-list [data-forced-state="hover"],
 .token-meter[data-state="hover"] {
   background: var(--bg-hover);
 }

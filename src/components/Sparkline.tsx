@@ -86,7 +86,7 @@ export function Sparkline({ label, values, labels, value, onChange, disabled }: 
         aria-valuetext={`${labels?.[index] ?? `Point ${index + 1}`}: ${current ?? 0}`}
         aria-disabled={off || loading || undefined}
         data-forced-state={forced === 'default' ? undefined : forced}
-        className="spark-hit focus-ring rounded-[var(--r-sm)] outline-none"
+        className={`spark-hit focus-ring rounded-[var(--r-sm)] outline-none ${forced === 'active' ? 'scale-[0.992] bg-[var(--bg-hover)]' : ''}`}
         onKeyDown={onKeyDown}
       >
         <svg className="spark-plot" viewBox="0 0 100 72" role="img" aria-hidden="true">

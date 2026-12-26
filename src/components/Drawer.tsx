@@ -46,7 +46,7 @@ export function Drawer({ title, trigger, children, open, onOpenChange, disabled 
         aria-haspopup="dialog"
         aria-controls={visible ? id : undefined}
         aria-expanded={visible}
-        className="btn focus-ring tactile-press pointer-coarse:min-h-11"
+        className="btn focus-ring tactile-press dialog-trigger pointer-coarse:min-h-11"
         data-state={forced}
         data-forced-state={forced}
         disabled={off || loading}
