@@ -14,13 +14,15 @@
 - Public component props intentionally omit className and style; compose external spacing and grids with Stack, Grid, Surface, Section, and Page.
 - Every interactive component supports pointer, touch (>= 24x24 CSS px hit targets), keyboard navigation, and reduced motion via useStudioReducedMotion().
 
-## Components (87)
+## Components (102)
 
 ### INPUT & REASONING
 
 - **PromptBox** (`#section=components&item=prompt-box&view=stage`) — Prompt composer with image attachments, style presets, and send button. [Studio module (src/components/PromptBox.tsx)]
 - **ThinkingTrace** (`#section=components&item=thinking-trace&view=stage`) — Collapsible progress card showing generation steps and elapsed time. [Studio module (src/components/ThinkingTrace.tsx)]
 - **ChatStream** (`#section=components&item=chat-stream&view=stage`) — Clean conversation thread with inline steps and image chips. [Studio module (src/components/ChatStream.tsx)]
+- **AttachmentTray** (`#section=components&item=attachment-tray&view=stage`) — Files attached to a prompt, with remove on each row. [export { AttachmentTray } (src/components/AttachmentTray.tsx)]
+- **VoiceMeter** (`#section=components&item=voice-meter&view=stage`) — A grain field that follows input level and capture state. [export { VoiceMeter } (src/components/VoiceMeter.tsx)]
 
 ### STAGE & MEDIA
 
@@ -32,6 +34,7 @@
 
 - **TraceSidebar** (`#section=components&item=trace-sidebar&view=stage`) — Component navigation sidebar with an active accent trace line. [Studio module (src/components/TraceSidebar.tsx)]
 - **CommandPalette** (`#section=components&item=command-palette&view=stage`) — Keyboard-first ⌘K search menu for components, views, and actions. [Studio module (src/components/CommandPalette.tsx)]
+- **Drawer** (`#section=components&item=drawer&view=stage`) — A side sheet with a title, content and focus return on close. [export { Drawer } (src/components/Drawer.tsx)]
 
 ### CONTROLS
 
@@ -42,6 +45,7 @@
 - **ActionPopover** (`#section=components&item=action-popover&view=stage`) — Anchored dropdown menu and confirmation dialog with keyboard navigation. [export { ActionPopover, ConfirmDialog } (src/components/ActionPopover.tsx)]
 - **UndoToast** (`#section=components&item=undo-toast&view=stage`) — Temporary undo notification that pauses its countdown on hover. [Studio module (src/components/UndoToast.tsx)]
 - **AspectRatioPicker** (`#section=components&item=aspect-ratio-picker&view=stage`) — Choose a frame by its proportions. [export { AspectRatioPicker } (src/components/AspectRatioPicker.tsx)]
+- **Stepper** (`#section=components&item=stepper&view=stage`) — Ordered steps with the current one marked and earlier ones checked. [export { Stepper } (src/components/Stepper.tsx)]
 
 ### CREATION STUDIO
 
@@ -76,6 +80,8 @@
 - **TagInput** (`#section=components&item=tag-input&view=stage`) — Several values in one field as chips: paste a list, duplicates flash, Backspace edits and arrows move. [export { TagInput } (src/components/TagInput.tsx)]
 - **Skeleton** (`#section=components&item=skeleton&view=stage`) — Sized placeholders with a quiet pulse and optional delay. [export { Skeleton } (src/components/Skeleton.tsx)]
 - **Spinner** (`#section=components&item=spinner&view=stage`) — A small turning ring of grains for work that runs now: discrete marks in the text color, any size, announced only when labeled. [export { Spinner } (src/components/Spinner.tsx)]
+- **SearchField** (`#section=components&item=search-field&view=stage`) — Search a list or library, then clear or submit the query. [export { SearchField } (src/components/SearchField.tsx)]
+- **TextArea** (`#section=components&item=text-area&view=stage`) — A labelled multi-line field that can submit on Enter. [export { TextArea } (src/components/TextArea.tsx)]
 
 ### AGENTS & RUNS
 
@@ -89,6 +95,7 @@
 - **ContextWindow** (`#section=components&item=context-window&view=stage`) — What fills the model context as a field of cells: hover a part to read it, remove files, then compact. [export { ContextWindow } (src/components/ContextWindow.tsx)]
 - **MessageActions** (`#section=components&item=message-actions&view=stage`) — Copy, version navigation, feedback and optional local read aloud. [export { MessageActions } (src/components/MessageActions.tsx)]
 - **ModelPicker** (`#section=components&item=model-picker&view=stage`) — A model menu for a chat: speed, quality and cost per model, extended thinking, first-token time and price. [Studio module (src/components/ModelPicker.tsx)]
+- **MemoryNote** (`#section=components&item=memory-note&view=stage`) — A retrieved memory with its source, pin and dismiss. [export { MemoryNote } (src/components/MemoryNote.tsx)]
 
 ### AI OUTPUT
 
@@ -96,6 +103,8 @@
 - **ThinkingLoader** (`#section=components&item=thinking-loader&view=stage`) — Pixel indicator and phase label that settle into a check when the response is ready. [Studio module (src/components/ThinkingLoader.tsx)]
 - **PromptLibrary** (`#section=components&item=prompt-library&view=stage`) — Saved prompt templates with variables: type into the sentence and watch the finished prompt assemble below. [Studio module (src/components/PromptLibrary.tsx)]
 - **SourceMap** (`#section=components&item=source-map&view=stage`) — Fields an agent pulled from a document, each with a line to the words it came from and a Not in input state. [Studio module (src/components/SourceMap.tsx)]
+- **SuggestionRow** (`#section=components&item=suggestion-row&view=stage`) — Follow-up prompts as a row of chips. [export { SuggestionRow } (src/components/SuggestionRow.tsx)]
+- **CitationChip** (`#section=components&item=citation-chip&view=stage`) — A numbered source that expands to the quoted passage. [export { CitationChip } (src/components/CitationChip.tsx)]
 
 ### DATA & STATUS
 
@@ -103,6 +112,10 @@
 - **TrendChart** (`#section=components&item=trend-chart&view=stage`) — Switch between line, area and bar charts. Hover or use the arrow keys to compare periods. [export { TrendChart } (src/components/TrendChart.tsx)]
 - **UsageMeter** (`#section=components&item=usage-meter&view=stage`) — Check plan usage by category, inspect daily credits and see when you’re close to a limit. [export { UsageMeter } (src/components/UsageMeter.tsx)]
 - **NotificationStack** (`#section=components&item=notification-stack&view=stage`) — Notice cards stacked behind each other; dismiss the front one to reveal the next. [Studio module (src/components/NotificationStack.tsx)]
+- **Heatmap** (`#section=components&item=heatmap&view=stage`) — A calendar of daily values as square cells, with a readout for the selected day. [export { Heatmap } (src/components/Heatmap.tsx)]
+- **Sparkline** (`#section=components&item=sparkline&view=stage`) — A compact series with a movable readout along the line. [export { Sparkline } (src/components/Sparkline.tsx)]
+- **TokenMeter** (`#section=components&item=token-meter&view=stage`) — A token budget as a field of cells plus a numeric readout. [export { TokenMeter } (src/components/TokenMeter.tsx)]
+- **EmptyState** (`#section=components&item=empty-state&view=stage`) — An empty or blocked surface with a title, optional detail and recovery action. [export { EmptyState } (src/components/EmptyState.tsx)]
 
 ### CREATIVE
 
@@ -135,6 +148,8 @@
 - **CodeBlock** (`#section=components&item=code-block&view=stage`) — Read and copy plain code with its original spacing and line breaks. [export { CodeBlock } (src/components/CodeBlock.tsx)]
 - **Rating** (`#section=components&item=rating&view=stage`) — Choose a score from one to five with a pointer or arrow keys. [export { Rating } (src/components/Rating.tsx)]
 - **CopyButton** (`#section=components&item=copy-button&view=stage`) — Copy plain text with confirmation or failure feedback. [export { CopyButton } (src/components/CopyButton.tsx)]
+- **DatePicker** (`#section=components&item=date-picker&view=stage`) — Pick one calendar day with the pointer or arrow keys. [export { DatePicker } (src/components/DatePicker.tsx)]
+- **SelectList** (`#section=components&item=select-list&view=stage`) — A keyboard list for choosing one row from a queue or set. [export { SelectList } (src/components/SelectList.tsx)]
 
 ## Screens (3)
 

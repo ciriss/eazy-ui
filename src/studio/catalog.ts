@@ -10,6 +10,7 @@ const COLLECTIONS = [
       'prompt-box', 'chat-stream', 'ai-answer',
       'message-actions', 'edit-review', 'model-duel',
       'prompt-library', 'model-picker', 'source-map',
+      'suggestion-row', 'citation-chip', 'attachment-tray',
     ],
   },
   {
@@ -18,6 +19,7 @@ const COLLECTIONS = [
       'agent-plan', 'approval-card', 'decision-card',
       'agent-tree', 'trace-waterfall', 'branch-map',
       'run-controls', 'thinking-trace', 'tool-call-card',
+      'memory-note', 'voice-meter',
     ],
   },
   {
@@ -25,6 +27,7 @@ const COLLECTIONS = [
     items: [
       'trend-chart', 'usage-meter',
       'stat-card', 'context-window', 'data-table',
+      'heatmap', 'sparkline', 'token-meter',
     ],
   },
   {
@@ -34,6 +37,7 @@ const COLLECTIONS = [
       'select-field', 'combobox', 'multi-select',
       'number-input', 'tag-input', 'switch-field',
       'file-dropzone', 'sketch-pad', 'selection-controls',
+      'search-field', 'text-area',
     ],
   },
   {
@@ -43,6 +47,7 @@ const COLLECTIONS = [
       'precision-slider', 'rating', 'tooltip',
       'segmented-control', 'action-popover',
       'aspect-ratio-picker', 'stage-capsule', 'pagination',
+      'stepper', 'date-picker',
     ],
   },
   {
@@ -51,6 +56,7 @@ const COLLECTIONS = [
       'trace-sidebar', 'file-tree', 'command-palette',
       'revision-stack', 'code-block', 'accordion',
       'split-pane', 'breadcrumbs',
+      'drawer', 'select-list',
     ],
   },
   {
@@ -60,6 +66,7 @@ const COLLECTIONS = [
       'skeleton', 'spinner', 'thinking-loader',
       'inline-alert', 'undo-toast', 'progress',
       'export-sheet', 'recovery-state', 'render-pipeline-bar',
+      'empty-state',
     ],
   },
   {

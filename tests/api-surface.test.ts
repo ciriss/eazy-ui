@@ -94,6 +94,19 @@ function apiSurfaceMetrics() {
     ['AspectRatioPicker', 6],
     ['SketchPad', 5],
     ['CopyButton', 3],
+    ['SearchField', 7],
+    ['DatePicker', 6],
+    ['Heatmap', 5],
+    ['Sparkline', 6],
+    ['SuggestionRow', 4],
+    ['CitationChip', 5],
+    ['AttachmentTray', 4],
+    ['VoiceMeter', 4],
+    ['Stepper', 6],
+    ['Drawer', 6],
+    ['MemoryNote', 7],
+    ['TokenMeter', 4],
+    ['SelectList', 5],
   ]);
   const additions = new Map<string, { exports: number; ownProps: number }>();
   const practical = { exports: 0, ownProps: 0 };

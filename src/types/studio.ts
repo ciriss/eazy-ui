@@ -113,7 +113,22 @@ export type PrimitiveId =
   | 'focal-point'
   | 'aspect-ratio-picker'
   | 'sketch-pad'
-  | 'copy-button';
+  | 'copy-button'
+  | 'search-field'
+  | 'text-area'
+  | 'date-picker'
+  | 'heatmap'
+  | 'sparkline'
+  | 'suggestion-row'
+  | 'citation-chip'
+  | 'attachment-tray'
+  | 'voice-meter'
+  | 'stepper'
+  | 'drawer'
+  | 'memory-note'
+  | 'token-meter'
+  | 'empty-state'
+  | 'select-list';
 
 export type PrimitiveCategory =
   | 'INPUT & REASONING'
@@ -188,7 +203,22 @@ export type NewPrimitiveId =
   | 'focal-point'
   | 'aspect-ratio-picker'
   | 'sketch-pad'
-  | 'copy-button';
+  | 'copy-button'
+  | 'search-field'
+  | 'text-area'
+  | 'date-picker'
+  | 'heatmap'
+  | 'sparkline'
+  | 'suggestion-row'
+  | 'citation-chip'
+  | 'attachment-tray'
+  | 'voice-meter'
+  | 'stepper'
+  | 'drawer'
+  | 'memory-note'
+  | 'token-meter'
+  | 'empty-state'
+  | 'select-list';
 
 
 /** Registry seed: the index is derived from registry order, never hand-written. */

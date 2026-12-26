@@ -44,6 +44,9 @@ const GeneralStage = lazy(async () => ({
 const MediaToolsStage = lazy(async () => ({
   default: (await import('./stages/media-tools')).MediaToolsStage,
 }));
+const ExpansionStage = lazy(async () => ({
+  default: (await import('./stages/expansion')).ExpansionStage,
+}));
 
 const EXPANSION_STAGES: { [K in NewPrimitiveId]?: LazyStageComponent } = {
   'approval-card': AgentsRunsStage,
@@ -101,6 +104,21 @@ const EXPANSION_STAGES: { [K in NewPrimitiveId]?: LazyStageComponent } = {
   'branch-map': CreativeStage,
   'model-duel': CreativeStage,
   'flip-clock': CreativeStage,
+  'search-field': ExpansionStage,
+  'text-area': ExpansionStage,
+  'date-picker': ExpansionStage,
+  heatmap: ExpansionStage,
+  sparkline: ExpansionStage,
+  'suggestion-row': ExpansionStage,
+  'citation-chip': ExpansionStage,
+  'attachment-tray': ExpansionStage,
+  'voice-meter': ExpansionStage,
+  stepper: ExpansionStage,
+  drawer: ExpansionStage,
+  'memory-note': ExpansionStage,
+  'token-meter': ExpansionStage,
+  'empty-state': ExpansionStage,
+  'select-list': ExpansionStage,
 };
 
 export interface PrimitiveStageProps {

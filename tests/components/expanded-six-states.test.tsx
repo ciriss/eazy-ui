@@ -62,6 +62,21 @@ import { PasswordField } from '../../src/components/PasswordField';
 import { Rating } from '../../src/components/Rating';
 import { SplitPane } from '../../src/components/SplitPane';
 import { TimeRange } from '../../src/components/TimeRange';
+import { SearchField } from '../../src/components/SearchField';
+import { TextArea } from '../../src/components/TextArea';
+import { DatePicker } from '../../src/components/DatePicker';
+import { Heatmap } from '../../src/components/Heatmap';
+import { Sparkline } from '../../src/components/Sparkline';
+import { SuggestionRow } from '../../src/components/SuggestionRow';
+import { CitationChip } from '../../src/components/CitationChip';
+import { AttachmentTray } from '../../src/components/AttachmentTray';
+import { VoiceMeter } from '../../src/components/VoiceMeter';
+import { Stepper } from '../../src/components/Stepper';
+import { Drawer } from '../../src/components/Drawer';
+import { MemoryNote } from '../../src/components/MemoryNote';
+import { TokenMeter } from '../../src/components/TokenMeter';
+import { EmptyState } from '../../src/components/EmptyState';
+import { SelectList } from '../../src/components/SelectList';
 
 const STATES: InteractiveState[] = [
   'default',
@@ -115,6 +130,19 @@ const INTERACTIVE_IDS = new Set<NewPrimitiveId>([
   'edit-review',
   'branch-map',
   'model-duel',
+  'search-field',
+  'text-area',
+  'date-picker',
+  'heatmap',
+  'sparkline',
+  'suggestion-row',
+  'citation-chip',
+  'attachment-tray',
+  'stepper',
+  'drawer',
+  'memory-note',
+  'empty-state',
+  'select-list',
 ]);
 
 interface Fixture {
@@ -223,6 +251,21 @@ const FIXTURES: Fixture[] = [
   { id: 'edit-review', element: <EditReview title="Draft" parts={[{ before: 'a', after: 'b' }]} /> },
   { id: 'branch-map', element: <BranchMap root={{ id: 'a', label: 'Start', text: 'Question' }} /> },
   { id: 'model-duel', element: <ModelDuel prompt="Which?" answers={[{ source: 'Brief', text: 'One' }, { source: 'Long', text: 'Two' }]} /> },
+  { id: 'search-field', element: <SearchField label="Find a run" defaultValue="key" onChange={() => {}} /> },
+  { id: 'text-area', element: <TextArea label="Notes" defaultValue="Keep both keys." /> },
+  { id: 'date-picker', element: <DatePicker defaultValue="2026-03-12" onChange={() => {}} /> },
+  { id: 'heatmap', element: <Heatmap label="Daily runs" cells={[{ date: '2026-03-12', value: 4 }]} value="2026-03-12" onChange={() => {}} /> },
+  { id: 'sparkline', element: <Sparkline label="Latency" values={[3, 5, 4]} value={2} onChange={() => {}} /> },
+  { id: 'suggestion-row', element: <SuggestionRow label="Follow up" items={[{ id: 'short', label: 'Make it shorter' }]} onSelect={() => {}} /> },
+  { id: 'citation-chip', element: <CitationChip index={1} title="Runbook" source="Docs" snippet="Keep both keys active." /> },
+  { id: 'attachment-tray', element: <AttachmentTray label="Attachments" items={[{ id: 'brief', name: 'brief.md' }]} onRemove={() => {}} /> },
+  { id: 'voice-meter', element: <VoiceMeter label="Input level" level={0.6} state="listening" /> },
+  { id: 'stepper', element: <Stepper label="Draft steps" steps={[{ id: 'brief', label: 'Read the brief' }]} value="brief" onChange={() => {}} /> },
+  { id: 'drawer', element: <Drawer title="Run details" trigger="Open details">Waiting</Drawer> },
+  { id: 'memory-note', element: <MemoryNote title="Short openings" body="Name the decision." source="Run notes" onPin={() => {}} onDismiss={() => {}} /> },
+  { id: 'token-meter', element: <TokenMeter label="Context budget" used={12} limit={32} /> },
+  { id: 'empty-state', element: <EmptyState title="No runs yet" action={<button type="button">New run</button>} /> },
+  { id: 'select-list', element: <SelectList label="Queue" items={[{ id: 'rotate', title: 'Rotate key' }]} value="rotate" onChange={() => {}} /> },
 ];
 
 function withState(element: ReactElement, forcedState: InteractiveState): ReactElement {
