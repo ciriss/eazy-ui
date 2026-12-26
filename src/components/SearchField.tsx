@@ -76,7 +76,7 @@ export function SearchField({
           disabled={off}
           readOnly={loading}
           autoComplete="off"
-          className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[length:var(--t-small)] text-[var(--ink-1)] outline-none placeholder:text-[var(--ink-4)] disabled:cursor-not-allowed"
+          className="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[length:var(--t-small)] text-[var(--ink-1)] outline-none placeholder:text-[var(--ink-4)] disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden"
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onChange={event => update(event.target.value)}

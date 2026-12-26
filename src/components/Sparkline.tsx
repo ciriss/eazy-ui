@@ -89,25 +89,26 @@ export function Sparkline({ label, values, labels, value, onChange, disabled }: 
         className={`spark-hit focus-ring rounded-[var(--r-sm)] outline-none ${forced === 'active' ? 'scale-[0.992] bg-[var(--bg-hover)]' : ''}`}
         onKeyDown={onKeyDown}
       >
-        <svg className="spark-plot" viewBox="0 0 100 72" role="img" aria-hidden="true">
-          <path className="spark-line" d={pathOf(values)} />
-          {values.map((_, pointIndex) => {
-            const point = pointOf(values, pointIndex);
-            return (
-              <circle
-                key={pointIndex}
-                className="spark-dot"
-                data-active={pointIndex === index || undefined}
-                data-reveal={reduced || loading ? undefined : true}
-                cx={point.x}
-                cy={point.y}
-                r={pointIndex === index ? 2.6 : 1.7}
-                style={{ animationDelay: reduced ? undefined : `${pointIndex * 28}ms` }}
-                onClick={() => choose(pointIndex)}
-              />
-            );
-          })}
+        <svg className="spark-plot" viewBox="0 0 100 72" preserveAspectRatio="none" role="img" aria-hidden="true">
+          <path className="spark-line" d={pathOf(values)} vectorEffect="non-scaling-stroke" />
         </svg>
+        {values.map((_, pointIndex) => {
+          const point = pointOf(values, pointIndex);
+          return (
+            <span
+              key={pointIndex}
+              className="spark-dot"
+              data-active={pointIndex === index || undefined}
+              data-reveal={reduced || loading ? undefined : true}
+              style={{
+                left: `${point.x}%`,
+                top: `${(point.y / 72) * 100}%`,
+                animationDelay: reduced ? undefined : `${pointIndex * 28}ms`,
+              }}
+              onClick={() => choose(pointIndex)}
+            />
+          );
+        })}
       </div>
     </section>
   );
