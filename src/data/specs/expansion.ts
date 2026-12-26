@@ -62,7 +62,7 @@ export const EXPANSION_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'onChange', type: '(date: string) => void', description: 'Receives the selected date.' },
       { name: 'disabled', type: 'boolean', description: 'Block selection.' },
     ],
-    notes: 'Intensity uses four steps against the highest value. Empty days stay on the track color. Reduced motion skips the settle animation.',
+    notes: 'Intensity uses four steps against the highest value. Empty days stay on the track color. Cells stay at least 24px; extra weeks scroll inside the board. Reduced motion skips the settle animation.',
   },
   sparkline: {
     props: [

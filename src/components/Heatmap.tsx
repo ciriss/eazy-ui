@@ -72,39 +72,41 @@ export function Heatmap({ label, cells, value, onChange, disabled }: HeatmapProp
           </output>
         )}
       </div>
-      <div className="flex gap-2">
-        <div className="flex flex-col justify-between py-0.5 text-[length:var(--t-micro)] text-[var(--ink-4)]" aria-hidden="true">
+      <div className="flex min-w-0 gap-2">
+        <div className="heatmap-weekdays text-[length:var(--t-micro)] text-[var(--ink-4)]" aria-hidden="true">
           {WEEKDAYS.map(day => <span key={day}>{day}</span>)}
         </div>
-        <div
-          role="grid"
-          aria-label={label}
-          className="heatmap-board min-w-0 flex-1"
-          style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gridAutoFlow: 'column', gridTemplateRows: 'repeat(7, minmax(10px, 1fr))' }}
-        >
-          {board.map((cell, cellIndex) => {
-            const level = levelOf(cell.value, max);
-            const current = cell.date === selected;
-            return (
-              <button
-                key={cell.date}
-                type="button"
-                role="gridcell"
-                aria-label={`${longDate.format(Date.parse(cell.date))}, ${cell.value}`}
-                aria-selected={current}
-                disabled={off || loading}
-                data-level={level}
-                data-active={current || undefined}
-                data-reveal={reduced || loading ? undefined : true}
-                data-forced-state={current ? forced : undefined}
-                className="heatmap-cell focus-ring aspect-square min-h-2.5 w-full"
-                style={{ animationDelay: reduced ? undefined : `${(cellIndex % 7) * 18 + Math.floor(cellIndex / 7) * 12}ms` }}
-                tabIndex={current ? 0 : -1}
-                onClick={() => choose(cell.date)}
-                onKeyDown={onKeyDown}
-              />
-            );
-          })}
+        <div className="heatmap-scroll min-w-0 flex-1">
+          <div
+            role="grid"
+            aria-label={label}
+            className="heatmap-board"
+            style={{ gridTemplateColumns: `repeat(${columns}, minmax(24px, 1fr))`, gridAutoFlow: 'column', gridTemplateRows: 'repeat(7, minmax(24px, 1fr))' }}
+          >
+            {board.map((cell, cellIndex) => {
+              const level = levelOf(cell.value, max);
+              const current = cell.date === selected;
+              return (
+                <button
+                  key={cell.date}
+                  type="button"
+                  role="gridcell"
+                  aria-label={`${longDate.format(Date.parse(cell.date))}, ${cell.value}`}
+                  aria-selected={current}
+                  disabled={off || loading}
+                  data-level={level}
+                  data-active={current || undefined}
+                  data-reveal={reduced || loading ? undefined : true}
+                  data-forced-state={current ? forced : undefined}
+                  className="heatmap-cell focus-ring aspect-square w-full"
+                  style={{ animationDelay: reduced ? undefined : `${(cellIndex % 7) * 18 + Math.floor(cellIndex / 7) * 12}ms` }}
+                  tabIndex={current ? 0 : -1}
+                  onClick={() => choose(cell.date)}
+                  onKeyDown={onKeyDown}
+                />
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
