@@ -10,7 +10,7 @@
 
 `eazy-ui` 以可直接在线部署预览的交互式组件 Studio 形态分发，同时提供结构清晰的 React 19 + TypeScript 组件源码：
 
-- **87 个组件（11 个功能分类）**：涵盖人机协同与 Agent 工作流（`ApprovalCard`、`AgentPlan`、`ToolCallCard`、`TraceWaterfall`、`ContextWindow`、`AiAnswer`、`ModelDuel`、`EditReview`、`BranchMap` 等）、数据与用量可视化（`TrendChart`、`StatCard`、`UsageMeter`、`DataTable`）、通用应用控件与创作工具（`Combobox`、`MultiSelect`、`DateRangePicker`、`TimeRange`、`Dialog`、`SplitPane`、`FileTree`、`CodeBlock`、`ImageCropper`、`ImagePalette`、`GradientEditor`、`FocalPoint`、`AspectRatioPicker`、`SketchPad`）以及粒子与画布视觉控件（`AsciiOrb`、`AsciiImage`、`ParticleText`、`FlipClock`）。
+- **102 个组件（11 个功能分类）**：涵盖人机协同与 Agent 工作流（`ApprovalCard`、`AgentPlan`、`ToolCallCard`、`TraceWaterfall`、`ContextWindow`、`AiAnswer`、`ModelDuel`、`EditReview`、`BranchMap`、`MemoryNote` 等）、数据与用量可视化（`TrendChart`、`StatCard`、`UsageMeter`、`DataTable`、`Heatmap`、`Sparkline`、`TokenMeter`）、通用应用控件与创作工具（`Combobox`、`MultiSelect`、`DateRangePicker`、`DatePicker`、`TimeRange`、`Dialog`、`Drawer`、`SplitPane`、`FileTree`、`CodeBlock`、`ImageCropper`、`SearchField`、`TextArea`、`SelectList`、`ImagePalette`、`GradientEditor`、`FocalPoint`、`AspectRatioPicker`、`SketchPad`）以及粒子与画布视觉控件（`AsciiOrb`、`AsciiImage`、`ParticleText`、`FlipClock`、`VoiceMeter`）。
 - **3 个完整页面（Screens）**：`Agent Run`、`Approval Inbox`、`Usage Dashboard`。
 - **3 个组合区块（Blocks）**：`KPI Board`、`Agent Overview`、`Mission Timeline`。
 - **6 幅矢量插图（Illustrations）** 与 **6 组动效展板（Motion Plates）**，统一遵循双主题色板与减少动态效果（Reduced Motion）降级规则。
@@ -61,7 +61,7 @@ pnpm run deploy
 
 每个条目在 Studio 的 **Spec** / **Notes** 页顶部均标注了精确的仓库文件路径及公开导出状态：
 
-- **公开源码入口（[src/index.ts](src/index.ts)）**：统一导出 `ThemeProvider`、`useTheme`、布局原语（`Page`、`Section`、`Stack`、`Grid`、`Surface`、`Heading`、`Text`、`KeyValue`）以及 71 个独立组件模块与完整 TypeScript 类型。
+- **公开源码入口（[src/index.ts](src/index.ts)）**：统一导出 `ThemeProvider`、`useTheme`、布局原语（`Page`、`Section`、`Stack`、`Grid`、`Surface`、`Heading`、`Text`、`KeyValue`）以及 83 个独立组件模块与完整 TypeScript 类型。
 - **Studio 组合模块与场景参考**：Studio 专属展示模块（见 [scripts/checks/context.mjs](scripts/checks/context.mjs) 中的 `INTERNAL_COMPONENT_MODULES`）及整屏/区块代码位于 `src/components/`、`src/screens/`、`src/blocks/`、`src/illustrations/` 与 `src/motion/`，可按需复制到业务工程中裁剪适配。
 - **样式变量与排版边界**：所有组件基于 [src/styles/tokens.css](src/styles/tokens.css)（`:root` 深色与 `[data-theme="light"]` 浅色）及 [src/index.css](src/index.css) 中的共享表面类配合 Tailwind CSS v4 构建。公开组件的自定义 Props 不暴露 `className` 与 `style`（由 [tests/api-surface.test.ts](tests/api-surface.test.ts) 强制约束），外部间距与容器布局通过 `Stack`、`Grid`、`Surface`、`Section`、`Page` 组合控制。
 

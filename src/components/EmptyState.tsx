@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { useForcedState } from '../context/ForcedStateContext';
+import { PixelRing } from './Spinner';
 
 export interface EmptyStateProps {
   title: string;
@@ -21,12 +23,26 @@ const TONE_BORDER_CLASS = {
 } as const;
 
 export function EmptyState({ title, description, icon, action, tone = 'neutral' }: EmptyStateProps) {
+  const forced = useForcedState();
+  const loading = forced === 'loading';
+  const off = forced === 'disabled';
+
   return (
     <div
       role={tone === 'neutral' ? 'status' : 'alert'}
-      className={`lattice-wash machined-sheen relative flex min-w-0 flex-col items-center gap-2 overflow-hidden rounded-[var(--r-lg)] border bg-[var(--bg-panel)] px-6 py-10 text-center shadow-[var(--rim-full),var(--shadow-1)] ${TONE_BORDER_CLASS[tone]}`}
+      data-state={forced}
+      data-forced-state={forced === 'default' ? undefined : forced}
+      aria-busy={loading || undefined}
+      aria-disabled={off || undefined}
+      className={`lattice-wash machined-sheen relative flex min-w-0 flex-col items-center gap-2 overflow-hidden rounded-[var(--r-lg)] border bg-[var(--bg-panel)] px-6 py-10 text-center shadow-[var(--rim-full),var(--shadow-1)] ${TONE_BORDER_CLASS[tone]} ${
+        forced === 'hover' ? 'bg-[var(--bg-hover)]' : ''
+      } ${forced === 'active' ? 'scale-[0.992]' : ''} ${off ? 'opacity-45' : ''}`}
     >
-      {icon ? (
+      {loading ? (
+        <span className="relative z-[1] mb-2 grid size-11 place-items-center">
+          <PixelRing size={18} />
+        </span>
+      ) : icon ? (
         <span
           aria-hidden="true"
           className={`relative z-[1] mb-2 grid size-11 place-items-center rounded-[var(--r-md)] bg-[color-mix(in_srgb,currentColor_10%,transparent)] shadow-[var(--rim-sunken)] ${TONE_ICON_CLASS[tone]}`}
@@ -38,7 +54,7 @@ export function EmptyState({ title, description, icon, action, tone = 'neutral' 
       {description ? (
         <p className="relative z-[1] m-0 max-w-[40ch] text-[length:var(--t-small)] leading-5 text-[var(--ink-3)]">{description}</p>
       ) : null}
-      {action ? <div className="relative z-[1] mt-2">{action}</div> : null}
+      {action && !loading && !off ? <div className="relative z-[1] mt-2">{action}</div> : null}
     </div>
   );
 }

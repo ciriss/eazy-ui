@@ -44,7 +44,7 @@ export function TextArea({
   const describedBy = (error ? errorId : description ? descriptionId : null) ?? undefined;
 
   return (
-    <div data-state={forcedState} className={`w-full ${isDisabled ? 'opacity-45' : ''}`}>
+    <div data-state={forcedState} aria-busy={isLoading || undefined} aria-disabled={isDisabled || undefined} className={`w-full ${isDisabled ? 'opacity-45' : ''}`}>
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <label
           htmlFor={id}
@@ -67,6 +67,7 @@ export function TextArea({
           rows={rows}
           disabled={isDisabled}
           readOnly={isLoading}
+          aria-busy={isLoading || undefined}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className="block w-full resize-y border-0 bg-transparent p-0 text-[length:var(--t-small)] leading-relaxed text-[var(--ink-1)] outline-none transition-[color,opacity] duration-200 placeholder:text-[var(--ink-4)] disabled:cursor-not-allowed"

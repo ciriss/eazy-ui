@@ -10,6 +10,7 @@
 @import "./styles/atmosphere.css";
 @import "./styles/general.css";
 @import "./styles/tools.css";
+@import "./styles/expansion.css";
 
 @font-face {
   font-family: "Inter";

@@ -1,0 +1,199 @@
+/* Shared surfaces for the practical expansion. Grain and lattice stay on
+   the same 3–8px pitch as the rest of the library. */
+
+.search-field .field-well[data-forced-state="hover"],
+.suggestion-chip:is(:hover, [data-forced-state="hover"]):not(:disabled),
+.citation-chip:is(:hover, [data-forced-state="hover"]):not(:disabled),
+.attachment-chip:is(:hover, [data-forced-state="hover"]),
+.attachment-chip[data-forced-state="focus-visible"],
+.attachment-chip[data-forced-state="active"],
+.stepper-step:is(:hover, [data-forced-state="hover"]):not(:disabled),
+.heatmap-cell:is(:hover, [data-forced-state="hover"]),
+.spark-hit:is(:hover, [data-forced-state="hover"]),
+.spark-hit[data-forced-state="active"],
+.memory-note[data-state="hover"],
+.memory-note[data-forced-state="focus-visible"],
+.select-list [data-forced-state="hover"],
+.token-meter[data-state="hover"] {
+  background: var(--bg-hover);
+}
+
+.suggestion-chip,
+.citation-chip,
+.attachment-chip,
+.stepper-step {
+  position: relative;
+  min-height: 36px;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  background: var(--bg-raised);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.suggestion-chip[aria-pressed="true"],
+.citation-chip[aria-expanded="true"],
+.stepper-step[aria-current="step"] {
+  color: var(--ink-on-accent);
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.suggestion-chip[aria-pressed="true"]::after,
+.citation-chip[aria-expanded="true"]::after,
+.stepper-step[aria-current="step"]::after,
+.heatmap-cell[data-level]:not([data-level="0"])::after,
+.token-cell[data-filled]::after,
+.voice-grain[data-lit]::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink-on-accent) 72%, transparent) 0.52px,
+    transparent 0.88px
+  ) 0 0 / 3px 3px;
+  opacity: 0.48;
+}
+
+.heatmap-weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, minmax(24px, 1fr));
+  gap: 3px;
+  align-items: center;
+}
+
+.heatmap-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-block: 2px;
+}
+
+.heatmap-cell,
+.token-cell,
+.voice-grain {
+  position: relative;
+  display: block;
+  border-radius: 1.5px;
+  background: var(--bg-track);
+}
+
+.heatmap-cell {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.heatmap-cell[data-level="1"] { background: color-mix(in srgb, var(--accent) 28%, var(--bg-track)); }
+.heatmap-cell[data-level="2"] { background: color-mix(in srgb, var(--accent) 48%, var(--bg-track)); }
+.heatmap-cell[data-level="3"] { background: color-mix(in srgb, var(--accent) 70%, var(--bg-track)); }
+.heatmap-cell[data-level="4"] { background: var(--accent); }
+.heatmap-cell[data-active] {
+  box-shadow: inset 0 0 0 1.5px var(--ink-1);
+}
+
+.token-cell[data-filled] { background: var(--accent); }
+.voice-grain[data-lit] { background: var(--accent); }
+
+.heatmap-board,
+.token-field,
+.voice-field {
+  display: grid;
+  gap: 3px;
+}
+
+.spark-hit {
+  position: relative;
+  overflow: visible;
+}
+
+.spark-plot {
+  display: block;
+  width: 100%;
+  height: 72px;
+  overflow: visible;
+}
+
+.spark-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.spark-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.spark-dot[data-active] {
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  background: var(--accent);
+}
+
+.drawer-sheet {
+  margin: 0 0 0 auto;
+  height: 100%;
+  max-height: 100%;
+  width: min(420px, 100%);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.drawer-sheet::backdrop {
+  background: color-mix(in srgb, var(--bg-shell) 62%, transparent);
+}
+
+.drawer-panel {
+  height: 100%;
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+}
+
+.date-pick {
+  max-width: 364px;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .suggestion-chip,
+  .citation-chip,
+  .attachment-chip,
+  .stepper-step,
+  .search-field .field-well {
+    min-height: 44px;
+  }
+  .date-pick { padding-inline: 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heatmap-cell[data-reveal],
+  .token-cell[data-reveal],
+  .voice-grain[data-reveal],
+  .spark-dot[data-reveal] {
+    animation: expansion-settle 420ms var(--ease-out) both;
+  }
+}
+
+@keyframes expansion-settle {
+  from { opacity: 0.18; }
+  to { opacity: 1; }
+}
+
+[data-reduced-motion="true"] .heatmap-cell[data-reveal],
+[data-reduced-motion="true"] .token-cell[data-reveal],
+[data-reduced-motion="true"] .voice-grain[data-reveal],
+[data-reduced-motion="true"] .spark-dot[data-reveal] {
+  animation: none;
+}

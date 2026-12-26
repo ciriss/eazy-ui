@@ -21,6 +21,7 @@ import { ESSENTIALS_EXTRA_SPECS } from './specs/essentials-extra';
 import { CREATIVE_SPECS } from './specs/creative';
 import { MEDIA_TOOLS_SPECS } from './specs/media-tools';
 import { GENERAL_SPECS } from './specs/general';
+import { EXPANSION_SPECS } from './specs/expansion';
 
 export const CATEGORY_LABELS: Record<PrimitiveCategory, string> = {
   'INPUT & REASONING': 'Input',
@@ -826,6 +827,7 @@ const NEW_SPECS: Record<NewPrimitiveId, PrimitiveSpec> = {
   ...MEDIA_TOOLS_SPECS,
   ...GENERAL_SPECS,
   ...CREATIVE_SPECS,
+  ...EXPANSION_SPECS,
 };
 
 export const PRIMITIVE_SPECS: Record<PrimitiveId, PrimitiveSpec> = {

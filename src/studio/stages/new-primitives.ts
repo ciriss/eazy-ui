@@ -8,6 +8,7 @@ import { CREATIVE_STAGES } from './creative';
 import { MEDIA_TOOLS_STAGES } from './media-tools';
 import { GENERAL_STAGES } from './general';
 import { ESSENTIALS_EXTRA_STAGES } from './essentials-extra';
+import { EXPANSION_STAGE_MAP } from './expansion';
 
 /**
  * Exhaustive central stage map for the expanded primitives. Each group module
@@ -23,4 +24,5 @@ export const NEW_STAGES: Record<NewPrimitiveId, StageRenderer> = {
   ...MEDIA_TOOLS_STAGES,
   ...GENERAL_STAGES,
   ...CREATIVE_STAGES,
+  ...EXPANSION_STAGE_MAP,
 };

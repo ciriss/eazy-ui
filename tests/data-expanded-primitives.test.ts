@@ -16,6 +16,7 @@ import { ESSENTIALS_EXTRA_SPECS } from '../src/data/specs/essentials-extra';
 import { CREATIVE_SPECS } from '../src/data/specs/creative';
 import { MEDIA_TOOLS_SPECS } from '../src/data/specs/media-tools';
 import { GENERAL_SPECS } from '../src/data/specs/general';
+import { EXPANSION_SPECS } from '../src/data/specs/expansion';
 import { NEW_STAGES } from '../src/studio/stages/new-primitives';
 import type { NewPrimitiveId, PrimitiveSpec } from '../src/types/studio';
 
@@ -75,6 +76,21 @@ const NEW_PRIMITIVE_IDS: NewPrimitiveId[] = [
   'aspect-ratio-picker',
   'sketch-pad',
   'copy-button',
+  'search-field',
+  'text-area',
+  'date-picker',
+  'heatmap',
+  'sparkline',
+  'suggestion-row',
+  'citation-chip',
+  'attachment-tray',
+  'voice-meter',
+  'stepper',
+  'drawer',
+  'memory-note',
+  'token-meter',
+  'empty-state',
+  'select-list',
 ];
 
 const SPEC_FRAGMENTS: Array<Record<string, PrimitiveSpec>> = [
@@ -86,6 +102,7 @@ const SPEC_FRAGMENTS: Array<Record<string, PrimitiveSpec>> = [
   MEDIA_TOOLS_SPECS,
   GENERAL_SPECS,
   CREATIVE_SPECS,
+  EXPANSION_SPECS,
 ];
 
 const NEW_PRIMITIVE_ID_SET = new Set<string>(NEW_PRIMITIVE_IDS);
