@@ -175,8 +175,8 @@
 }
 
 @keyframes expansion-settle {
-  from { opacity: 0.18; transform: scale(0.72); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0.18; }
+  to { opacity: 1; }
 }
 
 [data-reduced-motion="true"] .heatmap-cell[data-reveal],
