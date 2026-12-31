@@ -77,7 +77,14 @@ export function AttachmentTray({ label, items, onRemove, onAdd, onRetry, disable
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[length:var(--t-small)] text-[var(--ink-1)]">{item.name}</span>
                   {uploading ? (
-                    <span className="attachment-progress" aria-hidden="true">
+                    <span
+                      className="attachment-progress"
+                      role="progressbar"
+                      aria-label={`Uploading ${item.name}`}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={Math.round(progress * 100)}
+                    >
                       <span style={{ width: `${Math.round(progress * 100)}%` }} />
                     </span>
                   ) : null}
@@ -91,7 +98,7 @@ export function AttachmentTray({ label, items, onRemove, onAdd, onRetry, disable
                     type="button"
                     aria-label={`Retry ${item.name}`}
                     disabled={off || loading}
-                    className="btn-quiet focus-ring size-7 shrink-0 px-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
+                    className="btn-quiet focus-ring tactile-press size-7 shrink-0 px-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
                     onClick={() => onRetry(item.id)}
                   >
                     <ArrowClockwise size={12} weight="bold" aria-hidden="true" />

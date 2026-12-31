@@ -110,6 +110,27 @@ describe('expansion primitives', () => {
     expect(onRemove).toHaveBeenCalledWith('brief');
   });
 
+  it('exposes upload progress and retries a failed file', async () => {
+    const user = userEvent.setup();
+    const onRetry = vi.fn();
+    render(
+      <AttachmentTray
+        label="Attachments"
+        items={[
+          { id: 'cover', name: 'cover.png', status: 'uploading', progress: 0.42 },
+          { id: 'brief', name: 'brief.md', status: 'error' },
+        ]}
+        onRetry={onRetry}
+      />,
+    );
+    const bar = screen.getByRole('progressbar', { name: 'Uploading cover.png' });
+    expect(bar.getAttribute('aria-valuemin')).toBe('0');
+    expect(bar.getAttribute('aria-valuemax')).toBe('100');
+    expect(bar.getAttribute('aria-valuenow')).toBe('42');
+    await user.click(screen.getByRole('button', { name: 'Retry brief.md' }));
+    expect(onRetry).toHaveBeenCalledWith('brief');
+  });
+
   it('chooses a later step', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();

@@ -2,12 +2,12 @@
    the same 3–8px pitch as the rest of the library. */
 
 .search-field .field-well[data-forced-state="hover"],
-.suggestion-chip:is(:hover, [data-forced-state="hover"]):not(:disabled),
-.citation-chip:is(:hover, [data-forced-state="hover"]):not(:disabled),
+.suggestion-chip:is(:hover, [data-forced-state="hover"]):not(:disabled):not([aria-pressed="true"]),
+.citation-chip:is(:hover, [data-forced-state="hover"]):not(:disabled):not([aria-expanded="true"]),
 .attachment-chip:is(:hover, [data-forced-state="hover"]),
 .attachment-chip[data-forced-state="focus-visible"],
 .attachment-chip[data-forced-state="active"],
-.stepper-step:is(:hover, [data-forced-state="hover"]):not(:disabled),
+.stepper-step:is(:hover, [data-forced-state="hover"]):not(:disabled):not([aria-current="step"]),
 .heatmap-cell:is(:hover, [data-forced-state="hover"]),
 .spark-hit:is(:hover, [data-forced-state="hover"]),
 .spark-hit[data-forced-state="active"],
@@ -43,6 +43,13 @@
   color: var(--ink-1);
   background: var(--accent-tint);
   box-shadow: inset 0 0 0 1px var(--accent-glow), var(--rim-full);
+}
+
+.suggestion-chip[aria-pressed="true"]:is(:hover, [data-forced-state="hover"]):not(:disabled),
+.citation-chip[aria-expanded="true"]:is(:hover, [data-forced-state="hover"]):not(:disabled),
+.stepper-step[aria-current="step"]:is(:hover, [data-forced-state="hover"]):not(:disabled) {
+  background: var(--accent-tint);
+  box-shadow: inset 0 0 0 1px var(--accent), var(--rim-full);
 }
 
 .suggestion-chip[aria-pressed="true"]::before,
