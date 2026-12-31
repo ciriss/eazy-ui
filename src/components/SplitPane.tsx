@@ -42,7 +42,7 @@ export function SplitPane({ label, first, second, value, defaultValue = 50, onCh
   }
 
   return (
-    <div className="control-group split-pane" data-state={state} aria-busy={loading || undefined}
+    <div className={`control-group split-pane ${off ? 'opacity-45' : ''}`} data-state={state} aria-busy={loading || undefined}
       aria-disabled={off || undefined} style={{ gridTemplateColumns: `${percent}% minmax(0, 1fr)` }}>
       <div className="min-w-0 overflow-auto" id={id}>{first}</div>
       <div role="separator" aria-controls={id} aria-label={label} aria-orientation="vertical"

@@ -807,7 +807,7 @@ const BASE_SPECS: Record<Exclude<PrimitiveId, NewPrimitiveId>, PrimitiveSpec> = 
       { name: 'onChange', type: '(page: number) => void', description: 'Receives a clamped valid page number.' },
       { name: 'ariaLabel', type: 'string', default: "'Pagination'", description: 'Accessible navigation label.' },
     ],
-    notes: 'The range collapses to first, last, and adjacent pages with ellipsis. getPaginationItems is exported for testing and custom layouts.',
+    notes: 'The range collapses to first, last, and adjacent pages with ellipsis. Previous and next use the shared press treatment. getPaginationItems is exported for testing and custom layouts.',
   },
   'inline-alert': {
     props: [
@@ -816,7 +816,7 @@ const BASE_SPECS: Record<Exclude<PrimitiveId, NewPrimitiveId>, PrimitiveSpec> = 
       { name: 'actionLabel / onAction', type: 'string / () => void', description: 'Optional inline remedy.' },
       { name: 'onDismiss', type: '() => void', description: 'Adds an accessible dismiss control.' },
     ],
-    notes: 'Color is reserved for semantic status only. Warning and danger use role=alert; info and success use role=status.',
+    notes: 'Color is reserved for semantic status only. Warning and danger use role=alert; info and success use role=status. Status icons use the regular Phosphor weight.',
   },
   progress: {
     props: [

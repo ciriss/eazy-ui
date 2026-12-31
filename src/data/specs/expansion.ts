@@ -28,7 +28,7 @@ export const EXPANSION_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'onSubmit', type: '(value: string) => void', description: 'Receives the query when the form submits.' },
       { name: 'disabled', type: 'boolean', description: 'Block editing and clearing.' },
     ],
-    notes: 'Escape clears a non-empty query. Enter submits. The clear button returns focus to the field.',
+    notes: 'Escape clears a non-empty query. Enter submits. IME composition does not clear or submit. The clear button returns focus to the field.',
   },
   'text-area': {
     props: [
@@ -39,9 +39,11 @@ export const EXPANSION_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'onChange', type: '(value: string) => void', description: 'Receives each edit.' },
       { name: 'onSubmit', type: '() => void', description: 'Enter submits. Shift+Enter inserts a newline.' },
       { name: 'rows', type: 'number', default: '3', description: 'Visible height in text rows.' },
+      { name: 'maxLength', type: 'number', description: 'Caps input length and shows a live character count.' },
+      { name: 'autoResize', type: 'boolean', default: 'false', description: 'Grows the well with the content instead of a fixed row count.' },
       { name: 'disabled', type: 'boolean', description: 'Block editing.' },
     ],
-    notes: 'IME composition is left alone. Enter submits only when onSubmit is provided.',
+    notes: 'IME composition is left alone. Enter submits only when onSubmit is provided. A maxLength value shows the current count beside the label.',
   },
   'date-picker': {
     props: [

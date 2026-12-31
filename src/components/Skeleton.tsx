@@ -69,7 +69,7 @@ export function Skeleton({
         : TONE_BACKGROUND[tone],
     transform: isActive ? 'scale(0.99)' : undefined,
     transition:
-      'background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out), transform 160ms var(--ease-out)',
+      'background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out)',
     ...(isFocus
       ? {
           outline: '1.5px solid var(--focus-ring)',
@@ -79,7 +79,7 @@ export function Skeleton({
       : null),
   };
 
-  const shapeClass = `block shrink-0 ${isDisabled ? '' : 'skeleton-sweep'}`;
+  const shapeClass = `block shrink-0 ${isDisabled ? 'opacity-45' : 'skeleton-sweep'}`;
   const stateProps = {
     'data-state': forcedState,
     'data-forced-state': forcedState === 'default' ? undefined : forcedState,
@@ -101,7 +101,7 @@ export function Skeleton({
   return (
     <span
       {...stateProps}
-      className={`flex w-full items-center ${isDisabled ? 'opacity-50' : ''}`}
+      className="flex w-full items-center"
       style={{ height: line === true ? '1lh' : length(line as number | string, '1lh') }}
     >
       <span className={shapeClass} style={shapeStyle} />
@@ -163,7 +163,7 @@ export function SkeletonLoading({
       aria-label={label}
       aria-busy={isLoading && !isDisabled ? true : undefined}
       aria-disabled={isDisabled || undefined}
-      className={`focus-ring transition-[opacity,transform] duration-[200ms] ease-[var(--ease-out)] ${
+      className={`focus-ring transition-[opacity,transform] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
         visible || isDisabled ? 'opacity-100' : 'opacity-0'
       } ${isDisabled ? 'pointer-events-none opacity-45' : ''} ${
         isActive ? 'scale-[0.995]' : ''

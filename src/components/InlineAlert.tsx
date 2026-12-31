@@ -102,15 +102,15 @@ export function InlineAlert({
           setFocusPaused(false);
         }
       }}
-      className={`relative w-full overflow-hidden rounded-[var(--r-md)] bg-[var(--bg-panel)] px-4 py-3.5 transition-[background-color,box-shadow,transform] duration-200 ease-out ${
+      className={`relative w-full overflow-hidden rounded-[var(--r-md)] bg-[var(--bg-panel)] px-4 py-3.5 ${
         forcedState === 'hover' ? 'bg-[var(--bg-surface)]' : ''
       } ${forcedState === 'active' ? 'scale-[0.992]' : ''} ${isDisabled ? 'opacity-45' : ''}`}
       style={{ boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${styles.color} 32%, transparent), var(--shadow-1)` }}
     >
       <div className="flex items-start gap-3">
-        <span className="grid size-8 shrink-0 place-items-center rounded-[var(--r-sm)] transition-colors duration-200"
+        <span className="grid size-8 shrink-0 place-items-center rounded-[var(--r-sm)]"
           style={{ color: styles.iconColor, backgroundColor: `color-mix(in srgb, ${styles.color} 15%, transparent)` }} aria-hidden="true">
-          {isLoading ? <PixelRing size={17} /> : <Icon size={18} weight="duotone" />}
+          {isLoading ? <PixelRing size={16} /> : <Icon size={16} />}
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="m-0 text-[length:var(--t-small)] font-semibold text-[var(--ink-1)]">{title}</h3>
@@ -141,7 +141,7 @@ export function InlineAlert({
             disabled={isDisabled || isLoading}
             data-forced-state={forcedState === 'focus-visible' ? 'focus-visible' : undefined}
             aria-label="Dismiss notification"
-            className="btn-quiet focus-ring -mr-1 -mt-1 !h-7 !w-7 !shrink-0 !px-0 transition-transform duration-150 active:scale-90"
+            className="btn-quiet focus-ring tactile-press -mr-1 -mt-1 !h-7 !w-7 !shrink-0 !px-0 pointer-coarse:!h-11 pointer-coarse:!w-11"
           >
             <X size={12} weight="bold" />
           </button>

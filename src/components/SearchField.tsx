@@ -13,6 +13,10 @@ export interface SearchFieldProps {
   disabled?: boolean;
 }
 
+function isImeKey(event: KeyboardEvent<HTMLInputElement>) {
+  return event.nativeEvent.isComposing || event.keyCode === 229;
+}
+
 export function SearchField({
   label,
   value,
@@ -28,6 +32,7 @@ export function SearchField({
   const off = disabled || forced === 'disabled' || (value !== undefined && !onChange);
   const [local, setLocal] = useState(defaultValue);
   const [focused, setFocused] = useState(false);
+  const composing = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const text = value === undefined ? local : value;
 
@@ -39,11 +44,12 @@ export function SearchField({
 
   function submit(event?: FormEvent) {
     event?.preventDefault();
-    if (off || loading) return;
+    if (off || loading || composing.current) return;
     onSubmit?.(text);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (isImeKey(event) || composing.current) return;
     if (event.key === 'Escape' && text) {
       event.preventDefault();
       update('');
@@ -66,7 +72,7 @@ export function SearchField({
           forced === 'hover' && !off ? 'bg-[var(--bg-surface)]' : ''
         } ${forced === 'active' ? 'scale-[0.992]' : ''}`}
       >
-        <MagnifyingGlass aria-hidden="true" size={16} className="shrink-0 text-[var(--ink-4)]" />
+        <MagnifyingGlass aria-hidden="true" size={16} className="field-icon shrink-0 text-[var(--ink-4)]" />
         <input
           ref={input}
           id={id}
@@ -80,6 +86,8 @@ export function SearchField({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onChange={event => update(event.target.value)}
+          onCompositionStart={() => { composing.current = true; }}
+          onCompositionEnd={() => { composing.current = false; }}
           onKeyDown={onKeyDown}
         />
         {loading ? (
@@ -88,7 +96,7 @@ export function SearchField({
           <button
             type="button"
             aria-label={`Clear ${label}`}
-            className="btn-quiet focus-ring -mr-1 size-7 shrink-0 px-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
+            className="btn-quiet focus-ring tactile-press -mr-1 size-7 shrink-0 px-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
             onClick={() => {
               update('');
               input.current?.focus();
