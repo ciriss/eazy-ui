@@ -16,7 +16,7 @@ export const MEDIA_TOOLS_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'count', type: 'number', default: '5', description: 'Maximum number of swatches, from one to eight.' },
       { name: 'onSelect', type: '(hex: string) => void', description: 'Called when a color is picked.' },
     ],
-    notes: 'This reads a small local thumbnail. Remote images must allow canvas access. Transparent pixels do not contribute to the palette.',
+    notes: 'This reads a small local thumbnail. Remote images must allow canvas access. Transparent pixels do not contribute to the palette. A failed sample shows a retry control.',
   },
   'gradient-editor': {
     props: [
@@ -36,7 +36,7 @@ export const MEDIA_TOOLS_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'onChange', type: '(position: [number, number]) => void', description: 'Called with coordinates clamped to 0–100.' },
       { name: 'disabled', type: 'boolean', description: 'Lock the point.' },
     ],
-    notes: 'The returned coordinates are CSS object-position percentages from the top left. The two sliders also support arrow keys and Shift for larger steps.',
+    notes: 'The returned coordinates are CSS object-position percentages from the top left. Live percentages stay visible under the frame. The two sliders also support arrow keys and Shift for larger steps. A failed image shows a retry control.',
   },
   'aspect-ratio-picker': {
     props: [
@@ -64,7 +64,8 @@ export const MEDIA_TOOLS_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'text', type: 'string', description: 'Original text, including line breaks.' },
       { name: 'label', type: 'string', default: 'Copy', description: 'Visible action and accessible name.' },
       { name: 'disabled', type: 'boolean', description: 'Block clipboard writes.' },
+      { name: 'onCopyResult', type: '(ok: boolean) => void', description: 'Receives true after a successful write, or false when the clipboard rejects it.' },
     ],
-    notes: 'The Clipboard API must be available. Losing browser permission leaves the original content intact and allows another attempt.',
+    notes: 'The Clipboard API must be available. The accessible name follows Copied and Copy failed, try again. Losing browser permission leaves the original content intact and allows another attempt.',
   },
 };

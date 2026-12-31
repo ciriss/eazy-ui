@@ -8,9 +8,10 @@ export interface CopyButtonProps {
   text: string;
   label?: string;
   disabled?: boolean;
+  onCopyResult?: (ok: boolean) => void;
 }
 
-export function CopyButton({ text, label = 'Copy', disabled }: CopyButtonProps) {
+export function CopyButton({ text, label = 'Copy', disabled, onCopyResult }: CopyButtonProps) {
   const forced = useForcedState();
   const off = disabled || !text || forced === 'disabled';
   const [feedback, setFeedback] = useState<'pending' | 'done' | 'failed'>();
@@ -30,17 +31,25 @@ export function CopyButton({ text, label = 'Copy', disabled }: CopyButtonProps) 
     setFeedback('pending');
     try {
       await writeToClipboard(text);
-      if (request.current === id) setFeedback('done');
+      if (request.current === id) {
+        setFeedback('done');
+        onCopyResult?.(true);
+      }
     } catch {
-      if (request.current === id) setFeedback('failed');
+      if (request.current === id) {
+        setFeedback('failed');
+        onCopyResult?.(false);
+      }
     }
   }
   const Icon = feedback === 'done' ? Check : feedback === 'failed' ? Warning : Copy;
+  const actionLabel = feedback === 'done' ? 'Copied' : feedback === 'failed' ? 'Copy failed, try again' : label;
+  const statusText = feedback === 'done' ? 'Copied' : feedback === 'failed' ? 'Copy failed' : label;
   return (
-    <button className="btn-quiet focus-ring tactile-press copy-trigger" type="button" aria-label={label}
+    <button className="btn-quiet focus-ring tactile-press copy-trigger" type="button" aria-label={actionLabel}
       data-state={forced} data-forced-state={forced} aria-busy={busy || undefined} disabled={off || busy} onClick={copy}>
       {busy ? <PixelRing size={16} /> : <Icon aria-hidden="true" size={16} />}
-      <span role="status">{feedback === 'done' ? 'Copied' : feedback === 'failed' ? 'Copy failed' : label}</span>
+      <span role="status">{statusText}</span>
     </button>
   );
 }

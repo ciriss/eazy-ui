@@ -102,6 +102,16 @@ it('FlipClock turns only changed digits, pads local time, and accepts an invalid
   expect(clock.getAttribute('aria-label')).toBe('--:--:--');
 });
 
+it('FlipClock formats 12-hour time and a named zone', () => {
+  const time = new Date('2026-09-02T15:09:59Z');
+  const view = render(<FlipClock time={time} hour12 timeZone="UTC" />);
+  expect(screen.getByRole('timer').getAttribute('aria-label')).toBe('03:09:59 PM');
+  view.rerender(<FlipClock time={time} timeZone="UTC" />);
+  expect(screen.getByRole('timer').getAttribute('aria-label')).toBe('15:09:59');
+  view.rerender(<FlipClock time={time} timeZone="Not/AZone" showSeconds={false} />);
+  expect(screen.getByRole('timer').getAttribute('aria-label')).toMatch(/^\d{2}:\d{2}$/);
+});
+
 it('FlipClock ticks at the minute boundary and clears its timer when unmounted', () => {
   vi.useFakeTimers();
   try {

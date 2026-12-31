@@ -93,7 +93,7 @@ function apiSurfaceMetrics() {
     ['FocalPoint', 6],
     ['AspectRatioPicker', 6],
     ['SketchPad', 5],
-    ['CopyButton', 3],
+    ['CopyButton', 4],
     ['SearchField', 7],
     ['DatePicker', 6],
     ['Heatmap', 5],

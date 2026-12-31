@@ -118,7 +118,7 @@ export const GENERAL_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'onChange', type: '(crop: ImageCrop | null) => void', description: 'Receives x, y and size in original image pixels on load and on edits. A failed load reports null.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Lock zoom and pan.' },
     ],
-    notes: 'The square starts centered at 125% zoom. Drag to pan. Tab to each crop coordinate to adjust it by one pixel. Zoom keeps the center in bounds. The Studio can save a local PNG.',
+    notes: 'The square starts centered at 125% zoom. Drag to pan. Tab to each crop coordinate to adjust it by one pixel. Zoom keeps the center in bounds. A failed image shows a retry control. The Studio can save a local PNG.',
   },
   'time-range': {
     props: [

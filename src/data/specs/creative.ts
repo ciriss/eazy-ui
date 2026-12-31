@@ -95,7 +95,9 @@ export const CREATIVE_SPECS: Record<GroupId, PrimitiveSpec> = {
     props: [
       { name: 'time', type: 'Date', description: 'Use a specific time instead of the local clock.' },
       { name: 'showSeconds', type: 'boolean', default: 'true', description: 'Include seconds.' },
+      { name: 'hour12', type: 'boolean', default: 'false', description: 'Show 12-hour time with an AM or PM mark.' },
+      { name: 'timeZone', type: 'string', description: 'IANA time zone. Invalid values fall back to local time.' },
     ],
-    notes: 'Only changing digits turn. Reduced motion updates the time without a fold. The clock uses 24-hour local time.',
+    notes: 'Only changing digits turn. Reduced motion updates the time without a fold. The default clock uses 24-hour local time.',
   },
 };

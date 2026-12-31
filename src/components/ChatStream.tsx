@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { motion } from 'motion/react';
-import { ArrowUp, Check, Copy } from '@phosphor-icons/react';
+import { ArrowDown, ArrowUp, Check, Copy, Square } from '@phosphor-icons/react';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { CHAT_TRANSCRIPT, type ChatMessage, type PromptAttachment } from '../data/primitives';
 import { useMachinedRim } from '../hooks/useTactilePhysics';
@@ -14,6 +14,8 @@ export interface ChatStreamProps {
   streaming?: boolean;
   onCopyTurn?: (message: ChatMessage) => void;
   onDispatch?: (prompt: string) => void;
+  onStop?: () => void;
+  onRetry?: () => void;
   className?: string;
 }
 
@@ -25,7 +27,7 @@ export function MediaChip({ attachment }: { attachment: PromptAttachment }) {
       ref={ref}
       {...rimProps}
       title={`${attachment.label} · ${attachment.resolution}`}
-      className="machined-sheen inline-flex items-center gap-2 rounded-[9px] bg-[var(--bg-raised)] py-1 pl-1 pr-2.5 shadow-[var(--rim-full),var(--shadow-1)] transition-colors duration-150 hover:bg-[var(--bg-hover)]"
+      className="machined-sheen inline-flex items-center gap-2 rounded-[9px] bg-[var(--bg-raised)] py-1 pl-1 pr-2.5 shadow-[var(--rim-full),var(--shadow-1)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-hover)]"
     >
       <img
         src={attachment.previewUrl}
@@ -45,6 +47,8 @@ export function ChatStream({
   streaming = false,
   onCopyTurn,
   onDispatch,
+  onStop,
+  onRetry,
   className = '',
 }: ChatStreamProps) {
   const forcedState = useForcedState();
@@ -57,13 +61,17 @@ export function ChatStream({
   const [localMessages, setLocalMessages] = useState<ChatMessage[]>(CHAT_TRANSCRIPT);
   const messages = messagesProp ?? localMessages;
 
-  const seen = useRef(messages.length);
   const knownIdsRef = useRef<Set<string>>(new Set(messages.map((m) => m.id)));
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copyFailedId, setCopyFailedId] = useState<string | null>(null);
   const [copyAnnouncement, setCopyAnnouncement] = useState('');
   const [draft, setDraft] = useState('');
+  const [pinned, setPinned] = useState(true);
+  const [halted, setHalted] = useState(false);
+  const pinnedRef = useRef(true);
+  const lastBody = messages[messages.length - 1]?.body ?? '';
+  const live = streaming && !halted;
 
   const isDisabled = forcedState === 'disabled';
   const isLoading = forcedState === 'loading';
@@ -84,15 +92,15 @@ export function ChatStream({
   }, [copiedId]);
 
   useEffect(() => {
+    if (!streaming) setHalted(false);
+  }, [streaming]);
+
+  useLayoutEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
-    if (messages.length <= seen.current) {
-      seen.current = messages.length;
-      return;
-    }
-    seen.current = messages.length;
+    if (!pinnedRef.current) return;
     el.scrollTo({ top: el.scrollHeight, behavior: reducedMotion ? 'auto' : 'smooth' });
-  }, [messages.length, reducedMotion]);
+  }, [messages.length, lastBody, live, isLoading, reducedMotion]);
 
   useLayoutEffect(() => {
     const el = composerRef.current;
@@ -113,7 +121,7 @@ export function ChatStream({
 
     el.style.height = `${prevHeight}px`;
     void el.offsetHeight;
-    el.style.transition = 'height 150ms var(--ease-out)';
+    el.style.transition = 'height var(--dur-fast) var(--ease-out)';
     el.style.height = `${nextHeight}px`;
   }, [draft, reducedMotion]);
 
@@ -151,10 +159,20 @@ export function ChatStream({
   return (
     <div
       data-state={forcedState}
-      className={`panel flex h-full min-h-0 w-full flex-col overflow-hidden rounded-[var(--r-lg)] transition-shadow duration-150 ${isDisabled ? 'pointer-events-none opacity-40' : ''} ${className}`}
+      className={`panel relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-[var(--r-lg)] transition-shadow duration-[var(--dur-fast)] ease-[var(--ease-out)] ${isDisabled ? 'pointer-events-none opacity-45' : ''} ${className}`}
     >
       {/* Turns */}
-      <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-1 sm:px-5">
+      <div
+        ref={scrollRef}
+        className="min-h-0 flex-1 overflow-y-auto px-4 py-1 sm:px-5"
+        onScroll={() => {
+          const el = scrollRef.current;
+          if (!el) return;
+          const next = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+          pinnedRef.current = next;
+          setPinned(next);
+        }}
+      >
         {messages.map((message) => {
           const isUser = message.role === 'user';
           const isLast = message.id === messages[messages.length - 1]?.id;
@@ -194,7 +212,7 @@ export function ChatStream({
                         ? 'Copy failed, try again'
                         : 'Copy turn'
                   }
-                  className={`tactile-press focus-ring flex h-6 items-center gap-1 rounded-[5px] px-1.5 text-[length:var(--t-micro)] text-[var(--ink-4)] transition-opacity duration-150 hover:text-[var(--ink-2)] ${
+                  className={`tactile-press focus-ring flex h-8 min-h-8 min-w-8 items-center gap-1 rounded-[5px] px-1.5 text-[length:var(--t-micro)] text-[var(--ink-4)] transition-opacity duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:text-[var(--ink-2)] pointer-coarse:min-h-11 pointer-coarse:min-w-11 ${
                     copiedId === message.id || copyFailedId === message.id || (forceHover && isLast)
                       ? 'opacity-100'
                       : 'opacity-70 sm:opacity-0 sm:focus-visible:opacity-100 sm:group-hover/turn:opacity-100'
@@ -215,7 +233,7 @@ export function ChatStream({
 
               <p className={`whitespace-pre-wrap text-[length:var(--t-body)] leading-[1.55] text-[var(--ink-1)] [overflow-wrap:anywhere] ${isUser ? 'max-w-[90%] rounded-[var(--r-md)] rounded-tr-[4px] bg-[var(--accent-tint)] px-3.5 py-2.5' : 'max-w-full'}`}>
                 {message.body}
-                {streaming && isLast && !isUser && (
+                {live && isLast && !isUser && (
                   <span
                     aria-hidden="true"
                     className="ml-1 inline-block h-[15px] w-[2px] translate-y-[2px] bg-[var(--accent)]"
@@ -263,7 +281,53 @@ export function ChatStream({
         )}
       </div>
 
+      {!pinned && (
+        <button
+          type="button"
+          className="btn-quiet focus-ring tactile-press chat-jump absolute bottom-[76px] left-1/2 z-10 -translate-x-1/2"
+          disabled={isDisabled || isLoading}
+          onClick={() => {
+            const el = scrollRef.current;
+            if (!el) return;
+            pinnedRef.current = true;
+            setPinned(true);
+            el.scrollTo({ top: el.scrollHeight, behavior: reducedMotion ? 'auto' : 'smooth' });
+          }}
+        >
+          <ArrowDown size={14} weight="bold" aria-hidden="true" />
+          Latest
+        </button>
+      )}
+
       <div className="shrink-0 p-3">
+        {(live || (onRetry && !live)) && (
+          <div className="mb-2 flex justify-end gap-1.5">
+            {live && (
+              <button
+                type="button"
+                className="btn-quiet focus-ring tactile-press"
+                disabled={isDisabled || isLoading}
+                onClick={() => {
+                  setHalted(true);
+                  onStop?.();
+                }}
+              >
+                <Square size={12} weight="fill" aria-hidden="true" />
+                Stop
+              </button>
+            )}
+            {!live && onRetry && (
+              <button
+                type="button"
+                className="btn-quiet focus-ring tactile-press"
+                disabled={isDisabled || isLoading}
+                onClick={() => onRetry()}
+              >
+                Retry
+              </button>
+            )}
+          </div>
+        )}
         <div
           data-forced-state={forcedState}
           data-focus={forceFocus}
@@ -298,7 +362,7 @@ export function ChatStream({
               dispatchTurn();
             }}
             aria-label="Send turn"
-            className={`tactile-press focus-ring flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] transition-colors duration-150 ${
+            className={`tactile-press focus-ring flex h-8 w-8 shrink-0 items-center justify-center rounded-[7px] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] pointer-coarse:h-11 pointer-coarse:w-11 ${
               canSend || forceActive
                 ? 'primary-action'
                 : 'bg-[var(--bg-raised)] text-[var(--ink-4)]'

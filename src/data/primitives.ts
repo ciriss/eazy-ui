@@ -371,9 +371,19 @@ const BASE_SPECS: Record<Exclude<PrimitiveId, NewPrimitiveId>, PrimitiveSpec> = 
         type: '(prompt: string) => void',
         description: 'Receives the composer text; without it and without messages the turn is appended internally.',
       },
+      {
+        name: 'onStop',
+        type: '() => void',
+        description: 'Called when Stop is pressed during a streaming turn.',
+      },
+      {
+        name: 'onRetry',
+        type: '() => void',
+        description: 'Shows Retry after streaming ends.',
+      },
     ],
     notes:
-      'Requests align right. Agent replies keep their trace steps and media chips together on the left. Enter sends a turn and Shift+Enter inserts a line break.',
+      'Requests align right. Agent replies keep their trace steps and media chips together on the left. Enter sends a turn and Shift+Enter inserts a line break. The transcript follows growing streamed text while pinned to the latest turn, and Latest returns after scrolling away. Stop appears while a turn is streaming.',
   },
   'squircle-reel-card': {
     props: [

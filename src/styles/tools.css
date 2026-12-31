@@ -1,6 +1,27 @@
-.copy-trigger { min-height: 36px; }
-.copy-trigger[data-state="hover"] { background: var(--bg-hover); }
+.copy-trigger {
+  min-height: 36px;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+.copy-trigger:hover:not(:disabled),
+.copy-trigger[data-state="hover"]:not(:disabled),
+.copy-trigger[data-forced-state="hover"]:not(:disabled) { background: var(--bg-hover); color: var(--ink-1); }
+.copy-trigger:active:not(:disabled),
+.copy-trigger[data-state="active"]:not(:disabled),
+.copy-trigger[data-forced-state="active"]:not(:disabled) { transform: scale(0.972); }
+.copy-trigger:focus-visible,
+.copy-trigger[data-forced-state="focus-visible"] {
+  outline: 1.5px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.copy-trigger:disabled,
+.copy-trigger[data-state="disabled"] { opacity: 0.45; cursor: not-allowed; }
 .copy-trigger[aria-busy] { opacity: 0.6; }
+.copy-trigger [role="status"] { white-space: nowrap; }
 
 .ratio-picker > div {
   display: grid;
@@ -12,13 +33,18 @@
   display: grid;
   justify-items: center;
   gap: 6px;
+  min-height: 44px;
   padding: 11px 1px 9px;
   font: 450 var(--t-meta)/1.4 var(--font-mono);
   color: var(--ink-3);
   border-radius: var(--r-sm);
   box-shadow: inset 0 0 0 1px var(--line);
   cursor: pointer;
-  transition: background-color var(--dur-fast), color var(--dur-fast);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 .ratio-picker label span { display: grid; height: 24px; place-items: center; }
 .ratio-picker i { border: 1.5px solid currentColor; border-radius: 3px; }
@@ -28,14 +54,25 @@
   box-shadow: inset 0 0 0 1px currentColor;
 }
 .ratio-picker label:has(:checked) i { background: var(--accent-tint); }
-.ratio-picker:not(:disabled) label:is(:hover, [data-forced-state="hover"]) { background-color: var(--bg-hover); }
-.ratio-picker:not(:disabled) label:is(:active, [data-forced-state="active"]) { box-shadow: var(--rim-sunken); }
-.ratio-picker label:is(:has(:focus-visible), [data-forced-state="focus-visible"]),
-.gradient-stops label:has(:focus-visible) {
-  outline: 2px solid var(--focus-ink);
-  outline-offset: 3px;
+.ratio-picker:not(:disabled) label:not(:has(:checked)):is(:hover, [data-forced-state="hover"]) { background-color: var(--bg-hover); }
+.ratio-picker:not(:disabled) label:has(:checked):is(:hover, [data-forced-state="hover"]) {
+  background: var(--accent-tint);
+  box-shadow: inset 0 0 0 1px var(--accent-ink);
 }
-.ratio-picker:disabled label { cursor: default; }
+.ratio-picker:not(:disabled) label:is(:active, [data-forced-state="active"]) {
+  box-shadow: var(--rim-sunken);
+  transform: scale(0.972);
+}
+.ratio-picker label:is(:has(:focus-visible), [data-forced-state="focus-visible"]),
+.gradient-stops label:has(:focus-visible),
+.gradient-stops label[data-forced-state="focus-visible"] {
+  outline: 1.5px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.ratio-picker:disabled label,
+.ratio-picker[aria-disabled="true"] label { cursor: default; opacity: 0.45; }
+.ratio-picker[data-state="loading"] { opacity: 0.45; }
+
 .focal-point .control-plane { aspect-ratio: auto; overflow: clip; }
 .focal-point img { width: 100%; height: auto; display: block; }
 .focal-cross { position: absolute; pointer-events: none; }
@@ -56,6 +93,34 @@
   box-shadow: 0 0 0 4px var(--media-scrim);
 }
 .focal-point .plane-pin::after { display: none; }
+.focal-readout {
+  display: block;
+  margin-top: 8px;
+  font: 500 var(--t-meta)/1.4 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+
+.media-error {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px 16px;
+  border-radius: var(--r-md);
+  background: var(--bg-sunken);
+  box-shadow: var(--rim-sunken);
+  color: var(--ink-2);
+  text-align: center;
+}
+.media-error svg { color: var(--warning-ink); }
+.media-error p {
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+.media-error .btn-quiet { min-height: 36px; min-width: 72px; }
+
 .gradient-sample {
   position: relative;
   overflow: hidden;
@@ -75,12 +140,31 @@
   opacity: 0.22;
 }
 .gradient-stops { margin-top: 12px; display: flex; align-items: center; gap: 5px; }
-.gradient-stops label { position: relative; overflow: hidden; flex: 1; height: 36px; border-radius: var(--r-xs); box-shadow: inset 0 0 0 1px var(--line); }
+.gradient-stops label {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  height: 36px;
+  border-radius: var(--r-xs);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
 .gradient-stops input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .gradient-stops button { min-width: 36px; min-height: 36px; }
+.gradient-editor:not(:disabled) .gradient-stops label:is(:hover, [data-forced-state="hover"]) {
+  box-shadow: inset 0 0 0 1px var(--ink-4);
+}
+.gradient-editor:not(:disabled) .gradient-stops label:is(:active, :has(:active), [data-forced-state="active"]) {
+  box-shadow: var(--rim-sunken);
+  transform: scale(0.985);
+}
+.gradient-editor:disabled .gradient-stops label,
+.gradient-editor[aria-disabled="true"] .gradient-stops label { cursor: default; opacity: 0.55; }
+.gradient-editor:disabled .gradient-stops input { cursor: default; }
 @media (pointer: coarse) {
   .gradient-stops label, .gradient-stops button { min-height: 44px; }
 }
+
 .palette-tool img { display: block; width: 100%; aspect-ratio: 1.8; object-fit: cover; border-radius: var(--r-md) var(--r-md) 0 0; }
 .palette-tool > [role="group"] button {
   position: relative;
@@ -91,17 +175,51 @@
   display: grid;
   place-content: center;
   color: var(--ink-on-media);
-  transition: flex-grow var(--dur-base) var(--ease-out);
+  transition:
+    flex-grow var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
 .palette-tool > [role="group"] button svg { mix-blend-mode: difference; }
 .palette-tool > [role="group"] button:first-child { border-bottom-left-radius: var(--r-md); }
 .palette-tool > [role="group"] button:last-child { border-bottom-right-radius: var(--r-md); }
 .palette-tool > [role="group"] button[aria-pressed="true"] { flex-grow: 1.35; }
+.palette-tool[data-state="hover"],
+.palette-tool[data-forced-state="hover"] {
+  background: var(--bg-hover);
+  box-shadow: var(--rim-full);
+}
+.palette-tool:not([aria-disabled="true"]) > [role="group"] button:is(:hover, [data-forced-state="hover"]),
+.palette-tool[data-state="hover"] > [role="group"] button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--ink-on-media);
+}
+.palette-tool[data-state="active"],
+.palette-tool[data-forced-state="active"] {
+  transform: scale(0.992);
+}
+.palette-tool:not([aria-disabled="true"]) > [role="group"] button:is(:active, [data-forced-state="active"]),
+.palette-tool[data-state="active"] > [role="group"] button[aria-pressed="true"] {
+  transform: scale(0.985);
+}
+.palette-tool[data-state="focus-visible"] > [role="group"] button[aria-pressed="true"],
+.palette-tool[data-forced-state="focus-visible"] > [role="group"] button[aria-pressed="true"] {
+  outline: 1.5px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.palette-tool > [role="group"] button:focus-visible,
+.palette-tool > [role="group"] button[data-forced-state="focus-visible"] {
+  outline: 1.5px solid var(--focus-ring);
+  outline-offset: 2px;
+  z-index: 1;
+}
+.palette-tool[aria-disabled="true"] > [role="group"] button { cursor: default; }
+
 .sketch-surface {
   touch-action: none;
   cursor: crosshair;
   border-radius: var(--r-md);
   color: var(--accent-ink);
+  transition: box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
 .sketch-surface svg {
   display: block;
@@ -109,7 +227,7 @@
   border-radius: inherit;
   background: radial-gradient(circle, var(--line-strong) 0.7px, transparent 1px) center / 12px 12px;
 }
-.sketch-surface[aria-disabled] { cursor: default; }
+.sketch-surface[aria-disabled] { cursor: default; opacity: 0.55; }
 .sketch-surface:not([aria-disabled]):is(:hover, [data-forced-state="hover"]) {
   box-shadow: inset 0 0 0 1px var(--ink-4);
   background: var(--bg-surface);
@@ -117,9 +235,17 @@
 .sketch-surface:not([aria-disabled]):is(:active, [data-forced-state="active"]) {
   box-shadow: var(--rim-sunken), inset 0 0 0 1px var(--accent);
 }
-.sketch-surface:not(:focus-visible, [data-forced-state="focus-visible"]) circle { display: none; }
+.sketch-surface:is(:focus-visible, [data-forced-state="focus-visible"]) {
+  outline: 1.5px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.sketch-surface:not(:focus-visible, [data-forced-state="focus-visible"]) .sketch-pen { display: none; }
 .sketch-pad button { min-height: 36px; min-width: 36px; }
+.sketch-pad[aria-disabled="true"] button { opacity: 0.45; }
 @media (pointer: coarse) {
-  .sketch-pad button, .gradient-stops button, .copy-trigger { min-height: 44px; min-width: 44px; }
+  .sketch-pad button, .gradient-stops button, .copy-trigger, .media-error .btn-quiet, .chat-jump {
+    min-height: 44px;
+    min-width: 44px;
+  }
   .gradient-stops label { height: 44px; }
 }

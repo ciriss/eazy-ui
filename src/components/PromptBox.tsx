@@ -285,7 +285,7 @@ function MenuItem({
       aria-checked={selected}
       tabIndex={selected ? 0 : -1}
       onClick={onClick}
-      className={`tactile-press focus-ring flex w-full items-center justify-between gap-3 whitespace-nowrap rounded-[var(--r-sm)] px-2.5 py-2 text-left text-[length:var(--t-small)] transition-colors ${
+      className={`tactile-press focus-ring flex w-full items-center justify-between gap-3 whitespace-nowrap rounded-[var(--r-sm)] px-2.5 py-2 text-left text-[length:var(--t-small)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
         selected
           ? 'bg-[var(--bg-raised)] text-[var(--ink-1)]'
           : 'text-[var(--ink-2)] hover:bg-[var(--bg-raised)]/60 hover:text-[var(--ink-1)]'
@@ -510,8 +510,8 @@ export function PromptBox({
       {/* Two surfaces only: an outer frame, an inner field. */}
       <div
         data-state={forcedState}
-        className={`prompt-shell frame relative rounded-[var(--r-xl)] p-1.5 transition-opacity duration-200 ${
-          isDisabled ? 'pointer-events-none opacity-40' : ''
+        className={`prompt-shell frame relative rounded-[var(--r-xl)] p-1.5 transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] ${
+          isDisabled ? 'pointer-events-none opacity-45' : ''
         }`}
       >
         <div
@@ -522,9 +522,11 @@ export function PromptBox({
           style={{
             background: forceHover ? 'var(--bg-surface)' : 'var(--bg-panel)',
             boxShadow: active
-              ? 'inset 0 0 0 1.5px var(--focus-ink), 0 0 0 3px var(--accent-tint)'
+              ? 'inset 0 0 0 1.5px var(--focus-ring), 0 0 0 3px var(--accent-tint)'
               : 'var(--rim-full)',
-            transition: 'background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out)',
+            outline: active ? '1.5px solid var(--focus-ring)' : undefined,
+            outlineOffset: active ? '2px' : undefined,
+            transition: 'background-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), outline-color var(--dur-fast) var(--ease-out)',
           }}
         >
           {dragOver && (
@@ -584,7 +586,7 @@ export function PromptBox({
                           src={item.previewUrl}
                           alt={item.label}
                           draggable={false}
-                          className={`block h-full w-full rounded-[12px] bg-[var(--bg-panel)] object-cover p-0.5 shadow-[0_2px_6px_color-mix(in_srgb,var(--shadow-color)_55%,transparent),var(--rim-top)] transition-transform duration-200 ${!fanned ? 'group-hover/stack:-translate-y-0.5' : ''}`}
+                          className={`block h-full w-full rounded-[12px] bg-[var(--bg-panel)] object-cover p-0.5 shadow-[0_2px_6px_color-mix(in_srgb,var(--shadow-color)_55%,transparent),var(--rim-top)] transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] ${!fanned ? 'group-hover/stack:-translate-y-0.5' : ''}`}
                         />
 
                         {fanned && !isLoading && !isDisabled && (
@@ -592,7 +594,7 @@ export function PromptBox({
                             type="button"
                             onClick={() => removeAttachment(item.id)}
                             aria-label={`Remove ${item.label}`}
-                            className="focus-ring pointer-events-auto absolute -right-1.5 -top-1.5 z-10 flex size-6 items-center justify-center rounded-[var(--r-xs)] bg-[var(--bg-raised)] text-[var(--ink-3)] shadow-[0_1px_3px_color-mix(in_srgb,var(--shadow-color)_70%,transparent)] transition-colors hover:text-[var(--ink-1)]"
+                            className="tactile-press focus-ring pointer-events-auto absolute -right-1.5 -top-1.5 z-10 flex size-8 items-center justify-center rounded-[var(--r-xs)] bg-[var(--bg-raised)] text-[var(--ink-3)] shadow-[0_1px_3px_color-mix(in_srgb,var(--shadow-color)_70%,transparent)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:text-[var(--ink-1)] pointer-coarse:size-11"
                           >
                             <X size={12} weight="bold" />
                           </button>
@@ -657,7 +659,7 @@ export function PromptBox({
                 onClick={() => fileInputRef.current?.click()}
                 aria-label="Add image"
                 title="Add image"
-                className="btn-quiet !w-8 !px-0"
+                className="btn-quiet tactile-press !w-8 !px-0 pointer-coarse:!h-11 pointer-coarse:!w-11"
               >
                 <ImageSquare size={16} />
               </button>
@@ -678,7 +680,7 @@ export function PromptBox({
                   aria-haspopup="menu"
                   aria-label={styleRig ? `Style: ${styleRig}` : 'Style'}
                   aria-expanded={rigMenuOpen && !isDisabled && !isLoading}
-                  className={`focus-ring btn-quiet ${styleRig ? '!bg-[var(--bg-surface)] !text-[var(--ink-2)] shadow-[var(--rim-full)]' : ''}`}
+                  className={`focus-ring tactile-press btn-quiet pointer-coarse:!min-h-11 ${styleRig ? '!bg-[var(--bg-surface)] !text-[var(--ink-2)] shadow-[var(--rim-full)]' : ''}`}
                 >
                   <Aperture size={15} weight={styleRig ? 'fill' : 'regular'} />
                   {styleRig && <span className="hidden sm:inline">{styleRig}</span>}
@@ -720,7 +722,7 @@ export function PromptBox({
                   aria-haspopup="menu"
                   aria-label={audioCue ? `Audio: ${audioCue}` : 'Audio'}
                   aria-expanded={audioMenuOpen && !isDisabled && !isLoading}
-                  className={`focus-ring btn-quiet ${audioCue ? '!bg-[var(--bg-surface)] !text-[var(--ink-2)] shadow-[var(--rim-full)]' : '!w-8 !px-0'}`}
+                  className={`focus-ring tactile-press btn-quiet pointer-coarse:!min-h-11 ${audioCue ? '!bg-[var(--bg-surface)] !text-[var(--ink-2)] shadow-[var(--rim-full)]' : '!w-8 !px-0 pointer-coarse:!h-11 pointer-coarse:!w-11'}`}
                 >
                   <Waveform size={15} weight={audioCue ? 'bold' : 'regular'} />
                   {audioCue && (
@@ -807,7 +809,7 @@ export function PromptBox({
                     if (e.detail === 0) void submit();
                   }}
                   animate={{
-                    scale: !reducedMotion && (charging || forceActive) ? 0.93 : 1,
+                    scale: !reducedMotion && (charging || forceActive) ? 0.972 : 1,
                   }}
                   transition={
                     reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 24 }
@@ -822,7 +824,7 @@ export function PromptBox({
                         : 'Dispatch prompt'
                   }
                   data-forced-state={forceFocus ? 'focus-visible' : undefined}
-                  className={`focus-ring relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-[11px] transition-colors duration-150 ${
+                  className={`tactile-press focus-ring relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-[11px] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                     dispatchActive
                       ? 'primary-action'
                       : 'bg-[var(--bg-raised)] text-[var(--ink-4)]'
