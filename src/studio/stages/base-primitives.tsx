@@ -7,12 +7,10 @@ import type {
   PrimitiveId,
   StudioViewMode,
 } from '../../types/studio';
-import { REEL_PRESETS, STUDIO_PRIMITIVES } from '../../data/primitives';
+import { STUDIO_PRIMITIVES } from '../../data/primitives';
 import { ChatStream } from '../../components/ChatStream';
 import { FilmstripScrubber } from '../../components/FilmstripScrubber';
 import { PromptBox } from '../../components/PromptBox';
-import { SegmentedControl } from '../../components/SegmentedControl';
-import { SquircleReelCard } from '../../components/SquircleReelCard';
 import { StageCapsule } from '../../components/StageCapsule';
 import { ThinkingTrace } from '../../components/ThinkingTrace';
 import { TraceSidebar } from '../../components/TraceSidebar';
@@ -46,36 +44,8 @@ import {
 } from '../../components/GeneralSpecimens';
 import type { StageRenderer, StageRendererProps } from './types';
 
-/** Labelled segmented control backed by the real spring SegmentedControl primitive. */
-function Segmented<T extends string | number>({
-  label,
-  options,
-  value,
-  onChange,
-}: {
-  label: string;
-  options: Array<{ value: T; label: string }>;
-  value: T;
-  onChange: (next: T) => void;
-}) {
-  return (
-    <div className="field items-center">
-      <span className="field-label">{label}</span>
-      <SegmentedControl<T>
-        ariaLabel={label}
-        size="sm"
-        value={value}
-        onChange={onChange}
-        options={options}
-      />
-    </div>
-  );
-}
-
 /** Stage renderers for the 32 original primitives, extracted from the shell. */
 function useExistingStageRenderers(): Record<Exclude<PrimitiveId, NewPrimitiveId>, StageRenderer> {
-  const [reelIndex, setReelIndex] = useState(0);
-  const [reelSource, setReelSource] = useState<'3d' | 'video'>('3d');
   const [scrubMs, setScrubMs] = useState(2600);
 
   return {
@@ -89,36 +59,6 @@ function useExistingStageRenderers(): Record<Exclude<PrimitiveId, NewPrimitiveId
       <div className="h-[560px] w-full max-w-[620px]">
         <ChatStream />
       </div>
-    ),
-    'squircle-reel-card': ({ aspectRatio, stagePlaying, onTogglePlay, preview }) => (
-      <>
-        <SquircleReelCard
-          preset={REEL_PRESETS[reelIndex]}
-          aspectRatio={aspectRatio}
-          stagePlaying={stagePlaying}
-          onTogglePlay={onTogglePlay}
-          preferProcedural={reelSource === '3d'}
-        />
-        {!preview && (
-          <div className="flex flex-wrap items-end justify-center gap-5">
-            <Segmented
-              label="Reel"
-              value={reelIndex}
-              onChange={(index) => setReelIndex(index)}
-              options={REEL_PRESETS.map((_, index) => ({
-                value: index,
-                label: `0${index + 1}`,
-              }))}
-            />
-            <Segmented<'3d' | 'video'>
-              label="Source"
-              value={reelSource}
-              onChange={setReelSource}
-              options={[{ value: '3d', label: '3D' }, { value: 'video', label: 'Video' }]}
-            />
-          </div>
-        )}
-      </>
     ),
     'filmstrip-scrubber': ({ }) => (
       <div className="w-full max-w-[660px]">

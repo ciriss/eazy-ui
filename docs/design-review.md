@@ -87,7 +87,7 @@
 
 - **远看轮廓，近看颗粒。** 缩到目录卡片大小，球面转折、波峰、笔画和行星环仍要清楚。单个字符小到无法辨认时，直接用几何形状控制面积和方向。[粒子画笔](../src/utils/glyphs.ts)按像素覆盖率绘制，逐帧看细点移动时有没有抖动或闪烁。在普通、双倍和四倍像素密度下各检查一次。
 - **让纹理跟着物体动。** 球面的细点跟随同一条曲线，短粒顺着波浪的斜率转向，微方块在文字边缘散开。试着把英文换成中文，检查细笔画和最后一个字。文字归位后应停止重绘。
-- **保留字符的实际用途。** [图片转字符](../src/components/AsciiImage.tsx)在 96 列时直接显示字符，256 和 512 列时按原图亮度交错布点。三种密度下，选中和复制都应得到相应行宽的原文。检查空格、换行、反色和透明背景。
+- **保留字符的实际用途。** 当时的图片转字符预览在 96 列时直接显示字符，256 和 512 列时按原图亮度交错布点。该组件后来已从库中移除。
 - **先确定光源。** 通行证上的月面和倒影共用一道银箔反射，卡面归位时反光也归位。帘幕靠叠片的间距和下缘的遮挡表现折叠。等高线的粗细跟随地图层级，坡度改变线间距。在明暗主题各看一次，检查亮部是否糊成一片。
 - **再看收尾。** 试一次轻点、反向拖动、快速移出和窗口缩放。画布离开视口后停止绘制。开启动效再切回减少动态效果，应该回到同一张静帧。切换卡面时检查当前面的名称。系统减少动态效果后，键盘仍可完成同样的操作。
 
@@ -150,10 +150,10 @@
 
 | 想表达的内容 | 适合的画法 | 暂停或松手后检查 |
 | --- | --- | --- |
-| [AsciiOrb](../src/components/AsciiOrb.tsx) 的语音状态 | 球面旋转时细粒沿截面滚动，外缘颗粒错开再聚拢 | 四种状态的轮廓可辨，改变宽度时转动不从头开始 |
+| 当时 AsciiOrb 的语音状态 | 球面旋转时细粒沿截面滚动，外缘颗粒错开再聚拢 | 四种状态的轮廓可辨，改变宽度时转动不从头开始 |
 | [UsageMeter](../src/styles/charts.css) 的入场 | 同一段数据从疏点、密点、带孔的色面逐步填实，沿用各段原色 | 680 毫秒后移除遮罩，间隙、比例和读数清楚 |
 | [SwitchField](../src/layout/Daylight.tsx) 的日夜示例 | 点击时圆盘先行，地平线稍后切换。拖动时画面跟手 | 释放后再提交主题，普通开关保持原样 |
-| [AsciiImage](../src/components/AsciiImage.tsx) 的图像预览 | 目录里先显现高光，再补阴影细节 | 详情页直接显示静态结果，切换列数时仍可选取和复制 |
+| 当时 AsciiImage 的图像预览 | 目录里先显现高光，再补阴影细节 | 详情页直接显示静态结果，切换列数时仍可选取和复制 |
 
 [![用量环在约 117、200、283 和 700 毫秒的四帧。读数保持不动，弧头从细点过渡为实色。](media/usage-meter-reveal.png)](media/usage-meter-reveal.png)
 
@@ -161,7 +161,7 @@
 
 ### 分栏里放什么
 
-[SplitPane 示例](../src/studio/stages/general.tsx)左侧只留标题和语音状态，右侧在深蓝底上绘制随状态起伏的细粒波形，标题排在波形下方。拖住分隔线，细方格标出正在移动的边界，松手后只留细线和握柄。用 `Home`、`End` 把两边分别缩到最窄，再输入长标题、切换语音状态。检查分栏高度是否稳定，标题能否换行，控件是否仍然可达。语音预览属于示例，通用分栏继续接受调用方传入的任意内容。
+[SplitPane 示例](../src/studio/stages/general.tsx)左侧是项目文件树，右侧是对应源码。拖住分隔线，细方格标出正在移动的边界，松手后只留细线和握柄。用 `Home`、`End` 把两边分别缩到最窄，再切换文件。检查分栏高度是否稳定，控件是否仍然可达。文件预览属于示例，通用分栏继续接受调用方传入的任意内容。
 
 ## 第三轮　把偏离的表面收回同一套语言
 
@@ -179,7 +179,7 @@
 
 - **定位与滑块**　[ColorPicker](../src/components/ColorPicker.tsx) 和 [BlendPad](../src/components/BlendPad.tsx) 的 `.plane-pin` 改成小方定位件。[FocalPoint](../src/components/FocalPoint.tsx) 仍用圆形镜片标出瞳心。色相条滑块改成小方粒。[ImageCropper](../src/components/ImageCropper.tsx) 的缩放滑块和 [GradientEditor](../src/components/GradientEditor.tsx) 的角度滑块改用与 [RangeSlider](../src/components/RangeSlider.tsx) 相同的机加工键帽。
 - **步骤与状态**　[AgentPlan](../src/components/AgentPlan.tsx) 的步骤盘、[ThinkingTrace](../src/components/ThinkingTrace.tsx) 的步骤格、[BranchMap](../src/components/BranchMap.tsx) 的节点、[Avatar](../src/components/Avatar.tsx) 的状态点和日历今日标记改成小方粒。[SourceMap](../src/components/SourceMap.tsx) 的连线端点同样改成方粒。
-- **发送与播放**　[PromptBox](../src/components/PromptBox.tsx) 和 [ChatStream](../src/components/ChatStream.tsx) 的发送键改成与 [TactileButton](../src/components/TactileButton.tsx) 相同的圆角方键。[BeforeAfterCurtain](../src/components/BeforeAfterCurtain.tsx)、[AudioTrackChip](../src/components/AudioTrackChip.tsx) 和 [SquircleReelCard](../src/components/SquircleReelCard.tsx) 的播放握柄改成方键。波形柱改成细方粒。
+- **发送与播放**　[PromptBox](../src/components/PromptBox.tsx) 和 [ChatStream](../src/components/ChatStream.tsx) 的发送键改成与 [TactileButton](../src/components/TactileButton.tsx) 相同的圆角方键。[BeforeAfterCurtain](../src/components/BeforeAfterCurtain.tsx) 和 [AudioTrackChip](../src/components/AudioTrackChip.tsx) 的播放握柄改成方键。波形柱改成细方粒。
 - **舞台标本**　[Tooltip](../src/components/Tooltip.tsx) 舞台补上静态提示面。[CopyButton](../src/components/CopyButton.tsx) 舞台改成复制一条真实样式声明。[PinInput](../src/components/PinInput.tsx) 空格补上坐标点阵。[ModelDuel](../src/components/ModelDuel.tsx) 的选项井补上同一套点阵。
 
 ## 第五轮　收回仍偏离的定位件、计数和标本
@@ -219,7 +219,7 @@
 
 - [视觉检查](../scripts/verify-visual.mjs)在真实 Chrome 里检查布局、状态变化和运行错误，仍需人工看字形与层级。
 - [交互检查](../scripts/verify-interactions.mjs)中的 `badge:descenders`、`slider:tracking`、`slider:touch-areas` 和 `slider:reduced-motion` 覆盖上述裁切、跟手、触控和减少动态效果的案例。`slider:grain` 和 `stat-card:grain` 检查网点遮罩，`context-window:spacing` 检查空格占位。`usage-meter:reveal` 检查切换账期时的遮罩和退场。`split-pane:touch` 与 `split-pane:preview` 检查分栏边界、标题和语音状态联动。
-- 用 `library:jump-to-collection` 和 `history:catalog-reflow` 检查分组跳转和返回位置。`library:mobile-toolbar` 检查窄屏工具栏和清空搜索按钮的点击范围。`library:orb-preview` 检查取消和恢复动画，`compose:seek` 检查暂停后的定位。测流畅度时让多张预览同时出现在视口，分别统计浏览器回调和每张画布的实际更新次数。
+- 用 `library:jump-to-collection` 和 `history:catalog-reflow` 检查分组跳转和返回位置。`library:mobile-toolbar` 检查窄屏工具栏和清空搜索按钮的点击范围。`compose:seek` 检查暂停后的定位。测流畅度时让多张预览同时出现在视口，分别统计浏览器回调和每张画布的实际更新次数。
 - [触控范围检查](../scripts/verify-hit-targets.mjs)要求宽高都达到 24 CSS 像素，建议达到 44。密集排列时还要点按边缘，检查有无误触。
 - [性能检查](../scripts/verify-performance.mjs)关注构建产物大小、按需加载和切换页面后的缓存复用。
 

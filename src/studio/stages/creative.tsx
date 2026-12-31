@@ -1,107 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowCounterClockwise, Check, Copy, ImageSquare, PencilSimple, Warning } from '@phosphor-icons/react';
-import { AsciiImage } from '../../components/AsciiImage';
-import { AsciiOrb } from '../../components/AsciiOrb';
 import { BeatGrid } from '../../components/BeatGrid';
 import { BlendPad } from '../../components/BlendPad';
 import { BranchMap, type BranchNode } from '../../components/BranchMap';
 import { EditReview } from '../../components/EditReview';
 import { FlipClock } from '../../components/FlipClock';
 import { ModelDuel } from '../../components/ModelDuel';
-import { ParticleText } from '../../components/ParticleText';
-import { SegmentedControl } from '../../components/SegmentedControl';
-import { VOICE_MODES } from '../../data/primitives';
-import { writeToClipboard } from '../../utils/clipboard';
-import saturn from '../../assets/saturn.webp';
 import type { StageRendererMap, StageRendererProps } from './types';
 
 type CreativeId =
-  | 'ascii-orb' | 'particle-text' | 'ascii-image' | 'blend-pad'
+  | 'blend-pad'
   | 'beat-grid' | 'edit-review' | 'branch-map' | 'model-duel'
   | 'flip-clock';
 
-function VoiceStage({ preview }: StageRendererProps) {
-  const [mode, setMode] = useState(VOICE_MODES[0].value);
-  return (
-    <div className={preview ? 'w-full max-w-[436px]' : 'panel flex w-full max-w-[436px] flex-col items-center rounded-[var(--r-xl)] px-4 pb-5 sm:px-7'}>
-      <AsciiOrb state={mode} />
-      {!preview && (
-        <SegmentedControl
-          ariaLabel="Voice state" value={mode} onChange={setMode} mono={false} fullWidth size="sm"
-          options={VOICE_MODES} />
-      )}
-    </div>
-  );
-}
-
-function TextStage({ preview, forcedState }: StageRendererProps) {
-  const [word, setWord] = useState('Hello');
-  return (
-    <div className={preview ? 'w-full' : 'panel flex w-full max-w-[664px] flex-col items-center gap-4 rounded-[var(--r-xl)] px-3 py-6 sm:py-9'}>
-      <ParticleText text={word} />
-      {!preview && (
-        <label className="field-well flex w-40 items-center gap-2 rounded-[var(--r-sm)] px-3">
-          <PencilSimple size={15} className="shrink-0 text-[var(--ink-4)]" aria-hidden="true" />
-          <input className="h-10 pointer-coarse:min-h-11 min-w-0 flex-1 text-[length:var(--t-small)] outline-none" aria-label="Particle text"
-            maxLength={14} value={word} onFocus={e => e.currentTarget.select()} onChange={e => setWord(e.currentTarget.value)}
-            disabled={forcedState === 'loading' || forcedState === 'disabled'} />
-        </label>
-      )}
-    </div>
-  );
-}
-
-function ImageStage({ preview, forcedState }: StageRendererProps) {
-  const [columns, setColumns] = useState(512);
-  const [source, setSource] = useState<{ url: string; name: string }>();
-  const [art, setArt] = useState('');
-  const [notice, setNotice] = useState('');
-  const picker = useRef<HTMLInputElement>(null);
-  const blocked = forcedState === 'disabled' || forcedState === 'loading';
-  useEffect(() => () => { if (source) URL.revokeObjectURL(source.url); }, [source]);
-  useEffect(() => {
-    if (!notice) return;
-    const timer = window.setTimeout(() => setNotice(''), 1800);
-    return () => clearTimeout(timer);
-  }, [notice]);
-  return (
-    <div className={preview ? 'w-full' : 'panel w-full max-w-[644px] rounded-[var(--r-xl)] p-3'}>
-      <AsciiImage src={source?.url ?? saturn} alt={source?.name ?? 'Saturn and its rings'} columns={columns}
-        colorize={!source} reveal={preview} onTextChange={setArt} />
-      {!preview && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
-          <SegmentedControl ariaLabel="Character columns" value={columns} onChange={setColumns} size="sm"
-            options={[96, 256, 512].map(value => ({ value, label: String(value) }))} />
-          <div className="flex items-center gap-1">
-            <input ref={picker} type="file" accept="image/*" hidden aria-label="Choose local image" disabled={blocked}
-              onChange={e => {
-                const file = e.target.files?.[0];
-                if (file) setSource({ url: URL.createObjectURL(file), name: file.name });
-                e.currentTarget.value = '';
-              }} />
-            {source && (
-              <button type="button" className="btn-quiet" aria-label="Restore Saturn" disabled={blocked} onClick={() => setSource(undefined)}>
-                <ArrowCounterClockwise size={17} aria-hidden="true" />
-              </button>
-            )}
-            <button type="button" className="btn-quiet" aria-label="Replace image" disabled={blocked} onClick={() => picker.current?.click()}>
-              <ImageSquare size={18} aria-hidden="true" />
-            </button>
-            <button type="button" className="btn-quiet" aria-label="Copy ASCII text" disabled={blocked || !art}
-              onClick={async () => {
-                try { await writeToClipboard(art); setNotice('Copied'); }
-                catch { setNotice('Copy failed'); }
-              }}>
-              {notice === 'Copied' ? <Check size={17} aria-hidden="true" /> : notice
-                ? <Warning size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
-            </button>
-            <span className="sr-only" role="status">{notice}</span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 const STORY: BranchNode = {
   id: 'start', label: 'Prompt', text: 'Write a closing shot for a film set at a harbor.',
@@ -119,9 +28,6 @@ const STORY: BranchNode = {
 };
 
 export const CREATIVE_STAGES: StageRendererMap<CreativeId> = {
-  'ascii-orb': ({ ...props }) => <VoiceStage {...props} />,
-  'particle-text': ({ ...props }) => <TextStage {...props} />,
-  'ascii-image': ({ ...props }) => <ImageStage {...props} />,
   'flip-clock': ({ preview }) => (
     <div className={preview ? 'w-[82%] max-w-[668px]' : 'w-full max-w-[668px]'}><FlipClock /></div>
   ),

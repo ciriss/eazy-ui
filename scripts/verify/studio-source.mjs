@@ -147,7 +147,7 @@ export function readStudioPrimitives(repoRoot) {
 }
 
 /**
- * Non-component library sections (screens, blocks, illustrations, motion) with
+ * Non-component library sections (screens, blocks, motion) with
  * their item ids in authored order, plus the expected library total.
  *
  * @param {string} repoRoot
@@ -162,7 +162,6 @@ export function readLibrarySections(repoRoot) {
   const registryNames = {
     screens: ['SCREEN_ITEMS', 'ScreenId'],
     blocks: ['BLOCK_ITEMS', 'BlockId'],
-    illustrations: ['ILLUSTRATION_ITEMS', 'IllustrationId'],
     motion: ['MOTION_ITEMS', 'MotionId'],
   };
   const sections = {};

@@ -99,12 +99,12 @@ try {
   );
 
   await page.goto(`${server.origin}/#view=library`);
-  await page.getByLabel('Jump to section').selectOption('illustrations');
+  await page.getByLabel('Jump to section').selectOption('motion');
   const jumped = await page.evaluate(() => ({
-    top: document.getElementById('library-block-illustrations').getBoundingClientRect().top,
+    top: document.getElementById('library-block-motion').getBoundingClientRect().top,
     focus: document.activeElement?.id,
   }));
-  record('library:jump-to-section', jumped.focus === 'open-agent-team' && jumped.top > 0 && jumped.top < 200,
+  record('library:jump-to-section', jumped.focus === 'open-grid-background' && jumped.top > 0 && jumped.top < 200,
     `Jumped to ${jumped.focus} at ${jumped.top}px`);
 
   await page.getByLabel('Jump to section').selectOption('charts');
@@ -126,7 +126,7 @@ try {
   });
   record('history:catalog-reflow', backToChart, 'After a column change, Back restores the same visible card and focus');
   const searchLibrary = page.getByLabel('Search the library');
-  await searchLibrary.fill('Visual effects');
+  await searchLibrary.fill('Image controls');
   const matchedVisuals = await page.locator('[data-library-card]').count();
   const clearLibrary = page.getByRole('button', { name: 'Clear search', exact: true });
   const targetsFit = await page.locator('.catalog-bar button, .catalog-search button').evaluateAll(targets =>
@@ -199,25 +199,7 @@ try {
   );
 
   await page.mouse.move(0, 0);
-  await route('squircle-reel-card');
-  const reel = page.getByRole('button', { name: 'Glass Card Launch, 16:9' });
-  const transport = page.locator('[data-capsule-item="transport"]');
-  const pressed = (control) => control.getAttribute('aria-pressed');
-  await reel.focus();
-  const idle = (await pressed(reel)) === 'false';
-  await reel.press('Space');
-  const started = (await pressed(transport)) === 'true';
-  await reel.hover();
-  await reel.click();
-  const stopped = (await pressed(reel)) === 'false' && (await pressed(transport)) === 'false';
-  await transport.click();
-  const resumed = (await pressed(reel)) === 'true';
-  record(
-    'reel:shared-playback',
-    idle && started && stopped && resumed,
-    `Keyboard and dock share playback (idle=${idle}, started=${started}, stopped on hover click=${stopped}, resumed=${resumed})`,
-  );
-
+  await route('filmstrip-scrubber');
   const share = page.locator('[data-capsule-item="share"]');
   await share.click();
   const rejected = await share.getAttribute('aria-label');
@@ -232,18 +214,6 @@ try {
   await page.getByRole('region', { name: 'Agent run console' }).waitFor();
   const top = await page.locator('[data-stage-component="agent-run"]').evaluate((el) => el.scrollTop);
   record('run:initial-scroll', top === 0, `Run console opens at scroll position ${top}`);
-
-  for (const [id, key, expected] of [
-    ['integration-flow', 'ArrowRight', 'Linear'],
-    ['layer-stack', 'ArrowDown', 'Grounded in context'],
-    ['inspect-composer', 'ArrowDown', 'Toolbar row'],
-  ]) {
-    await route(id, 'illustrations');
-    const plate = page.locator(`[data-library-item="${id}"]`);
-    await plate.press(key);
-    const label = await plate.getAttribute('aria-label');
-    record(`${id}:keyboard`, label.includes(expected), label);
-  }
 
   await route('audio-track-chip');
   const audio = page.locator('.track-panel audio');
@@ -510,98 +480,6 @@ try {
   await page.getByRole('radio', { name: '4 stars' }).press('ArrowRight');
   record('rating:keys', await page.getByRole('radio', { name: '5 stars' }).isChecked(), 'Right selects the fifth star');
 
-  const readGlyphs = (view = page) => view.locator('canvas.glyph-art, .ascii-image canvas').evaluate(async el => {
-    await document.fonts.ready;
-    const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
-    const painted = () => el.getContext('2d').getImageData(0, 0, el.width, el.height).data.some((n, i) => i % 4 !== 3 && n !== 0);
-    // IntersectionObserver can deliver the first visible frame after the route mounts.
-    await frame();
-    await frame();
-    for (let i = 0; i < 30 && !painted(); i++) await frame();
-    const before = el.toDataURL();
-    for (let i = 0; i < 6; i++) await frame();
-    const after = el.toDataURL();
-    return { moving: before !== after, painted: painted(), after };
-  });
-  await page.goto(`${server.origin}/#view=library`);
-  const orbCard = page.locator('[data-library-card="components/ascii-orb"]');
-  await orbCard.scrollIntoViewIfNeeded();
-  await orbCard.locator('canvas').waitFor();
-  await page.waitForFunction(() => {
-    const canvas = document.querySelector('[data-library-card="components/ascii-orb"] canvas');
-    return canvas && canvas.width >= canvas.clientWidth &&
-      canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data.some((n, i) => i % 4 !== 3 && n !== 0);
-  });
-  const previewLive = await readGlyphs(orbCard);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  const previewStill = await readGlyphs(orbCard);
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  const previewResumed = await readGlyphs(orbCard);
-  record('library:orb-preview', previewLive.painted && previewLive.moving && previewStill.painted &&
-    !previewStill.moving && previewResumed.painted && previewResumed.moving,
-    'The catalog projection freezes and resumes without clearing its canvas or leaking an old frame');
-
-  await route('ascii-orb');
-  const animated = await readGlyphs();
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  const frozen = await readGlyphs();
-  await page.getByRole('radio', { name: 'Listen', exact: true }).click();
-  const listening = await readGlyphs();
-  record('ascii-orb:motion', animated.painted && animated.moving && frozen.painted && !frozen.moving &&
-    listening.painted && !listening.moving && frozen.after !== listening.after,
-    'Live frames change, reduced motion holds a distinct still frame per state');
-
-  await route('particle-text');
-  const hello = await readGlyphs();
-  await page.getByLabel('Particle text', { exact: true }).fill('你好');
-  const characters = await readGlyphs();
-  record('particle-text:edit', hello.painted && !hello.moving && characters.painted && !characters.moving &&
-    hello.after !== characters.after, 'Editing Latin text into CJK updates the still frame');
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-
-  await route('ascii-image');
-  const art = page.locator('.ascii-image pre');
-  const lines = async () => (await art.textContent()).split('\n');
-  const dense = await lines();
-  const stillImage = await readGlyphs();
-  const selection = await art.evaluate(el => {
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    const text = selection.toString();
-    selection.removeAllRanges();
-    return text;
-  });
-  await page.getByRole('radio', { name: '96', exact: true }).click();
-  const compact = await lines();
-  const nativeText = await art.evaluate(el => !el.parentElement.querySelector('canvas') &&
-    getComputedStyle(el).color !== 'rgba(0, 0, 0, 0)');
-  await page.getByRole('radio', { name: '256', exact: true }).click();
-  const medium = await lines();
-  const halftone = await readGlyphs();
-  record('ascii-image:density', nativeText && compact.every(row => row.length === 96) &&
-    medium.every(row => row.length === 256) && halftone.painted && !halftone.moving && halftone.after !== stillImage.after,
-    'Compact text is visible, higher densities have distinct still previews');
-  await page.getByRole('radio', { name: '512', exact: true }).click();
-  const copyArt = page.getByRole('button', { name: 'Copy ASCII text' });
-  const status = page.locator('[data-stage-component="ascii-image"] [role="status"]');
-  await page.evaluate(() => {
-    navigator.clipboard.writeText = async text => { window.copiedText = text; };
-  });
-  await copyArt.click();
-  const exactCopy = await page.evaluate(() => window.copiedText) === dense.join('\n');
-  await page.evaluate(() => {
-    navigator.clipboard.writeText = async () => { throw new DOMException('Denied', 'NotAllowedError'); };
-  });
-  await copyArt.click();
-  await status.filter({ hasText: 'Copy failed' }).waitFor({ state: 'attached', timeout: 3000 });
-  record('ascii-image:text', dense.every(row => row.length === 512) &&
-    stillImage.painted && !stillImage.moving && selection === dense.join('\n') &&
-    dense.length > compact.length && dense.some(row => row.trim()) && exactCopy && await status.textContent() === 'Copy failed',
-    `Columns ${dense[0].length} → ${compact[0].length} → ${medium[0].length} → ${dense[0].length}, exact copy=${exactCopy}, rejected write reported`);
-
   await route('image-palette');
   const swatches = page.getByRole('group', { name: 'Sampled colors' }).getByRole('button');
   await swatches.last().click();
@@ -611,48 +489,21 @@ try {
     'The preview returns five distinct colors and selecting one updates the value');
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(`${server.origin}/#component=squircle-reel-card&view=composed`);
+  await page.goto(`${server.origin}/#component=filmstrip-scrubber&view=composed`);
   const timeline = page.getByRole('slider', { name: 'Timeline playhead' });
-  const railSamples = () => timeline.locator('img').evaluateAll(async images => {
-    await Promise.all(images.map(image => image.decode()));
-    return {
-      unique: new Set(images.map(image => image.src)).size,
-      wide: images.every(image => image.naturalWidth > image.naturalHeight),
-      tall: images.every(image => image.naturalWidth < image.naturalHeight),
-    };
-  });
   await timeline.waitFor();
-  const wide = await railSamples();
-  const reelFrame = async () => {
+  const previewFrame = async () => {
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    return page.locator('.compose-editor canvas').first().evaluate(canvas => {
-      const sample = document.createElement('canvas');
-      sample.width = 48;
-      sample.height = 27;
-      const ctx = sample.getContext('2d');
-      ctx.drawImage(canvas, 0, 0, sample.width, sample.height);
-      return sample.toDataURL();
-    });
+    return page.locator('.compose-editor img').first().getAttribute('src');
   };
   await timeline.press('Home');
-  const startFrame = await reelFrame();
+  const startFrame = await previewFrame();
   await timeline.press('Shift+ArrowRight');
-  const nextFrame = await reelFrame();
+  const nextFrame = await previewFrame();
   await timeline.press('Home');
-  const rewindFrame = await reelFrame();
-  record('compose:seek', startFrame !== nextFrame && startFrame === rewindFrame,
+  const rewindFrame = await previewFrame();
+  record('compose:seek', Boolean(startFrame) && startFrame !== nextFrame && startFrame === rewindFrame,
     'The paused projection follows the playhead and returns to the same pose on rewind');
-  await page.locator('[data-seg-value="9:16"]').click();
-  await page.getByRole('button', { name: 'Glass Card Launch, 9:16' }).waitFor();
-  const tall = await railSamples();
-  await timeline.hover();
-  const portraitLoupe = await page.locator('.filmstrip-loupe-image').evaluate(async image => {
-    await image.decode();
-    return image.naturalHeight > image.naturalWidth && image.clientHeight > image.clientWidth &&
-      Math.abs(image.clientWidth / image.clientHeight - image.naturalWidth / image.naturalHeight) < 0.02;
-  });
-  record('compose:portrait', wide.wide && tall.tall && wide.unique === 12 && tall.unique === 12 && portraitLoupe,
-    'Twelve distinct samples follow the reel aspect ratio and the hover preview shows the full portrait');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 
   await route('flip-clock');
@@ -685,31 +536,6 @@ try {
   record('answer:grouped-citations', secondCited && (await excerpt.textContent()).includes('Runbook'),
     'ArrowRight opens the second reference, Escape restores the first');
 
-  await route('model-wheel', 'illustrations');
-  const wheel = page.getByRole('slider', { name: 'Model wheel' });
-  await wheel.press('End');
-  const last = await wheel.getAttribute('aria-valuemax');
-  const atEnd = (await wheel.getAttribute('aria-valuenow')) === last;
-  await wheel.press('ArrowDown');
-  const wrapped = (await wheel.getAttribute('aria-valuenow')) === '1';
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  const wheelValue = () => wheel.getAttribute('aria-valuenow');
-  await wheel.getByText('Quill 2').click();
-  const afterClick = await wheelValue();
-  const box = await wheel.boundingBox();
-  const cx = box.x + box.width / 2;
-  const cy = box.y + box.height / 2;
-  await page.mouse.move(cx, cy);
-  await page.mouse.down();
-  await page.mouse.move(cx, cy - box.height * 0.13, { steps: 6 });
-  await page.mouse.up();
-  const afterDrag = await wheelValue();
-  record('model-wheel:keyboard-click-drag',
-    atEnd && wrapped && afterClick === '2' && afterDrag === '3',
-    `End=${atEnd}, wrap=${wrapped}, click=${afterClick}, drag=${afterDrag}`,
-  );
-
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await route('prompt-box');
   const dispatch = page.getByRole('button', { name: 'Dispatch prompt' });
   await dispatch.click();
@@ -880,25 +706,24 @@ try {
     'Two touch drags change the theme once each and restore the original state');
 
   await phone.goto(`${server.origin}/#section=components&item=split-pane&view=stage`);
-  const divider = phone.getByRole('separator', { name: 'Title editor' });
+  const divider = phone.getByRole('separator', { name: 'Project files' });
   const pane = phone.locator('.split-pane');
   const initialHeight = await pane.evaluate(el => el.clientHeight);
   await dragAcross(divider, 64);
   const percent = Number(await divider.getAttribute('aria-valuenow'));
   await divider.press('End');
-  const previewFits = await pane.locator('strong').evaluate(el =>
-    el.scrollWidth <= el.clientWidth && el.offsetHeight <= 3 * parseFloat(getComputedStyle(el).lineHeight));
+  const previewFits = await pane.locator('pre, code').first().evaluate(el =>
+    el.scrollWidth <= el.clientWidth + 1 || getComputedStyle(el).overflowX !== 'visible');
   await divider.press('Home');
-  await phone.getByRole('textbox', { name: 'Title', exact: true }).fill('Fjord');
+  await pane.getByRole('treeitem', { name: 'title.css' }).click();
   record('split-pane:touch', previewFits && percent > 55 && await divider.getAttribute('aria-valuenow') === '20' &&
-    await pane.locator('strong').textContent() === 'Fjord' && await pane.evaluate(el => el.clientHeight) === initialHeight,
-    'Drag, End and Home resize the editor without shifting the panel. Edits reach the preview');
-  const previewIdle = await readGlyphs(phone);
-  await pane.getByRole('combobox', { name: 'Mode' }).selectOption('listening');
-  const previewListen = await readGlyphs(phone);
-  record('split-pane:preview', previewIdle.painted && previewListen.painted && !previewIdle.moving && !previewListen.moving &&
-    previewIdle.after !== previewListen.after && await pane.getByRole('img', { name: 'Voice · listening' }).isVisible(),
-    'Changing voice mode redraws the preview even with reduced motion at minimum editor width');
+    (await pane.textContent()).includes('title.css') && await pane.evaluate(el => el.clientHeight) === initialHeight,
+    'Drag, End and Home resize the editor without shifting the panel. File selection reaches the preview');
+  const beforeFile = await pane.locator('pre').innerText();
+  await pane.getByRole('treeitem', { name: 'cover.css' }).click();
+  const afterFile = await pane.locator('pre').innerText();
+  record('split-pane:preview', beforeFile !== afterFile && afterFile.includes('.cover'),
+    'Changing the selected file updates the code preview even at minimum editor width');
 
   await phone.goto(`${server.origin}/#section=components&item=image-cropper&view=stage`);
   await phone.locator('input[type="file"]').setInputFiles(path.join(ROOT, 'src/assets/gallery/eclipse.webp'));
@@ -979,20 +804,6 @@ try {
   const mobileRetryLight = await cropRetry(phone, 'light');
   record('image-cropper:retry', desktopRetryDark && desktopRetryLight && mobileRetryDark && mobileRetryLight,
     `Retry stayed inside the crop viewport and recovered after a broken image (desktop dark/light=${desktopRetryDark}/${desktopRetryLight}, mobile dark/light=${mobileRetryDark}/${mobileRetryLight})`);
-
-  await phone.goto(`${server.origin}/#section=components&item=particle-text&view=stage`);
-  const touchGlyphs = phone.locator('canvas.glyph-art');
-  const held = await readGlyphs(phone);
-  await touchGlyphs.tap();
-  const unchanged = await readGlyphs(phone);
-  await phone.emulateMedia({ reducedMotion: 'no-preference' });
-  // Let the squares settle before testing the tap.
-  await phone.waitForTimeout(1600);
-  const resting = await readGlyphs(phone);
-  await touchGlyphs.tap();
-  const scattered = await readGlyphs(phone);
-  record('particle-text:touch', held.painted && held.after === unchanged.after && !resting.moving && scattered.moving,
-    'Reduced motion stays still, tapping settled text displaces nearby particles');
 
   for (const [id, selector] of [
     ['trend-chart', '[aria-roledescription="chart"]'],

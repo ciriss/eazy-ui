@@ -1,6 +1,4 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { preload } from 'react-dom';
-import saturn from '../assets/saturn.webp';
 import {
   ArrowUpRight, CaretDown, Command, Waveform, Funnel, ListDashes,
   MagnifyingGlass, Moon, SquaresFour, Sun, X,
@@ -51,7 +49,7 @@ function readCatalog() {
 
 // Previews that lay out their own content to fill the card.
 const ARTWORK = [
-  'ascii-orb', 'particle-text', 'flip-clock', 'ascii-image',
+  'flip-clock',
 ];
 const PREVIEW_WIDTH: Partial<Record<PrimitiveId, number>> = {
   'trend-chart': 760, 'usage-meter': 390, 'agent-plan': 380, 'prompt-box': 410, 'audio-track-chip': 360, 'thinking-loader': 390,
@@ -109,9 +107,6 @@ function StagePreview({ entry }: { entry: LibraryEntry }) {
     resize.observe(content);
     return () => resize.disconnect();
   }, [mounted, width]);
-
-  // Start the image alongside the lazy renderer, only once its card is near the viewport.
-  if (mounted && entry.id === 'ascii-image') preload(saturn, { as: 'image', crossOrigin: 'anonymous' });
 
   return (
     <div ref={hostRef} inert className="preview-host">

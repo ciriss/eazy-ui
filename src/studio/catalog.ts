@@ -86,17 +86,13 @@ const COLLECTIONS = [
   {
     id: 'media', label: 'Media previews',
     items: [
-      'squircle-reel-card', 'filmstrip-scrubber',
+      'filmstrip-scrubber',
       'contact-sheet', 'before-after-curtain',
     ],
   },
   {
     id: 'editing', label: 'Image controls',
     items: ['image-cropper', 'focal-point'],
-  },
-  {
-    id: 'visuals', label: 'Visual effects',
-    items: ['particle-text', 'ascii-orb', 'ascii-image'],
   },
 ] satisfies { id: string; label: string; items: PrimitiveId[] }[];
 

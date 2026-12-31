@@ -14,7 +14,6 @@ const SECTION_SOURCE_DIRS: Record<LibrarySection, string> = {
   components: 'src/components',
   screens: 'src/screens',
   blocks: 'src/blocks',
-  illustrations: 'src/illustrations',
   motion: 'src/motion',
 };
 
@@ -22,7 +21,6 @@ const STUDIO_ONLY_PRIMITIVES = new Set<PrimitiveId>([
   'prompt-box',
   'thinking-trace',
   'chat-stream',
-  'squircle-reel-card',
   'filmstrip-scrubber',
   'stage-capsule',
   'trace-sidebar',

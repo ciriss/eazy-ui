@@ -2394,12 +2394,12 @@ async function main() {
     options = parseArguments(argv);
   } catch (error) {
     console.error(`Visual verifier: ${error instanceof Error ? error.message : error}`);
-    console.error('Usage: node scripts/verify-visual.mjs [--views=desktop,mobile] [--themes=dark,light] [--sections=components,screens,blocks,illustrations,motion] [--ids=a,b] [--out=artifacts/verify]');
+    console.error('Usage: node scripts/verify-visual.mjs [--views=desktop,mobile] [--themes=dark,light] [--sections=components,screens,blocks,motion] [--ids=a,b] [--out=artifacts/verify]');
     process.exitCode = 1;
     return;
   }
   if (options.help) {
-    console.log('Usage: node scripts/verify-visual.mjs [--views=desktop,mobile] [--themes=dark,light] [--sections=components,screens,blocks,illustrations,motion] [--ids=a,b] [--out=artifacts/verify]');
+    console.log('Usage: node scripts/verify-visual.mjs [--views=desktop,mobile] [--themes=dark,light] [--sections=components,screens,blocks,motion] [--ids=a,b] [--out=artifacts/verify]');
     return;
   }
 
@@ -2547,7 +2547,7 @@ async function main() {
         `could not read the library sections: ${error instanceof Error ? error.message : error}`,
       );
     }
-    const knownSections = ['components', 'screens', 'blocks', 'illustrations', 'motion'];
+    const knownSections = ['components', 'screens', 'blocks', 'motion'];
     const sectionFilter =
       options.sections && options.sections.length > 0 ? options.sections : knownSections;
     const unknownSections = sectionFilter.filter((section) => !knownSections.includes(section));

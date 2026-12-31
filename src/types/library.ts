@@ -1,23 +1,15 @@
 /**
  * Library taxonomy: the studio is no longer a single primitive list. It mirrors
- * the five surfaces a component library for AI products actually needs —
- * components, screens, blocks, illustrations, motion — while every entry keeps
+ * the four surfaces a component library for AI products actually needs —
+ * components, screens, blocks, motion — while every entry keeps
  * the eazy-ui identity (a cool neutral shell, an indigo accent, live
  * presentation, six real interactive states where interaction exists).
  */
-export type LibrarySection = 'components' | 'screens' | 'blocks' | 'illustrations' | 'motion';
+export type LibrarySection = 'components' | 'screens' | 'blocks' | 'motion';
 
 export type ScreenId = 'agent-run' | 'approval-inbox' | 'usage-dashboard';
 
 export type BlockId = 'kpi-board' | 'mission-timeline' | 'agent-overview';
-
-export type IllustrationId =
-  | 'agent-team'
-  | 'integration-flow'
-  | 'layer-stack'
-  | 'inspect-composer'
-  | 'voice-capture'
-  | 'model-wheel';
 
 export type MotionId =
   | 'grid-background'
@@ -27,7 +19,7 @@ export type MotionId =
   | 'tilt-card'
   | 'blur-crossfade';
 
-export type SectionItemId = ScreenId | BlockId | IllustrationId | MotionId;
+export type SectionItemId = ScreenId | BlockId | MotionId;
 
 /** Metadata every non-component library item carries. */
 export interface SectionItemMeta<Id extends string = SectionItemId> {

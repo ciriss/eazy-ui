@@ -227,27 +227,6 @@ export const NEW_PRIMITIVE_META: PrimitiveMetaSeed[] = [
 
   // ---- CREATIVE
   {
-    id: 'ascii-orb',
-    name: 'AsciiOrb',
-    category: 'CREATIVE',
-    summary: 'A cloud of fine particles that changes shape with each voice state.',
-    available: true,
-  },
-  {
-    id: 'particle-text',
-    name: 'ParticleText',
-    category: 'CREATIVE',
-    summary: 'Tiny squares scatter and settle into the letters of a word.',
-    available: true,
-  },
-  {
-    id: 'ascii-image',
-    name: 'AsciiImage',
-    category: 'CREATIVE',
-    summary: 'Convert an image to selectable ASCII text with a halftone preview at high densities.',
-    available: true,
-  },
-  {
     id: 'blend-pad',
     name: 'BlendPad',
     category: 'CREATIVE',

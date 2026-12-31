@@ -30,8 +30,6 @@ export {
 export { AgentPlan, type AgentPlanProps, type PlanStep } from './components/AgentPlan';
 export { AiAnswer, type AiAnswerProps, type AnswerSource } from './components/AiAnswer';
 export { ApprovalCard, type ApprovalCardProps } from './components/ApprovalCard';
-export { AsciiImage, type AsciiImageProps } from './components/AsciiImage';
-export { AsciiOrb, type AsciiOrbProps } from './components/AsciiOrb';
 export { Avatar, type AvatarProps } from './components/Avatar';
 export { Badge, type BadgeProps } from './components/Badge';
 export { BeatGrid, type BeatGridProps, type BeatPattern } from './components/BeatGrid';
@@ -56,7 +54,6 @@ export { MessageActions, type MessageActionsProps } from './components/MessageAc
 export { ModelDuel, type ModelDuelProps } from './components/ModelDuel';
 export { MultiSelect, type MultiSelectProps } from './components/MultiSelect';
 export { NumberInput, type NumberInputProps } from './components/NumberInput';
-export { ParticleText, type ParticleTextProps } from './components/ParticleText';
 export { PasswordField, type PasswordFieldProps } from './components/PasswordField';
 export { PinInput, type PinInputProps } from './components/PinInput';
 export { PrecisionSlider, type PrecisionSliderProps } from './components/PrecisionSlider';

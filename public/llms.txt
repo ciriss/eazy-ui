@@ -14,7 +14,7 @@
 - Public component props intentionally omit className and style; compose external spacing and grids with Stack, Grid, Surface, Section, and Page.
 - Every interactive component supports pointer, touch (>= 24x24 CSS px hit targets), keyboard navigation, and reduced motion via useStudioReducedMotion().
 
-## Components (102)
+## Components (98)
 
 ### INPUT & REASONING
 
@@ -26,7 +26,6 @@
 
 ### STAGE & MEDIA
 
-- **SquircleReelCard** (`#section=components&item=squircle-reel-card&view=stage`) — Framed 16:9 and 9:16 video card with hover playback. [Studio module (src/components/SquircleReelCard.tsx)]
 - **FilmstripScrubber** (`#section=components&item=filmstrip-scrubber&view=stage`) — Interactive video timeline with frame preview and chapter markers. [Studio module (src/components/FilmstripScrubber.tsx)]
 - **StageCapsule** (`#section=components&item=stage-capsule&view=stage`) — Floating control bar for playback, aspect ratio, view, and sharing. [Studio module (src/components/StageCapsule.tsx)]
 
@@ -119,9 +118,6 @@
 
 ### CREATIVE
 
-- **AsciiOrb** (`#section=components&item=ascii-orb&view=stage`) — A cloud of fine particles that changes shape with each voice state. [export { AsciiOrb } (src/components/AsciiOrb.tsx)]
-- **ParticleText** (`#section=components&item=particle-text&view=stage`) — Tiny squares scatter and settle into the letters of a word. [export { ParticleText } (src/components/ParticleText.tsx)]
-- **AsciiImage** (`#section=components&item=ascii-image&view=stage`) — Convert an image to selectable ASCII text with a halftone preview at high densities. [export { AsciiImage } (src/components/AsciiImage.tsx)]
 - **BlendPad** (`#section=components&item=blend-pad&view=stage`) — Blend four inputs on a two-dimensional pad and read their individual weights. [export { BlendPad } (src/components/BlendPad.tsx)]
 - **BeatGrid** (`#section=components&item=beat-grid&view=stage`) — Program a repeating rhythm and play it with synthesized percussion. [export { BeatGrid } (src/components/BeatGrid.tsx)]
 - **EditReview** (`#section=components&item=edit-review&view=stage`) — Review suggested edits in context and accept, reject or undo each change. [export { EditReview } (src/components/EditReview.tsx)]
@@ -162,15 +158,6 @@
 - **KPI Board** (`#section=blocks&item=kpi-board&view=stage`) — The top row of a dashboard: three stat cards with rolling numbers and a trend line that follows the selected range. [src/blocks/KpiBoard.tsx]
 - **Mission Timeline** (`#section=blocks&item=mission-timeline&view=stage`) — Every agent on one clock: one lane per agent with the work it ran, the approvals it waits on and handoffs between lanes. [src/blocks/MissionTimeline.tsx]
 - **Agent Overview** (`#section=blocks&item=agent-overview&view=stage`) — One agent dashboard: what it did, what it cost, how fast it answers and when it runs next, in one grid. [src/blocks/AgentOverview.tsx]
-
-## Illustrations (6)
-
-- **Agent Team** (`#section=illustrations&item=agent-team&view=stage`) — A prompt typing itself, then branching into three named agents with their own tool marks. [src/illustrations/AgentTeam.tsx]
-- **Integration Flow** (`#section=illustrations&item=integration-flow&view=stage`) — Five tools connect to the analysis hub along curved paths. [src/illustrations/IntegrationFlow.tsx]
-- **Layer Stack** (`#section=illustrations&item=layer-stack&view=stage`) — Choose a layer to highlight its position in a five-level isometric stack. [src/illustrations/LayerStack.tsx]
-- **Inspect Composer** (`#section=illustrations&item=inspect-composer&view=stage`) — Inspect the three rows of a prompt composer on a measured grid. [src/illustrations/InspectComposer.tsx]
-- **Voice Capture** (`#section=illustrations&item=voice-capture&view=stage`) — A dictation panel with a running timer and a playhead crossing the waveform. [src/illustrations/VoiceCapture.tsx]
-- **Model Wheel** (`#section=illustrations&item=model-wheel&view=stage`) — A wheel for choosing a model by name and specialty. [src/illustrations/ModelWheel.tsx]
 
 ## Motion Plates (6)
 

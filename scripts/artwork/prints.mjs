@@ -6,7 +6,7 @@ import { miniatures } from './miniatures.mjs';
 const { night, marine, lapis, cobalt, azure, frost, snow } = INK;
 const spectrum = [night, marine, lapis, cobalt, azure, frost, snow];
 const graphite = [GRAPHITE.night, GRAPHITE.marine, GRAPHITE.lapis, GRAPHITE.cobalt, GRAPHITE.azure, GRAPHITE.frost, GRAPHITE.snow];
-const QUIET = new Set(['cut', 'focus', 'saturn']);
+const QUIET = new Set(['cut', 'focus']);
 
 // Offline pigment, in a 1,000-unit-wide frame. Wet samples cover earlier
 // samples in draw order. A glancing surface can therefore both cast a

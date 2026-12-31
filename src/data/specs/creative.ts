@@ -1,9 +1,6 @@
 import type { PrimitiveSpec } from '../../types/studio';
 
 type GroupId =
-  | 'ascii-orb'
-  | 'particle-text'
-  | 'ascii-image'
   | 'blend-pad'
   | 'beat-grid'
   | 'edit-review'
@@ -12,35 +9,6 @@ type GroupId =
   | 'flip-clock';
 
 export const CREATIVE_SPECS: Record<GroupId, PrimitiveSpec> = {
-  'ascii-orb': {
-    props: [
-      { name: 'variant', type: "'orb' | 'spectrum'", default: "'orb'", description: 'A rotating point cloud or a layered waveform.' },
-      { name: 'state', type: "'idle' | 'listening' | 'thinking' | 'speaking'", default: "'idle'", description: 'Conversation state that sets the shape and speed.' },
-      { name: 'level', type: 'number', description: 'Optional amplitude from 0 to 1.' },
-      { name: 'paused', type: 'boolean', default: 'false', description: 'Draw a still frame without pointer motion.' },
-      { name: 'label', type: 'string', description: 'Accessible description of the current state.' },
-    ],
-    notes: 'The dots follow the supplied level or a simulated speaking rhythm. The component never opens a microphone. Motion pauses offscreen and in reduced motion.',
-  },
-  'particle-text': {
-    props: [
-      { name: 'text', type: 'string', description: 'A short word or phrase to draw and announce.' },
-      { name: 'paused', type: 'boolean', default: 'false', description: 'Keep the text still, including during updates.' },
-    ],
-    notes: 'Tap or move the pointer to scatter nearby squares. They settle back into the text. Reduced motion displays the finished word immediately.',
-  },
-  'ascii-image': {
-    props: [
-      { name: 'src', type: 'string', description: 'Readable image URL or a local object URL.' },
-      { name: 'alt', type: 'string', description: 'Text alternative for the image.' },
-      { name: 'columns', type: 'number', default: '512', description: 'Width in characters, from 16 to 512.' },
-      { name: 'invert', type: 'boolean', default: 'false', description: 'Give darker pixels denser characters.' },
-      { name: 'colorize', type: 'boolean', default: 'false', description: 'Use the source colors for dense dots. Character selection and clipboard output stay plain text.' },
-      { name: 'reveal', type: 'boolean', default: 'false', description: 'Reveal the highlights first in previews above 128 columns. Skipped in reduced motion.' },
-      { name: 'onTextChange', type: '(text: string) => void', description: 'Receives the generated lines, or an empty string while unavailable.' },
-    ],
-    notes: 'Up to 128 columns, the preview shows the characters directly. At higher densities it uses dots. Both previews preserve selectable ASCII text. Transparent pixels stay blank. Remote images must allow canvas access.',
-  },
   'blend-pad': {
     props: [
       { name: 'labels', type: '[string, string, string, string]', description: 'Top left, top right, bottom left and bottom right.' },

@@ -31,8 +31,6 @@ import { RevisionStack } from '../../src/components/RevisionStack';
 import { UndoToastSpecimen } from '../../src/components/SpecimenStage';
 import { UndoToast } from '../../src/components/UndoToast';
 import { RunControls } from '../../src/components/RunControls';
-import { REEL_PRESETS } from '../../src/data/primitives';
-import { SquircleReelCard } from '../../src/components/SquircleReelCard';
 import { TagInput } from '../../src/components/TagInput';
 import { IconButton, TactileButton } from '../../src/components/TactileButton';
 import { TextField } from '../../src/components/TextField';
@@ -152,14 +150,14 @@ it('prefers direct command names and only matches abbreviations in names', () =>
     { id: 'a', label: 'Spinner', group: 'Controls', keywords: 'running loading indicator' },
     { id: 'b', label: 'Agent Run', group: 'Screens' },
     { id: 'c', label: 'RunControls', group: 'Controls' },
-    { id: 'd', label: 'SquircleReelCard', group: 'Video' },
+    { id: 'd', label: 'FilmstripScrubber', group: 'Video' },
   ]} />);
   const query = screen.getByRole('combobox');
   fireEvent.change(query, { target: { value: ' Run ' } });
   expect(screen.getAllByRole('option').map(option => option.textContent)).toEqual(['RunControls', 'Agent Run']);
   fireEvent.change(query, { target: { value: 'loading' } });
   expect(screen.getByRole('option').textContent).toBe('Spinner');
-  fireEvent.change(query, { target: { value: 'sqrc' } });
+  fireEvent.change(query, { target: { value: 'flsc' } });
   fireEvent.keyDown(query, { key: 'Escape', isComposing: true });
   expect(close).not.toHaveBeenCalled();
   fireEvent.keyDown(query, { key: 'Enter' });
@@ -216,22 +214,6 @@ it('shows transport only for playable tracks and keeps manual waveform seeking',
   rerender(<AudioTrackChip />);
   expect(screen.getByRole('button', { name: 'Play soundtrack preview' })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Replace soundtrack file' })).toBeNull();
-});
-
-it('shows the decoded video duration and restores the animation clock on fallback', () => {
-  const videoPreset = { ...REEL_PRESETS[0], videoSrc: '/demo-reel.mp4' };
-  const { container, rerender } = render(<SquircleReelCard preset={videoPreset} durationMs={8000} />);
-  const video = container.querySelector('video')!;
-  vi.spyOn(video, 'pause').mockImplementation(() => {});
-  Object.defineProperty(video, 'duration', { value: 62.3 });
-  fireEvent.loadedData(video);
-  expect(screen.getByText('01:02')).toBeTruthy();
-  fireEvent.error(video);
-  expect(screen.getByText('00:08')).toBeTruthy();
-  rerender(<SquircleReelCard preset={videoPreset} preferProcedural />);
-  expect(screen.getByText('00:06')).toBeTruthy();
-  rerender(<SquircleReelCard preset={videoPreset} />);
-  expect(container.querySelector('video')).toBeTruthy();
 });
 
 describe('keyboard and disabled-state regressions', () => {

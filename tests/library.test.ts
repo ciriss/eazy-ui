@@ -1,12 +1,11 @@
-// Library taxonomy contract: the five sections, their metadata and the
-// component/screen/block/illustration/motion registries that drive the index.
+// Library taxonomy contract: the four sections, their metadata and the
+// component/screen/block/motion registries that drive the index.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   BLOCK_ITEMS,
   COMPONENT_CATEGORY_ORDER,
-  ILLUSTRATION_ITEMS,
   LIBRARY_ENTRIES,
   LIBRARY_SECTION_COUNTS,
   LIBRARY_TOTAL,
@@ -25,7 +24,6 @@ import type { LibrarySection, SectionItemMeta } from '../src/types/library';
 const SECTION_MODULE_DIRS: Record<Exclude<LibrarySection, 'components'>, string> = {
   screens: 'screens',
   blocks: 'blocks',
-  illustrations: 'illustrations',
   motion: 'motion',
 };
 
@@ -39,13 +37,12 @@ function pascalCase(id: string): string {
 const SECTION_REGISTRIES: Record<Exclude<LibrarySection, 'components'>, SectionItemMeta[]> = {
   screens: SCREEN_ITEMS,
   blocks: BLOCK_ITEMS,
-  illustrations: ILLUSTRATION_ITEMS,
   motion: MOTION_ITEMS,
 };
 
 describe('library sections', () => {
-  it('declares all five sections in order with labels', () => {
-    expect(SECTION_ORDER).toEqual(['components', 'screens', 'blocks', 'illustrations', 'motion']);
+  it('declares all four sections in order with labels', () => {
+    expect(SECTION_ORDER).toEqual(['components', 'screens', 'blocks', 'motion']);
     for (const section of SECTION_ORDER) {
       expect(SECTION_LABELS[section].trim().length).toBeGreaterThan(0);
     }
@@ -61,7 +58,6 @@ describe('library sections', () => {
     expect(LIBRARY_SECTION_COUNTS.components).toBe(STUDIO_PRIMITIVES.length);
     expect(LIBRARY_SECTION_COUNTS.screens).toBe(SCREEN_ITEMS.length);
     expect(LIBRARY_SECTION_COUNTS.blocks).toBe(BLOCK_ITEMS.length);
-    expect(LIBRARY_SECTION_COUNTS.illustrations).toBe(ILLUSTRATION_ITEMS.length);
     expect(LIBRARY_SECTION_COUNTS.motion).toBe(MOTION_ITEMS.length);
     const sum = Object.values(LIBRARY_SECTION_COUNTS).reduce((total, count) => total + count, 0);
     expect(LIBRARY_TOTAL).toBe(sum);

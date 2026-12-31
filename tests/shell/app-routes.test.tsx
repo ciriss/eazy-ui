@@ -65,10 +65,10 @@ describe('initial hash route', () => {
     );
   });
 
-  it('opens an illustrations spec from #section/item/view', async () => {
-    await renderAppAt('#section=illustrations&item=layer-stack&view=spec');
+  it('opens a motion spec from #section/item/view', async () => {
+    await renderAppAt('#section=motion&item=grid-background&view=spec');
     await waitFor(() =>
-      expect(document.querySelector('[data-spec-section="layer-stack"]')).not.toBeNull(),
+      expect(document.querySelector('[data-spec-section="grid-background"]')).not.toBeNull(),
     );
     expect(document.querySelectorAll('[data-spec-section]').length).toBe(1);
     expect(screen.getByText('Build notes')).toBeTruthy();
