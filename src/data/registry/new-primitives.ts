@@ -341,14 +341,6 @@ export const NEW_PRIMITIVE_META: PrimitiveMetaSeed[] = [
     keys: 'esc close',
   },
   {
-    id: 'image-cropper',
-    name: 'ImageCropper',
-    category: 'GENERAL',
-    summary: 'Crop a square image with pan and zoom. Read the result in source pixels.',
-    available: true,
-    keys: '↑ ↓ ← → pan',
-  },
-  {
     id: 'time-range',
     name: 'TimeRange',
     category: 'GENERAL',
@@ -416,14 +408,6 @@ export const NEW_PRIMITIVE_META: PrimitiveMetaSeed[] = [
     summary: 'Edit angle and colors, then copy the CSS gradient.',
     available: true,
     keys: '← → rotate',
-  },
-  {
-    id: 'focal-point',
-    name: 'FocalPoint',
-    category: 'CREATION STUDIO',
-    summary: 'Choose the part of an image that should stay in view when cropped.',
-    available: true,
-    keys: '↑ ↓ ← → move',
   },
   {
     id: 'aspect-ratio-picker',

@@ -10,7 +10,7 @@ import {
 } from '../data/primitives';
 import type { AspectRatioMode } from '../types/studio';
 import { ChatStream } from './ChatStream';
-import { FilmstripScrubber, ScrubberTransport } from './FilmstripScrubber';
+import { PrecisionSlider } from './PrecisionSlider';
 
 export interface ComposedShowcaseProps {
   aspectRatio: AspectRatioMode;
@@ -22,7 +22,6 @@ export function ComposedShowcase({
 }: ComposedShowcaseProps) {
   const forcedState = useForcedState();
   const reducedMotion = useStudioReducedMotion();
-  const [playing, setPlaying] = useState(false);
   const [playheadMs, setPlayheadMs] = useState(2600);
   const [transcript, setTranscript] = useState<ChatMessage[]>(CHAT_TRANSCRIPT);
 
@@ -69,11 +68,9 @@ export function ComposedShowcase({
         >
           <span
             aria-hidden="true"
-            className={`grain-dot h-1.5 w-1.5 ${
-              playing ? 'bg-[var(--accent)]' : 'bg-[var(--ink-4)]'
-            }`}
+            className="grain-dot h-1.5 w-1.5 bg-[var(--ink-4)]"
           />
-          {playing ? 'Live' : 'Paused'}
+          Paused
         </span>
       </div>
 
@@ -104,27 +101,19 @@ export function ComposedShowcase({
                 ) : null}
               </figure>
             </ForcedState>
-
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <ScrubberTransport
-                playing={playing}
-                onToggle={() => setPlaying((prev) => !prev)}
-                reducedMotion={reducedMotion}
-              />
-            </div>
           </div>
 
           <div className="shrink-0">
             <ForcedState state={forcedState === 'disabled' ? 'disabled' : 'default'}>
-              <FilmstripScrubber
-                frames={frames}
-                valueMs={playheadMs}
-                onSeek={(ms) => {
-                  setPlayheadMs(ms);
-                  setPlaying(false);
-                }}
-                durationMs={FILMSTRIP_DURATION_MS}
-                className="compose-scrubber"
+              <PrecisionSlider
+                label="Playhead"
+                min={0}
+                max={FILMSTRIP_DURATION_MS}
+                step={100}
+                value={playheadMs}
+                defaultValue={2600}
+                unit="ms"
+                onChange={setPlayheadMs}
               />
             </ForcedState>
           </div>

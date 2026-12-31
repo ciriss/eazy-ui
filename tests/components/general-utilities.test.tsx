@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { CodeBlock, FileTree, ImageCropper, MultiSelect, PasswordField, Rating, SplitPane, TimeRange } from '../../src';
+import { CodeBlock, FileTree, MultiSelect, PasswordField, Rating, SplitPane, TimeRange } from '../../src';
 
 it('keeps filtered selections and never toggles unavailable choices', async () => {
   const user = userEvent.setup();
@@ -164,28 +164,4 @@ it('keeps collapsed blocks at twelve complete lines and expands the rest', async
   await user.click(screen.getByRole('button', { name: 'Expand code' }));
   expect(container.querySelectorAll('.code-row')).toHaveLength(18);
   expect(container.textContent).toContain('line 18');
-});
-
-it('reports image-space coordinates, clamps a zoomed edge and clears a failed replacement', () => {
-  const change = vi.fn();
-  const { rerender } = render(<ImageCropper alt="View" src="view.png" onChange={change} />);
-  const zoom = screen.getByLabelText<HTMLInputElement>('Zoom');
-  expect(zoom.disabled).toBe(true);
-  const image = screen.getByRole('img', { hidden: true });
-  Object.defineProperties(image, { naturalWidth: { value: 1200 }, naturalHeight: { value: 800 } });
-  fireEvent.load(image);
-  expect(change).toHaveBeenLastCalledWith({ x: 280, y: 80, size: 640 });
-  fireEvent.change(zoom, { target: { value: '2' } });
-  expect(change).toHaveBeenLastCalledWith({ x: 400, y: 200, size: 400 });
-  fireEvent.change(screen.getByLabelText('Crop left'), { target: { value: '800' } });
-  fireEvent.change(zoom, { target: { value: '1' } });
-  expect(change).toHaveBeenLastCalledWith({ x: 400, y: 0, size: 800 });
-  rerender(<ImageCropper src="bad.png" alt="View" onChange={change} />);
-  expect(zoom.disabled).toBe(true);
-  fireEvent.error(screen.getByRole('img', { hidden: true }));
-  expect(change).toHaveBeenLastCalledWith(null);
-  expect(screen.getByRole('alert').textContent).toContain('Image unavailable');
-  const retry = screen.getByRole('button', { name: 'Retry' });
-  expect(retry).toBeTruthy();
-  expect(retry.closest('[aria-disabled="true"]')).toBeNull();
 });

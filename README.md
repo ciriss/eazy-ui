@@ -10,7 +10,7 @@ An open-source React component studio and reference library for AI products, fea
 
 `eazy-ui` ships as a self-contained interactive Studio web app alongside reusable React 19 + TypeScript source modules:
 
-- **98 Components** across 11 functional categories — covering human-in-the-loop agent workflows (`ApprovalCard`, `AgentPlan`, `ToolCallCard`, `TraceWaterfall`, `ContextWindow`, `AiAnswer`, `ModelDuel`, `EditReview`, `BranchMap`, `MemoryNote`), data visualization (`TrendChart`, `StatCard`, `UsageMeter`, `DataTable`, `Heatmap`, `Sparkline`, `TokenMeter`), general application controls (`Combobox`, `MultiSelect`, `DateRangePicker`, `DatePicker`, `TimeRange`, `Dialog`, `Drawer`, `SplitPane`, `FileTree`, `CodeBlock`, `ImageCropper`, `SearchField`, `TextArea`, `SelectList`), and remaining creative studio controls (`FlipClock`, `VoiceMeter`, `BeatGrid`, `BlendPad`).
+- **93 Components** across 11 functional categories — covering human-in-the-loop agent workflows (`ApprovalCard`, `AgentPlan`, `ToolCallCard`, `TraceWaterfall`, `ContextWindow`, `AiAnswer`, `ModelDuel`, `EditReview`, `BranchMap`, `MemoryNote`), data visualization (`TrendChart`, `StatCard`, `UsageMeter`, `DataTable`, `Heatmap`, `Sparkline`, `TokenMeter`), general application controls (`Combobox`, `MultiSelect`, `DateRangePicker`, `DatePicker`, `TimeRange`, `Dialog`, `Drawer`, `SplitPane`, `FileTree`, `CodeBlock`, `SearchField`, `TextArea`, `SelectList`), and remaining creative studio controls (`FlipClock`, `VoiceMeter`, `BeatGrid`, `BlendPad`).
 - **3 Full Screens** (`Agent Run`, `Approval Inbox`, `Usage Dashboard`) and **3 Composable Blocks** (`KPI Board`, `Agent Overview`, `Mission Timeline`).
 - **6 Motion Plates** built on the same token palette and reduced-motion rules.
 - **Six-State Stage & Spec Inspector**: every component can be operated live or inspected across `Default`, `Hover`, `Focus`, `Active`, `Disabled`, and `Loading` states in both themes, with keyboard shortcuts, prop definitions, and exact source file paths.
@@ -61,7 +61,7 @@ You can also deploy the generated `dist/` directory to any other static host (Ve
 
 `eazy-ui` is distributed as an open-source reference repository rather than a pre-compiled npm package. Every item's **Spec** / **Notes** view displays its exact file path and whether it is part of the public barrel export:
 
-- **Public barrel (`src/index.ts`)**: re-exports `ThemeProvider`, `useTheme`, layout primitives (`Page`, `Section`, `Stack`, `Grid`, `Surface`, `Heading`, `Text`, `KeyValue`), and 73 standalone component modules with complete TypeScript prop types.
+- **Public barrel (`src/index.ts`)**: re-exports `ThemeProvider`, `useTheme`, layout primitives (`Page`, `Section`, `Stack`, `Grid`, `Surface`, `Heading`, `Text`, `KeyValue`), and 71 standalone component modules with complete TypeScript prop types.
 - **Studio compositions & plates**: composite Studio modules (listed in `INTERNAL_COMPONENT_MODULES` in `scripts/checks/context.mjs`) and full screens/blocks live in `src/components/`, `src/screens/`, `src/blocks/`, and `src/motion/` as copy-and-adapt reference implementations.
 - **Styling & layout boundary**: components consume CSS custom properties from [src/styles/tokens.css](src/styles/tokens.css) (`:root` dark theme and `[data-theme="light"]` light theme) and shared surface utilities in [src/index.css](src/index.css) with Tailwind CSS v4. Public component props intentionally omit `className` and `style` (enforced by [tests/api-surface.test.ts](tests/api-surface.test.ts)) so visual hierarchy and spacing are composed externally via layout primitives (`Stack`, `Grid`, `Surface`, `Section`, `Page`).
 
@@ -86,7 +86,7 @@ node scripts/artwork/render.mjs
 
 ## Documentation
 
-- [Design Specification (中文)](docs/design.md) — authoritative visual and interaction rules for the full Studio catalog, including motion, media, and image controls.
+- [Design Specification (中文)](docs/design.md) — authoritative visual and interaction rules for the full Studio catalog, including motion.
 - [Design & Review Notes (中文)](docs/design-review.md) — historical Rounds 1–6 review log, before/after comparisons, and earlier checklists.
 - [Factory docs](docs/factory/BOARD.md) — design trade-offs, PR pass conditions, evidence rules, and the task board.
 - [Contributing Guide](CONTRIBUTING.md) — local workflow, contract rules, and verification requirements for pull requests.

@@ -48,7 +48,6 @@ export { EmptyState, type EmptyStateProps } from './components/EmptyState';
 export { FileDropzone, type FileDropzoneProps } from './components/FileDropzone';
 export { FileTree, type FileTreeProps, type FileTreeItem } from './components/FileTree';
 export { FlipClock, type FlipClockProps } from './components/FlipClock';
-export { ImageCropper, type ImageCropperProps, type ImageCrop } from './components/ImageCropper';
 export { InlineAlert, type InlineAlertProps } from './components/InlineAlert';
 export { MessageActions, type MessageActionsProps } from './components/MessageActions';
 export { ModelDuel, type ModelDuelProps } from './components/ModelDuel';
@@ -87,7 +86,6 @@ export { TrendChart, type TrendChartProps, type TrendSeries } from './components
 export { UsageMeter, type UsageCategory, type UsageMeterProps } from './components/UsageMeter';
 export { ImagePalette, type ImagePaletteProps } from './components/ImagePalette';
 export { GradientEditor, type GradientEditorProps, type GradientValue } from './components/GradientEditor';
-export { FocalPoint, type FocalPointProps } from './components/FocalPoint';
 export { AspectRatioPicker, type AspectRatioPickerProps } from './components/AspectRatioPicker';
 export { SketchPad, type SketchPadProps } from './components/SketchPad';
 export { CopyButton, type CopyButtonProps } from './components/CopyButton';

@@ -73,35 +73,6 @@
 .ratio-picker[aria-disabled="true"] label { cursor: default; opacity: var(--opacity-disabled); }
 .ratio-picker[data-state="loading"] { opacity: var(--opacity-disabled); }
 
-.focal-point .control-plane { aspect-ratio: auto; overflow: clip; }
-.focal-point img { width: 100%; height: auto; display: block; }
-.focal-cross { position: absolute; pointer-events: none; }
-.focal-cross::before, .focal-cross::after {
-  content: "";
-  position: absolute;
-  background: var(--ink-on-media);
-  opacity: 0.7;
-  translate: -50% -50%;
-}
-.focal-cross::before { width: 200vw; height: 1px; }
-.focal-cross::after { height: 200vh; width: 1px; }
-.focal-point .plane-pin {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: transparent;
-  box-shadow: 0 0 0 4px var(--media-scrim);
-}
-.focal-point .plane-pin::after { display: none; }
-.focal-readout {
-  display: block;
-  margin-top: 8px;
-  font: 500 var(--t-meta)/1.4 var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-2);
-  letter-spacing: 0.02em;
-}
-
 .media-error {
   display: grid;
   justify-items: center;

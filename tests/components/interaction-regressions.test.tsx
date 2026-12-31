@@ -15,7 +15,6 @@ import { Accordion } from '../../src/components/Accordion';
 import { ActionPopover, ConfirmDialog } from '../../src/components/ActionPopover';
 import { ChatStream } from '../../src/components/ChatStream';
 import { CommandPalette } from '../../src/components/CommandPalette';
-import { ContactSheet } from '../../src/components/ContactSheet';
 import { ContextWindow } from '../../src/components/ContextWindow';
 import { DataTable, type DataColumn } from '../../src/components/DataTable';
 import { ExportSheet } from '../../src/components/ExportSheet';
@@ -35,7 +34,6 @@ import { TagInput } from '../../src/components/TagInput';
 import { IconButton, TactileButton } from '../../src/components/TactileButton';
 import { TextField } from '../../src/components/TextField';
 import { Tooltip } from '../../src/components/Tooltip';
-import { ForcedState } from '../../src/context/ForcedStateContext';
 
 function rejectClipboard() {
   const writeText = vi.fn().mockRejectedValue(new DOMException('Denied', 'NotAllowedError'));
@@ -150,14 +148,14 @@ it('prefers direct command names and only matches abbreviations in names', () =>
     { id: 'a', label: 'Spinner', group: 'Controls', keywords: 'running loading indicator' },
     { id: 'b', label: 'Agent Run', group: 'Screens' },
     { id: 'c', label: 'RunControls', group: 'Controls' },
-    { id: 'd', label: 'FilmstripScrubber', group: 'Video' },
+    { id: 'd', label: 'FlipClock', group: 'Video' },
   ]} />);
   const query = screen.getByRole('combobox');
   fireEvent.change(query, { target: { value: ' Run ' } });
   expect(screen.getAllByRole('option').map(option => option.textContent)).toEqual(['RunControls', 'Agent Run']);
   fireEvent.change(query, { target: { value: 'loading' } });
   expect(screen.getByRole('option').textContent).toBe('Spinner');
-  fireEvent.change(query, { target: { value: 'flsc' } });
+  fireEvent.change(query, { target: { value: 'flck' } });
   fireEvent.keyDown(query, { key: 'Escape', isComposing: true });
   expect(close).not.toHaveBeenCalled();
   fireEvent.keyDown(query, { key: 'Enter' });
@@ -379,17 +377,6 @@ describe('keyboard and disabled-state regressions', () => {
     expect(ids).toHaveLength(2);
     for (const id of ids) expect(document.getElementById(id)).not.toBeNull();
     expect(ids.some((id) => id.endsWith('-description'))).toBe(false);
-  });
-
-  it('ContactSheet blocks card selection while loading', () => {
-    render(
-      <ForcedState state="loading">
-        <ContactSheet />
-      </ForcedState>,
-    );
-    for (const button of screen.getAllByRole('button')) {
-      expect(button.hasAttribute('disabled')).toBe(true);
-    }
   });
 
   it('RevisionStack uses sibling buttons and preserves focus after restore', async () => {

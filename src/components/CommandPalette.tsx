@@ -27,7 +27,6 @@ export const DEFAULT_COMMANDS: PaletteCommand[] = [
   { id: 'go-prompt-box', label: 'PromptBox', group: 'Input', keywords: 'prompt input' },
   { id: 'go-thinking-trace', label: 'ThinkingTrace', group: 'Input', keywords: 'thinking loading progress' },
   { id: 'go-chat-stream', label: 'ChatStream', group: 'Input', keywords: 'chat messages' },
-  { id: 'go-filmstrip-scrubber', label: 'FilmstripScrubber', group: 'Media', keywords: 'timeline scrub' },
   { id: 'go-stage-capsule', label: 'StageCapsule', group: 'Media', keywords: 'controls transport' },
   { id: 'go-trace-sidebar', label: 'TraceSidebar', group: 'Shell', keywords: 'nav sidebar' },
   { id: 'go-command-palette', label: 'CommandPalette', group: 'Shell', keywords: 'cmdk search' },
@@ -40,8 +39,6 @@ export const DEFAULT_COMMANDS: PaletteCommand[] = [
   { id: 'go-render-pipeline-bar', label: 'RenderPipelineBar', group: 'Studio', keywords: 'render progress pipeline' },
   { id: 'go-taste-dna-card', label: 'TasteDnaCard', group: 'Studio', keywords: 'taste dna style palette lock' },
   { id: 'go-revision-stack', label: 'RevisionStack', group: 'Studio', keywords: 'revision history version restore' },
-  { id: 'go-contact-sheet', label: 'ContactSheet', group: 'Studio', keywords: 'contact sheet keyframes safezone' },
-  { id: 'go-before-after-curtain', label: 'BeforeAfterCurtain', group: 'Studio', keywords: 'before after compare split' },
   { id: 'go-audio-track-chip', label: 'AudioTrackChip', group: 'Studio', keywords: 'audio bgm waveform bpm' },
   { id: 'go-export-sheet', label: 'ExportSheet', group: 'Studio', keywords: 'export share download embed' },
   { id: 'go-recovery-state', label: 'RecoveryState', group: 'Studio', keywords: 'empty error recovery offline' },
@@ -62,7 +59,7 @@ export const DEFAULT_COMMANDS: PaletteCommand[] = [
   { id: 'copy-link', label: 'Copy link', group: 'Actions' },
 ];
 
-/** Subsequence match: "flsc" → "FilmstripScrubber". Returns null on no match. */
+/** Subsequence match: "flck" → "FlipClock". Returns null on no match. */
 function subsequenceScore(query: string, target: string): number | null {
   if (!query) return 0;
   const q = query.toLowerCase();

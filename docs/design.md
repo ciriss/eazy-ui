@@ -12,7 +12,7 @@
 
 完整目录以 [`src/studio/catalog.ts`](../src/studio/catalog.ts) 的可见分组和 [`src/data/library.ts`](../src/data/library.ts) 的分区注册为准。审计与改动必须覆盖下列全部条目，不得只抽查表单或图表。
 
-**Components**（目录分组，共 98 项）
+**Components**（目录分组，共 93 项）
 
 | 分组 | 条目 |
 | --- | --- |
@@ -25,8 +25,6 @@
 | Status & feedback | `Avatar`, `Badge`, `NotificationStack`, `Skeleton`, `Spinner`, `ThinkingLoader`, `InlineAlert`, `UndoToast`, `Progress`, `ExportSheet`, `RecoveryState`, `RenderPipelineBar`, `EmptyState` |
 | Color & palettes | `ImagePalette`, `GradientEditor`, `ColorPicker`, `TasteDnaCard`, `Tabs`, `BlendPad` |
 | Audio & time | `AudioTrackChip`, `RangeSlider`, `BeatGrid`, `TimeRange`, `FlipClock`, `DateRangePicker` |
-| Media previews | `FilmstripScrubber`, `ContactSheet`, `BeforeAfterCurtain` |
-| Image controls | `ImageCropper`, `FocalPoint` |
 
 **Screens**：`Agent Run`，`Approval Inbox`，`Usage Dashboard`。
 
@@ -34,9 +32,9 @@
 
 **Motion**：`Grid Background`，`Tilt Card`，`Blur Crossfade`，`Number Ticker`，`Text Reveal`，`Shimmer Loader`。
 
-侧栏功能分类（`INPUT & REASONING` 等）只用于导航。视觉对照以目录分组为准，尤其是 Media previews、Image controls 与 Motion 分区。
+侧栏功能分类（`INPUT & REASONING` 等）只用于导航。视觉对照以目录分组为准，尤其是 Motion 分区。
 
-本库已从目录移除 10 项装饰性、非工作台条目：视觉效果 `ParticleText`、`AsciiOrb`、`AsciiImage`；插画 `AgentTeam`、`IntegrationFlow`、`LayerStack`、`InspectComposer`、`VoiceCapture`、`ModelWheel`；以及媒体预览 `SquircleReelCard`。留下的媒体预览是上述 3 项，图像控件仍是 2 项。
+本库已从目录移除装饰性、非工作台条目：视觉效果 `ParticleText`、`AsciiOrb`、`AsciiImage`；插画 `AgentTeam`、`IntegrationFlow`、`LayerStack`、`InspectComposer`、`VoiceCapture`、`ModelWheel`；媒体预览 `SquircleReelCard`、`FilmstripScrubber`、`ContactSheet`、`BeforeAfterCurtain`；以及图像控件 `ImageCropper`、`FocalPoint`。`Media previews` 与 `Image controls` 分组已从目录删除。
 
 ### 1.2 内容与 Studio 作品的边界
 
@@ -84,49 +82,21 @@ Studio 示例图、容器和媒体框必须遵守本文。它们使用主题表�
 
 组件不写 `#hex`、`rgb()`、`hsl()` 字面量。颜色走 token。
 
-## 3. 已移除的装饰条目
+## 3. 已移除的条目
 
-`ParticleText`、`AsciiOrb`、`AsciiImage`、六幅插画和 `SquircleReelCard` 已从组件库与 Studio 目录移除。它们不再作为本规范的验收对象。
+`ParticleText`、`AsciiOrb`、`AsciiImage`、六幅插画、`SquircleReelCard`、`FilmstripScrubber`、`ContactSheet`、`BeforeAfterCurtain`、`ImageCropper` 和 `FocalPoint` 已从组件库与 Studio 目录移除。它们不再作为本规范的验收对象。
 
-## 4. 媒体预览共享外框
+## 4. 全目录视觉验收、集中豁免与门禁映射
 
-适用：`FilmstripScrubber`，`ContactSheet`，`BeforeAfterCurtain`。
-
-三者共用同一套外框：
-
-- 外半径 `--r-lg`，内半径 `--r-md`，内边距 `p-1`（或同一套统一内缩）。
-- 外框 1px 发丝线，颜色 `--line` 或 `--rim-full`。
-- 不再并存 `26/20`（`--r-xl` / `--r-lg`）与 `20/14`（`--r-lg` / `--r-md`）两套配对。
-
-`--bg-media` 只铺在媒体画布上。标题、章节、时间码、安全区说明和工具条放在 `--bg-panel` 等主题表面上。
-
-徽标与标签统一半径（`--r-xs`）、内边距、对比度和 token 阴影。画面上的说明使用 `--media-scrim` 与 `--ink-on-media`，对比度足够即可。自定义 `70%` / `82%` 阴影和厚重毛玻璃叠层退出这三个组件。
-
-Studio 示例媒体使用中性、同一套题材，浅色主题下外框和元数据仍清楚。用户传入的媒体按原内容显示。
-
-## 5. 图像控件
-
-适用：`ImageCropper`，`FocalPoint`。
-
-二者与媒体预览共用面板外壳和底部读数/控制条。控件本身带框，不作为无外框的裸平面出现。
-
-- 参考线 1px。
-- 手柄为 16px 机加工方块，与 `ColorPicker` / `BlendPad` 的 `.plane-pin` 同一套方键。`FocalPoint` 使用方形定位件。历史评审里的圆形镜片例外作废。
-- 媒体焦点环为 1.5px `--focus-ring`。裁切框和焦点平面不再使用 `--media-ice` 的 2px 描边。
-- 加载、空数据和可恢复错误使用同一套状态。错误态给出说明和 `Retry`。
-- 禁用透明度使用 `--opacity-disabled`。
-
-## 6. 全目录视觉验收、集中豁免与门禁映射
-
-### 6.1 全目录视觉 QA
+### 4.1 全目录视觉 QA
 
 每次完整风格审计都要遍历 [`src/studio/catalog.ts`](../src/studio/catalog.ts) 与 [`src/data/library.ts`](../src/data/library.ts) 的完整注册表。组合为 Light / Dark × Desktop `1440×900` / Mobile `375×812`。每个受检条目与已认可的基准组件并排对照，基准优先用 `TrendChart`、`TactileButton`、`ApprovalCard`。
 
-审计必须包含 Media previews、Image controls 和 Motion。只扫 token 或只跑静态契约，不能代替看图。Motion 不得从完整风格审计中排除。
+审计必须包含 Motion。只扫 token 或只跑静态契约，不能代替看图。Motion 不得从完整风格审计中排除。
 
 看图时核对：表面层级、1px 线、重点色面积、外框半径配对、焦点环、禁用透明度、静止帧可读性。
 
-### 6.2 集中豁免登记
+### 4.2 集中豁免登记
 
 按文件自行声明的豁免改为集中登记。每一条包含：文件、用途、允许值、理由、验证方式。
 
@@ -138,11 +108,9 @@ Studio 示例媒体使用中性、同一套题材，浅色主题下外框和元�
 | [`scripts/checks/cascade.mjs`](../scripts/checks/cascade.mjs) | `FOCUS_MEDIA_ALLOWLIST`、`ROUND_ALLOWLIST`、`DISABLED_OPACITY_ALLOWLIST` |
 | [`scripts/verify-visual.mjs`](../scripts/verify-visual.mjs) | `command-palette` 六态签名豁免 |
 
-`FocalPoint` 圆形镜片和 `--media-ice` 2px 焦点不进入豁免表。它们按本文收回。
-
 新增豁免先写入集中登记，再改检查脚本。扩大豁免不能用来让检查变绿。
 
-### 6.3 强制路线
+### 4.3 强制路线
 
 检查继续扩展现有脚本，不另建平行框架。
 
@@ -150,8 +118,8 @@ Studio 示例媒体使用中性、同一套题材，浅色主题下外框和元�
 | --- | --- | --- |
 | [`scripts/check-contract.mjs`](../scripts/check-contract.mjs) | 串联 A–G 段契约 | 接入集中豁免登记；在 artwork 检查就绪后纳入同一入口 |
 | [`scripts/checks/hygiene.mjs`](../scripts/checks/hygiene.mjs) | 禁止任意字号、非豁免颜色字面量和过大字面圆角 | 取消装饰文件头自豁免；`INK` 字面量改为失败，除非登记在集中表 |
-| [`scripts/checks/cascade.mjs`](../scripts/checks/cascade.mjs) | G1–G7：表面布局、悬停守卫、禁用透明度、按压缩放、动效 token、1.5px 焦点、圆角 | 删除 `FocalPoint` 圆形与 `--media-ice` 焦点豁免；媒体焦点统一 1.5px `--focus-ring` |
-| `scripts/checks/artwork.mjs`（待新增） | 尚无 | 检查 `--viz-*` 误用、`INK` / `--sky-*` 残留，以及媒体与图像控件表面 |
+| [`scripts/checks/cascade.mjs`](../scripts/checks/cascade.mjs) | G1–G7：表面布局、悬停守卫、禁用透明度、按压缩放、动效 token、1.5px 焦点、圆角 | 焦点统一 1.5px `--focus-ring` |
+| `scripts/checks/artwork.mjs`（待新增） | 尚无 | 检查 `--viz-*` 误用、`INK` / `--sky-*` 残留 |
 | [`scripts/verify-visual.mjs`](../scripts/verify-visual.mjs) | Stage 几何检查目前只对 `components`、`screens`、`blocks` 运行；Motion 被跳过 | 去掉该跳过。完整目录在深浅主题和双视口下做几何与风格对照，并与基准组件并排 |
 
-在上述检查落地前，人工全目录 QA 仍按第 6.1 节执行。代码切片不得以“检查尚未覆盖”为由保留本文已禁止的表面。
+在上述检查落地前，人工全目录 QA 仍按第 4.1 节执行。代码切片不得以“检查尚未覆盖”为由保留本文已禁止的表面。

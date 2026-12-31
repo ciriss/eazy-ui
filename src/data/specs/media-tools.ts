@@ -3,7 +3,6 @@ import type { PrimitiveSpec } from '../../types/studio';
 type GroupId =
   | 'image-palette'
   | 'gradient-editor'
-  | 'focal-point'
   | 'aspect-ratio-picker'
   | 'sketch-pad'
   | 'copy-button';
@@ -26,17 +25,6 @@ export const MEDIA_TOOLS_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'disabled', type: 'boolean', description: 'Block editing and copying.' },
     ],
     notes: 'Adjust two to six evenly spaced stops. Each color is a three- or six-digit hex string. Invalid colors are ignored.',
-  },
-  'focal-point': {
-    props: [
-      { name: 'src', type: 'string', description: 'Image URL.' },
-      { name: 'alt', type: 'string', description: 'Accessible image description.' },
-      { name: 'value', type: '[number, number]', description: 'Controlled horizontal and vertical percentages.' },
-      { name: 'defaultValue', type: '[number, number]', default: '[50, 50]', description: 'Initial point.' },
-      { name: 'onChange', type: '(position: [number, number]) => void', description: 'Called with coordinates clamped to 0–100.' },
-      { name: 'disabled', type: 'boolean', description: 'Lock the point.' },
-    ],
-    notes: 'The returned coordinates are CSS object-position percentages from the top left. Live percentages stay visible under the frame. The two sliders also support arrow keys and Shift for larger steps. A failed image shows a retry control.',
   },
   'aspect-ratio-picker': {
     props: [

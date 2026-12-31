@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatTimecode } from '../../src/components/FilmstripScrubber';
+import { formatTimecode } from '../../src/utils/format';
 
 describe('formatTimecode', () => {
   it('renders mm:ss.tenths with a zero-padded minute', () => {

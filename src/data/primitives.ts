@@ -61,14 +61,6 @@ const BASE_META: PrimitiveMetaSeed[] = [
     keys: '↵ send',
   },
   {
-    id: 'filmstrip-scrubber',
-    name: 'FilmstripScrubber',
-    category: 'STAGE & MEDIA',
-    summary: 'Interactive video timeline with frame preview and chapter markers.',
-    available: true,
-    keys: '← → step',
-  },
-  {
     id: 'stage-capsule',
     name: 'StageCapsule',
     category: 'STAGE & MEDIA',
@@ -163,22 +155,6 @@ const BASE_META: PrimitiveMetaSeed[] = [
     summary: 'Version history list with timestamps and restore.',
     available: true,
     keys: '↑ ↓ / ↵',
-  },
-  {
-    id: 'contact-sheet',
-    name: 'ContactSheet',
-    category: 'CREATION STUDIO',
-    summary: 'Six-frame video overview with 9:16 social caption safe zones.',
-    available: true,
-    keys: '↵ inspect',
-  },
-  {
-    id: 'before-after-curtain',
-    name: 'BeforeAfterCurtain',
-    category: 'CREATION STUDIO',
-    summary: 'Draggable split-screen comparison slider for before and after views.',
-    available: true,
-    keys: '← → split',
   },
   {
     id: 'audio-track-chip',
@@ -375,21 +351,6 @@ const BASE_SPECS: Record<Exclude<PrimitiveId, NewPrimitiveId>, PrimitiveSpec> = 
     notes:
       'Requests align right. Agent replies keep their trace steps and media chips together on the left. Enter sends a turn and Shift+Enter inserts a line break. The transcript follows growing streamed text while pinned to the latest turn, and Latest returns after scrolling away. Stop appears while a turn is streaming.',
   },
-  'filmstrip-scrubber': {
-    props: [
-      { name: 'frames', type: 'FilmstripFrame[]', description: 'Ordered keyframe thumbnails.' },
-      { name: 'durationMs', type: 'number', description: 'Timeline length in milliseconds.' },
-      {
-        name: 'valueMs',
-        type: 'number',
-        description: 'Controlled playhead; omit for internal state.',
-      },
-      { name: 'onSeek', type: '(ms: number) => void', description: 'Fires on drag, click and key step.' },
-      { name: 'chapters', type: 'ChapterAnchor[]', description: 'Hoverable chapter anchors on the rail.' },
-    ],
-    notes:
-      'Pointer capture keeps the drag alive outside the rail. Preview snaps to the nearest keyframe and clamps at both edges so the card never leaves the panel.',
-  },
   'stage-capsule': {
     props: [
       { name: 'isPlaying', type: 'boolean', description: 'Displays Pause while the preview is playing.' },
@@ -459,7 +420,7 @@ const BASE_SPECS: Record<Exclude<PrimitiveId, NewPrimitiveId>, PrimitiveSpec> = 
       { name: 'onRun', type: '(command: PaletteCommand) => void', description: 'Fires on Enter.' },
     ],
     notes:
-      'Search names, categories and keywords. Name abbreviations also work, such as “flsc” for FilmstripScrubber. Arrow keys wrap through results.',
+      'Search names, categories and keywords. Name abbreviations also work, such as “flck” for FlipClock. Arrow keys wrap through results.',
   },
   'tactile-button': {
     props: [
@@ -622,31 +583,6 @@ const BASE_SPECS: Record<Exclude<PrimitiveId, NewPrimitiveId>, PrimitiveSpec> = 
     ],
     notes:
       'Arrow keys move the highlight. Restore applies the selected revision. Controlled lists use onSelect for navigation and onRestore to apply changes.',
-  },
-  'contact-sheet': {
-    props: [
-      { name: 'frames', type: 'ContactFrame[]', default: 'DEFAULT_CONTACT_FRAMES', description: 'Sampled keyframes with layout warning flags.' },
-      { name: 'aspectRatio', type: "'16:9' | '9:16'", default: "'16:9'", description: 'Thumbnail aspect framing.' },
-      { name: 'safeZone', type: "'none' | 'douyin' | 'rednote' | 'reels'", default: "'douyin'", description: 'Platform caption safe-zone overlay.' },
-      { name: 'onSelectFrame', type: '(frame: ContactFrame) => void', description: 'Selects a frame.' },
-      {
-        name: 'onSafeZoneChange',
-        type: '(profile: SafeZoneProfile) => void',
-        description: 'Reports the profile picked in the header switcher.',
-      },
-    ],
-    notes:
-      'Exports SafeZoneOverlay independently so any 9:16 viewport can preview social caption safe zones.',
-  },
-  'before-after-curtain': {
-    props: [
-      { name: 'beforeLabel / afterLabel', type: 'string', description: 'Corner captions for each side.' },
-      { name: 'beforeContent / afterContent', type: 'ReactNode', description: 'Custom layers; defaults to wireframe vs. final render.' },
-      { name: 'positionPct', type: 'number', description: 'Controlled 0–100 split percentage.' },
-      { name: 'onPositionChange', type: '(pct: number) => void', description: 'Fires on drag, snap or arrow-key step.' },
-    ],
-    notes:
-      'Uses CSS clip-path with pointer capture and role="slider" keyboard stepping (ArrowLeft/ArrowRight, Home/End).',
   },
   'audio-track-chip': {
     props: [
@@ -917,17 +853,11 @@ export interface FilmstripFrame {
   label: string;
 }
 
-export interface ChapterAnchor {
-  id: string;
-  label: string;
-  atMs: number;
-}
-
 export function createFilmstripFrame(progress: number, draft = false, square = false) {
   return filmstripPrint(progress, square ? 'square' : 'wide', draft);
 }
 
-// Delay encoding the vector frames until the contact sheet or scrubber needs them.
+// Delay encoding the vector frames until a kept specimen needs them.
 export const FILMSTRIP_FRAMES: FilmstripFrame[] = Array.from({ length: 48 }, (_, index) => {
   let thumbnail: string;
   return {
@@ -936,11 +866,5 @@ export const FILMSTRIP_FRAMES: FilmstripFrame[] = Array.from({ length: 48 }, (_,
     label: `Frame ${String(index + 1).padStart(3, '0')}`,
   };
 });
-
-export const FILMSTRIP_CHAPTERS: ChapterAnchor[] = [
-  { id: 'ch-1', label: 'Intro', atMs: 0 },
-  { id: 'ch-2', label: 'Highlight', atMs: 2600 },
-  { id: 'ch-3', label: 'Outro', atMs: 4600 },
-];
 
 export const FILMSTRIP_DURATION_MS = 6000;

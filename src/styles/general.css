@@ -615,59 +615,6 @@ html:has(.app-dialog[open]) { overflow: hidden; }
 .combo-option:not([aria-disabled="true"]):not([aria-selected="true"]):hover { background: var(--bg-hover); }
 .combo-option[aria-selected="true"]:not([aria-disabled="true"]):hover { background: var(--accent-tint); }
 
-.crop-viewport {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: var(--r-md);
-  color: var(--ink-on-media);
-  background: var(--bg-media);
-}
-.crop-viewport > span { position: absolute; }
-.crop-window {
-  position: relative;
-  width: 80%;
-  aspect-ratio: 1;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-.crop-viewport[aria-disabled] .crop-window { cursor: default; }
-.crop-window img {
-  position: absolute;
-  height: auto;
-  max-width: none;
-  pointer-events: none;
-}
-.crop-window input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
-.crop-frame {
-  position: absolute;
-  inset: 0;
-  box-shadow: 0 0 0 100vmax var(--media-scrim);
-  pointer-events: none;
-  outline: 1px solid color-mix(in srgb, var(--ink-on-media) 68%, transparent);
-  outline-offset: -1px;
-}
-.crop-viewport:is([data-forced-state="hover"], :not([aria-disabled]):hover) .crop-frame {
-  outline-color: var(--ink-on-media);
-}
-.crop-viewport:is([data-forced-state="active"], :not([aria-disabled]):active) .crop-window { cursor: grabbing; }
-.crop-viewport:is([data-forced-state="active"], :not([aria-disabled]):active) .crop-frame {
-  outline: 2px solid var(--ink-on-media);
-}
-.crop-viewport:is([data-forced-state="hover"], [data-forced-state="active"]) .crop-frame,
-.crop-viewport:not([aria-disabled]) .crop-window:is(:hover, :focus-within, :active) .crop-frame {
-  background: linear-gradient(90deg, var(--crop-line) 1px, transparent 1px) left / calc(100% / 3) 100%,
-    linear-gradient(var(--crop-line) 1px, transparent 1px) top / 100% calc(100% / 3);
-  --crop-line: color-mix(in srgb, var(--ink-on-media) 40%, transparent);
-}
-.crop-viewport:is([data-forced-state="focus-visible"], :has(:focus-visible)) .crop-frame {
-  outline: 2px solid var(--media-ice);
-  outline-offset: 3px;
-}
-
 .crop-zoom {
   appearance: none;
   background: linear-gradient(var(--accent), var(--accent)) left center no-repeat,

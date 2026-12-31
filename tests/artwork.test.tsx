@@ -3,7 +3,6 @@ import { fireEvent, render } from '@testing-library/react';
 import { comparisonPrint, filmstripPrint } from '../src/artwork/film';
 import { threshold } from '../src/artwork/optics';
 import { Avatar } from '../src/components/Avatar';
-import { ContactSheet, DEFAULT_CONTACT_FRAMES } from '../src/components/ContactSheet';
 import { FILMSTRIP_FRAMES, SAMPLE_PROMPT_ATTACHMENTS } from '../src/data/primitives';
 
 function parseFrame(url: string) {
@@ -93,24 +92,6 @@ describe('studio artwork', () => {
     expect(new Set(images).size).toBe(3);
     const positions = FILMSTRIP_FRAMES.map(frame => decodeFrame(frame.thumbUrl).positions);
     expect(new Set(positions.map(p => p.join(' '))).size).toBe(48);
-  });
-
-  it('reframes the same six moments for portrait without replacing supplied images', () => {
-    const { container, rerender } = render(<ContactSheet />);
-    const frames = () => Array.from(container.querySelectorAll('img'), el => el.src);
-    const wide = frames();
-    expect(wide).toEqual([0, 9, 19, 28, 38, 47].map(i => FILMSTRIP_FRAMES[i].thumbUrl));
-    rerender(<ContactSheet aspectRatio="9:16" />);
-    const tall = frames();
-    expect(tall).toHaveLength(6);
-    tall.forEach((url, index) => {
-      const portrait = decodeFrame(url);
-      expect(portrait.box).toBe('0 0 360 640');
-      expect(portrait.positions).toEqual(decodeFrame(wide[index]).positions);
-    });
-    const custom = [{ ...DEFAULT_CONTACT_FRAMES[0], thumbUrl: 'https://example.test/own.webp' }];
-    rerender(<ContactSheet aspectRatio="9:16" frames={custom} />);
-    expect(frames()).toEqual([custom[0].thumbUrl]);
   });
 
   it('keeps the fan pose when the folder uses a smaller square rendering', () => {

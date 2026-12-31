@@ -15,8 +15,6 @@ import viewfinder from '../assets/viewfinder.webp';
 import type { AspectRatioMode, InteractiveState } from '../types/studio';
 import { ActionPopover, ConfirmDialog, type PopoverItem } from './ActionPopover';
 import { AudioTrackChip, type AudioTrackMeta } from './AudioTrackChip';
-import { BeforeAfterCurtain } from './BeforeAfterCurtain';
-import { ContactSheet } from './ContactSheet';
 import { ExportSheet } from './ExportSheet';
 import { PrecisionSlider } from './PrecisionSlider';
 import { RecoveryState, type RecoveryTone } from './RecoveryState';
@@ -312,19 +310,6 @@ export function TasteDnaSpecimen({ }: { forcedState: InteractiveState }) {
 
 export function RevisionStackSpecimen({ }: { forcedState: InteractiveState }) {
   return <RevisionStack />;
-}
-
-export function ContactSheetSpecimen({
-  aspectRatio,
-}: {
-  aspectRatio: AspectRatioMode;
-  forcedState: InteractiveState;
-}) {
-  return <ContactSheet aspectRatio={aspectRatio} />;
-}
-
-export function BeforeAfterSpecimen({ }: { forcedState: InteractiveState }) {
-  return <BeforeAfterCurtain />;
 }
 
 export function AudioTrackSpecimen({ }: { forcedState: InteractiveState }) {

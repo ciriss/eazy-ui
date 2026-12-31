@@ -9,7 +9,7 @@
 // It intentionally avoids snapshots so styling can keep moving.
 import type { ReactElement } from 'react';
 import { describe, expect, it } from 'vitest';
-import { fireEvent, render } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import type { InteractiveState, NewPrimitiveId } from '../../src/types/studio';
 import { ForcedState } from '../../src/context/ForcedStateContext';
 import { ApprovalCard } from '../../src/components/ApprovalCard';
@@ -53,7 +53,6 @@ import { FlipClock } from '../../src/components/FlipClock';
 import { Spinner } from '../../src/components/Spinner';
 import { CodeBlock } from '../../src/components/CodeBlock';
 import { FileTree } from '../../src/components/FileTree';
-import { ImageCropper } from '../../src/components/ImageCropper';
 import { MultiSelect } from '../../src/components/MultiSelect';
 import { PasswordField } from '../../src/components/PasswordField';
 import { Rating } from '../../src/components/Rating';
@@ -114,7 +113,6 @@ const INTERACTIVE_IDS = new Set<NewPrimitiveId>([
   'color-picker',
   'range-slider',
   'dialog',
-  'image-cropper',
   'time-range',
   'file-tree',
   'multi-select',
@@ -231,7 +229,6 @@ const FIXTURES: Fixture[] = [
   { id: 'color-picker', element: <ColorPicker label="Ink" /> },
   { id: 'range-slider', element: <RangeSlider label="Hours" /> },
   { id: 'dialog', element: <Dialog trigger="Open" title="Options">Edit</Dialog> },
-  { id: 'image-cropper', element: <ImageCropper src="/cover.jpg" alt="Cover" /> },
   { id: 'time-range', element: <TimeRange label="Working hours" /> },
   { id: 'file-tree', element: <FileTree label="Files" items={[{ id: "doc", label: "Notes" }]} /> },
   { id: 'multi-select', element: <MultiSelect label="Sources" options={[{ value: "a", label: "Notes" }]} /> },
@@ -300,12 +297,6 @@ describe.each(FIXTURES.filter((fixture) => INTERACTIVE_IDS.has(fixture.id)))(
   ({ id, element }) => {
     it('keeps at least one enabled keyboard target in the default state', () => {
       const { container, unmount } = render(withState(element, 'default'));
-      if (id === 'image-cropper') {
-        // jsdom does not decode an image when it mounts.
-        const image = container.querySelector('img')!;
-        Object.defineProperties(image, { naturalWidth: { value: 800 }, naturalHeight: { value: 600 } });
-        fireEvent.load(image);
-      }
       const focusable = container.querySelector(
         'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
       );

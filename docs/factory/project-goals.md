@@ -26,7 +26,7 @@
 | Agent Run | `#section=screens&item=agent-run&view=stage` | 选择计划步骤能查看对应 trace；批准或拒绝请求后，计划、trace 和运行控制同步更新。 |
 | Approval Inbox | `#section=screens&item=approval-inbox&view=stage` | 可筛选待处理和高风险请求；做出决定后计数更新并打开下一条待处理请求；All 中仍能查看已处理请求。 |
 | Usage Dashboard | `#section=screens&item=usage-dashboard&view=stage` | 顶部时间范围同步更新指标卡、趋势图、用量、模型表格和预算预测。KPI Board 的三个指标卡和趋势图同样使用一个时间范围。 |
-| 图片和动效 | `src/blocks/`、`src/motion/` | `ImageCropper` 导出的 PNG 与选区一致；音频拖动后实际播放位置一致；画布离开视口后停止绘制。 |
+| 图片和动效 | `src/blocks/`、`src/motion/` | 音频拖动后实际播放位置一致；画布离开视口后停止绘制。 |
 | 公共导出和静态构建 | `src/index.ts`、`pnpm run build` | 公共导出及其类型完整，Studio 注册数据不进入公共导出；构建产物可直接作为静态站点运行，无需后端。 |
 
 ## 功能目标模板

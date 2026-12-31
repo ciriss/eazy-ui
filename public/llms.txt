@@ -14,7 +14,7 @@
 - Public component props intentionally omit className and style; compose external spacing and grids with Stack, Grid, Surface, Section, and Page.
 - Every interactive component supports pointer, touch (>= 24x24 CSS px hit targets), keyboard navigation, and reduced motion via useStudioReducedMotion().
 
-## Components (98)
+## Components (93)
 
 ### INPUT & REASONING
 
@@ -26,7 +26,6 @@
 
 ### STAGE & MEDIA
 
-- **FilmstripScrubber** (`#section=components&item=filmstrip-scrubber&view=stage`) — Interactive video timeline with frame preview and chapter markers. [Studio module (src/components/FilmstripScrubber.tsx)]
 - **StageCapsule** (`#section=components&item=stage-capsule&view=stage`) — Floating control bar for playback, aspect ratio, view, and sharing. [Studio module (src/components/StageCapsule.tsx)]
 
 ### WORKBENCH
@@ -51,14 +50,11 @@
 - **RenderPipelineBar** (`#section=components&item=render-pipeline-bar&view=stage`) — Four-stage video export progress bar with live elapsed time. [Studio module (src/components/RenderPipelineBar.tsx)]
 - **TasteDnaCard** (`#section=components&item=taste-dna-card&view=stage`) — Visual style card with color swatches, motion curve, and lock. [Studio module (src/components/TasteDnaCard.tsx)]
 - **RevisionStack** (`#section=components&item=revision-stack&view=stage`) — Version history list with timestamps and restore. [Studio module (src/components/RevisionStack.tsx)]
-- **ContactSheet** (`#section=components&item=contact-sheet&view=stage`) — Six-frame video overview with 9:16 social caption safe zones. [Studio module (src/components/ContactSheet.tsx)]
-- **BeforeAfterCurtain** (`#section=components&item=before-after-curtain&view=stage`) — Draggable split-screen comparison slider for before and after views. [Studio module (src/components/BeforeAfterCurtain.tsx)]
 - **AudioTrackChip** (`#section=components&item=audio-track-chip&view=stage`) — Compact audio player with interactive waveform and track replacement. [Studio module (src/components/AudioTrackChip.tsx)]
 - **ExportSheet** (`#section=components&item=export-sheet&view=stage`) — Tabbed export panel for MP4 download, share link, and embed. [Studio module (src/components/ExportSheet.tsx)]
 - **RecoveryState** (`#section=components&item=recovery-state&view=stage`) — Empty, offline, failed-render and blocked-review state cards with recovery actions. [Studio module (src/components/RecoveryState.tsx)]
 - **ImagePalette** (`#section=components&item=image-palette&view=stage`) — Pick a representative color from an image and copy its hex value. [export { ImagePalette } (src/components/ImagePalette.tsx)]
 - **GradientEditor** (`#section=components&item=gradient-editor&view=stage`) — Edit angle and colors, then copy the CSS gradient. [export { GradientEditor } (src/components/GradientEditor.tsx)]
-- **FocalPoint** (`#section=components&item=focal-point&view=stage`) — Choose the part of an image that should stay in view when cropped. [export { FocalPoint } (src/components/FocalPoint.tsx)]
 - **SketchPad** (`#section=components&item=sketch-pad&view=stage`) — Sketch a path with a pointer or keyboard, then undo individual strokes. [export { SketchPad } (src/components/SketchPad.tsx)]
 
 ### ESSENTIALS
@@ -135,7 +131,6 @@
 - **ColorPicker** (`#section=components&item=color-picker&view=stage`) — Choose a hue, adjust saturation and brightness, or enter a hexadecimal color. [export { ColorPicker } (src/components/ColorPicker.tsx)]
 - **RangeSlider** (`#section=components&item=range-slider&view=stage`) — Set lower and upper bounds over a distribution. [export { RangeSlider } (src/components/RangeSlider.tsx)]
 - **Dialog** (`#section=components&item=dialog&view=stage`) — Open a modal with a title, arbitrary content and focus return on close. [export { Dialog } (src/components/Dialog.tsx)]
-- **ImageCropper** (`#section=components&item=image-cropper&view=stage`) — Crop a square image with pan and zoom. Read the result in source pixels. [export { ImageCropper } (src/components/ImageCropper.tsx)]
 - **TimeRange** (`#section=components&item=time-range&view=stage`) — Set a start and end time and see the duration across midnight. [export { TimeRange } (src/components/TimeRange.tsx)]
 - **FileTree** (`#section=components&item=file-tree&view=stage`) — Browse folders and select a file from a keyboard-accessible tree. [export { FileTree } (src/components/FileTree.tsx)]
 - **MultiSelect** (`#section=components&item=multi-select&view=stage`) — Filter a list and check multiple options without losing hidden selections. [export { MultiSelect } (src/components/MultiSelect.tsx)]

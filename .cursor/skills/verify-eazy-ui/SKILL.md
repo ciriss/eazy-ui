@@ -89,7 +89,7 @@ pnpm run verify
 8. **Usage Dashboard** `#section=screens&item=usage-dashboard&view=stage`  
    顶部时间范围同步更新指标卡、趋势图、用量、模型表格和预算预测。KPI Board 的三个指标卡和趋势图使用同一时间范围。
 9. **图片、插图和动效**  
-   `ImageCropper` 导出 PNG 与选区一致；音频拖动后 `currentTime` 一致；画布离开视口后停止绘制。完整风格验收按 [`docs/design.md`](../../../docs/design.md) 遍历目录注册表，覆盖 Media previews、Image controls 和 Motion，并在深浅主题与桌面/移动视口下和基准组件并排对照。不得只做 token 扫描，也不得跳过动效分区。
+   音频拖动后 `currentTime` 一致；画布离开视口后停止绘制。完整风格验收按 [`docs/design.md`](../../../docs/design.md) 遍历目录注册表，覆盖 Motion，并在深浅主题与桌面/移动视口下和基准组件并排对照。不得只做 token 扫描，也不得跳过动效分区。
 10. **公共导出和静态构建**  
     `src/index.ts` 的公共导出及类型完整；Studio 注册数据不进入公共导出；`dist/` 可作为无后端静态站点运行。
 

@@ -56,12 +56,11 @@ const PREVIEW_WIDTH: Partial<Record<PrimitiveId, number>> = {
   'segmented-control': 390, 'command-palette': 420, 'precision-slider': 420, 'source-map': 720,
   'combobox': 395, 'date-range-picker': 364, 'file-dropzone': 400, 'pin-input': 360,
   'breadcrumbs': 415, 'color-picker': 360, 'range-slider': 420, 'dialog': 410,
-  'image-cropper': 364, 'time-range': 398, 'file-tree': 365, 'multi-select': 370,
+  'time-range': 398, 'file-tree': 365, 'multi-select': 370,
   'split-pane': 528, 'password-field': 395, 'code-block': 437, 'rating': 304,
   'blend-pad': 395,
   'image-palette': 389,
   'gradient-editor': 412,
-  'focal-point': 414,
   'aspect-ratio-picker': 418,
   'sketch-pad': 478,
   'copy-button': 390,
@@ -70,7 +69,7 @@ const PREVIEW_WIDTH: Partial<Record<PrimitiveId, number>> = {
   stepper: 420, drawer: 360, 'memory-note': 440, 'token-meter': 420, 'empty-state': 440, 'select-list': 440,
   'beat-grid': 495, 'model-duel': 552, 'edit-review': 420, 'branch-map': 470,
   'ai-answer': 500, 'message-actions': 390, 'spinner': 380, 'undo-toast': 440,
-  'filmstrip-scrubber': 620, 'stage-capsule': 520, 'chat-stream': 610, 'trace-sidebar': 340,
+  'stage-capsule': 520, 'chat-stream': 610, 'trace-sidebar': 340,
 };
 const NOOP = () => {};
 
