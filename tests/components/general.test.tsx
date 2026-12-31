@@ -115,6 +115,22 @@ it('Breadcrumbs keeps the current page static and exposes hidden parents by keyb
   expect(onNavigate).toHaveBeenCalledWith('fiction');
 });
 
+it('Breadcrumbs disables parent navigation and can render href links', async () => {
+  const user = userEvent.setup();
+  const onNavigate = vi.fn();
+  const items = [
+    { id: 'home', label: 'Home', href: '/home' },
+    { id: 'books', label: 'Books', href: '/books' },
+    { id: 'dune', label: 'Dune' },
+  ];
+  const view = render(<Breadcrumbs items={items} />);
+  expect(screen.getByRole('link', { name: 'Home' }).getAttribute('href')).toBe('/home');
+  view.rerender(<Breadcrumbs items={items} onNavigate={onNavigate} disabled />);
+  expect(screen.queryByRole('link', { name: 'Home' })).toBeNull();
+  await user.click(screen.getByRole('button', { name: 'Home' }));
+  expect(onNavigate).not.toHaveBeenCalled();
+});
+
 it('RangeSlider snaps keyboard input to the grid at a partial end step and keeps handles ordered', async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();

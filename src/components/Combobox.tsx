@@ -113,15 +113,17 @@ export function Combobox({ label, options, value, defaultValue, onChange, placeh
   }, [activeId, query]);
 
   return (
-    <div className="control-group" data-state={forced} aria-busy={loading || undefined} aria-disabled={off || undefined}>
+    <div className={`control-group ${off ? 'opacity-45' : ''}`} data-state={forced} aria-busy={loading || undefined} aria-disabled={off || undefined}>
       <label id={id + '-label'} htmlFor={id} className="field-label mb-2 block">{label}</label>
-      <div className="field-well relative flex h-11 items-center gap-2.5 rounded-[var(--r-sm)]"
-        data-forced-state={forced} data-focus={open || forced === 'focus-visible' || undefined}>
+      <div className={`field-well relative flex h-11 items-center gap-2.5 rounded-[var(--r-sm)] ${
+        forced === 'hover' && !off ? 'bg-[var(--bg-surface)]' : ''
+      } ${forced === 'active' ? 'scale-[0.992]' : ''}`}
+        data-forced-state={forced === 'default' ? undefined : forced} data-focus={open || forced === 'focus-visible' || undefined}>
         <span aria-hidden="true" className="field-icon pointer-events-none absolute left-3 text-[var(--ink-4)]">
-          {open || !selected?.icon ? <MagnifyingGlass size={17} /> : selected.icon}
+          {open || !selected?.icon ? <MagnifyingGlass size={16} /> : selected.icon}
         </span>
         <input ref={field} id={id} type="text" role="combobox" autoComplete="off" disabled={loading || off}
-          className="h-full w-full min-w-0 truncate pl-11 pr-9 outline-none placeholder:text-[var(--ink-4)]"
+          className="h-full w-full min-w-0 truncate border-0 bg-transparent pl-11 pr-9 text-[length:var(--t-small)] text-[var(--ink-1)] outline-none placeholder:text-[var(--ink-4)] disabled:cursor-not-allowed"
           aria-haspopup="listbox" aria-autocomplete="list" aria-expanded={open} aria-activedescendant={activeId}
           aria-controls={open ? id + '-list' : undefined}
           value={open ? query : selected?.label ?? ''} placeholder={placeholder}
@@ -137,7 +139,7 @@ export function Combobox({ label, options, value, defaultValue, onChange, placeh
                 aria-selected={selected === item} aria-disabled={item.disabled || undefined}
                 onPointerMove={event => { if (!item.disabled && event.pointerType === 'mouse') setHighlight(item.value); }}
                 onClick={() => select(item)}
-                className={`flex min-h-11 items-center gap-2.5 rounded-[var(--r-sm)] px-2.5 py-2 ${active === item ? 'bg-[var(--accent-tint)]' : ''} ${item.disabled ? 'opacity-50' : 'cursor-pointer'}`}>
+                className={`combo-option tactile-press flex min-h-11 items-center gap-2.5 rounded-[var(--r-sm)] px-2.5 py-2 text-[length:var(--t-small)] ${active === item ? 'bg-[var(--accent-tint)]' : ''} ${item.disabled ? 'opacity-45' : 'cursor-pointer'}`}>
                 {item.icon && <span aria-hidden="true" className="shrink-0">{item.icon}</span>}
                 <span className="min-w-0 flex-1">
                   <span className="block truncate">{item.label}</span>
@@ -146,7 +148,7 @@ export function Combobox({ label, options, value, defaultValue, onChange, placeh
                 {selected === item && <Check size={16} aria-hidden="true" className="shrink-0 text-[var(--accent-ink)]" />}
               </li>
             ))}
-            {!matches.length && <li role="option" aria-selected="false" aria-disabled="true" className="p-3 text-[var(--ink-3)]">No matches</li>}
+            {!matches.length && <li role="option" aria-selected="false" aria-disabled="true" className="p-3 text-[length:var(--t-small)] text-[var(--ink-3)]">No matches</li>}
           </ul>
         )}
       </div>

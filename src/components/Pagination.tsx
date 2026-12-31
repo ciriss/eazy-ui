@@ -11,7 +11,6 @@ export interface PaginationProps {
   onChange: (page: number) => void;
   ariaLabel?: string;
   disabled?: boolean;
-  className?: string;
 }
 
 export function getPaginationItems(page: number, totalPages: number): Array<number | 'ellipsis'> {
@@ -36,7 +35,6 @@ export function Pagination({
   onChange,
   ariaLabel = 'Pagination',
   disabled = false,
-  className = '',
 }: PaginationProps) {
   const forcedState = useForcedState();
   const baseId = useId();
@@ -70,7 +68,7 @@ export function Pagination({
           goTo(total);
         }
       }}
-      className={`inline-flex max-w-full items-center gap-2 ${isDisabled && !isLoading ? 'opacity-45' : ''} ${className}`}
+      className={`inline-flex max-w-full items-center gap-2 ${isDisabled && !isLoading ? 'opacity-45' : ''}`}
     >
       <div className="scrollbar-hide relative flex max-w-full items-center gap-0.5 overflow-x-auto rounded-[var(--r-md)] p-1 scrollbar-hide">
         <button
@@ -78,16 +76,16 @@ export function Pagination({
           aria-label="Previous page"
           disabled={isDisabled || current === 1}
           onClick={() => goTo(current - 1)}
-          className="btn-quiet focus-ring !h-8 !w-8 !shrink-0 !px-0 transition-transform duration-150 active:scale-90"
+          className="btn-quiet focus-ring tactile-press !h-8 !w-8 !shrink-0 !px-0 pointer-coarse:!h-11 pointer-coarse:!w-11"
         >
-          <CaretLeft size={13} weight="bold" />
+          <CaretLeft size={14} />
         </button>
         {items.map((item, index) =>
           item === 'ellipsis' ? (
             <span
               key={`ellipsis-${index}`}
               aria-hidden="true"
-              className="flex h-8 w-5 shrink-0 items-center justify-center text-[length:var(--t-meta)] text-[var(--ink-4)]"
+              className="flex h-8 w-5 shrink-0 items-center justify-center text-[length:var(--t-meta)] text-[var(--ink-4)] pointer-coarse:h-11"
             >
               …
             </span>
@@ -103,10 +101,12 @@ export function Pagination({
                   ? 'focus-visible'
                   : item === current && forcedState === 'active'
                     ? 'active'
-                    : undefined
+                    : item === current && forcedState === 'hover'
+                      ? 'hover'
+                      : undefined
               }
               onClick={() => goTo(item)}
-              className={`tactile-press focus-ring relative h-8 w-8 shrink-0 rounded-[var(--r-sm)] font-medium tabular-nums text-[length:var(--t-small)] transition-[background-color,color,transform,box-shadow] duration-200 ease-out ${
+              className={`tactile-press focus-ring relative h-8 w-8 shrink-0 rounded-[var(--r-sm)] font-medium tabular-nums text-[length:var(--t-small)] pointer-coarse:h-11 pointer-coarse:w-11 ${
                 item === current
                   ? 'z-10 text-[var(--ink-on-accent)]'
                   : item === current + 1 && forcedState === 'hover'
@@ -135,9 +135,9 @@ export function Pagination({
           aria-label="Next page"
           disabled={isDisabled || current === total}
           onClick={() => goTo(current + 1)}
-          className="btn-quiet focus-ring !h-8 !w-8 !shrink-0 !px-0 transition-transform duration-150 active:scale-90"
+          className="btn-quiet focus-ring tactile-press !h-8 !w-8 !shrink-0 !px-0 pointer-coarse:!h-11 pointer-coarse:!w-11"
         >
-          <CaretRight size={13} weight="bold" />
+          <CaretRight size={14} />
         </button>
       </div>
       {isLoading ? (

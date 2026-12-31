@@ -13,7 +13,7 @@ import { Spinner } from './Spinner';
 import { mergeRefs } from '../hooks/useTactilePhysics';
 
 export interface TextFieldProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'className' | 'style'> {
   label: string;
   description?: string;
   error?: string;
@@ -36,7 +36,6 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
       clearable = false,
       onClear,
       mono = false,
-      className = '',
       disabled = false,
       value,
       defaultValue,
@@ -79,7 +78,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             {label}
           </label>
           {maxLength && value !== undefined ? (
-            <span className="text-[length:var(--t-meta)] tabular-nums text-[var(--ink-4)] transition-colors duration-200">
+            <span className="text-[length:var(--t-meta)] tabular-nums text-[var(--ink-4)]">
               {String(value).length}/{maxLength}
             </span>
           ) : null}
@@ -92,7 +91,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
         >
           {leadingIcon ? (
             <span
-              className="field-icon shrink-0 text-[var(--ink-4)] transition-colors duration-200"
+              className="field-icon shrink-0 text-[var(--ink-4)]"
               aria-hidden="true"
             >
               {leadingIcon}
@@ -110,7 +109,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             aria-invalid={error ? true : inputProps['aria-invalid']}
             aria-describedby={describedBy}
             aria-busy={isLoading || undefined}
-            className={`h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[length:var(--t-small)] text-[var(--ink-1)] outline-none transition-[color,opacity] duration-200 placeholder:text-[var(--ink-4)] placeholder:transition-colors placeholder:duration-200 disabled:cursor-not-allowed ${mono ? 'font-mono' : ''} ${className}`}
+            className={`h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[length:var(--t-small)] text-[var(--ink-1)] outline-none placeholder:text-[var(--ink-4)] disabled:cursor-not-allowed ${mono ? 'font-mono' : ''}`}
             onFocus={(event) => {
               setIsFocused(true);
               inputProps.onFocus?.(event);
@@ -141,7 +140,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
                   }}
                   disabled={isDisabled || isLoading}
                   aria-label={`Clear ${label}`}
-                  className="btn-quiet focus-ring -mr-1 !h-7 !w-7 !shrink-0 !px-0 transition-transform duration-150 active:scale-90"
+                  className="btn-quiet focus-ring tactile-press -mr-1 !h-7 !w-7 !shrink-0 !px-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
                 >
                   <X size={12} weight="bold" />
                 </button>
@@ -154,7 +153,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
           <p
             id={errorId}
             role="alert"
-            className="mt-2 flex items-center gap-1.5 text-[length:var(--t-meta)] text-[var(--danger-ink)] transition-[color,opacity] duration-200"
+            className="mt-2 flex items-center gap-1.5 text-[length:var(--t-meta)] text-[var(--danger-ink)]"
           >
             <Warning size={13} aria-hidden="true" />
             {error}
@@ -162,7 +161,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
         ) : description ? (
           <p
             id={descriptionId}
-            className="mt-2 text-[length:var(--t-meta)] leading-relaxed text-[var(--ink-3)] transition-[color,opacity] duration-200"
+            className="mt-2 text-[length:var(--t-meta)] leading-relaxed text-[var(--ink-3)]"
           >
             {description}
           </p>

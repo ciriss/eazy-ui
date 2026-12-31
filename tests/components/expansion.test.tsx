@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { SearchField } from '../../src/components/SearchField';
@@ -24,6 +24,24 @@ describe('expansion primitives', () => {
     expect(onChange).toHaveBeenLastCalledWith('');
     await user.type(field, 'rotate{Enter}');
     expect(onSubmit).toHaveBeenCalled();
+  });
+
+  it('leaves Escape and submit to IME composition', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const onSubmit = vi.fn();
+    render(<SearchField label="Find a run" defaultValue="key" onChange={onChange} onSubmit={onSubmit} />);
+    const field = screen.getByRole('searchbox', { name: 'Find a run' });
+    await user.click(field);
+    fireEvent.keyDown(field, { key: 'Escape', isComposing: true });
+    fireEvent.keyDown(field, { key: 'Escape', keyCode: 229 });
+    fireEvent.compositionStart(field);
+    fireEvent.submit(field.closest('form')!);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
+    fireEvent.compositionEnd(field);
+    fireEvent.keyDown(field, { key: 'Escape' });
+    expect(onChange).toHaveBeenLastCalledWith('');
   });
 
   it('selects a calendar day and reports the ISO date', async () => {

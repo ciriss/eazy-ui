@@ -19,4 +19,13 @@ describe('TextArea', () => {
     expect(screen.getByRole('textbox', { name: 'Notes' }).getAttribute('aria-invalid')).toBe('true');
     expect(screen.getByText('Required')).toBeTruthy();
   });
+
+  it('shows a character count when maxLength is set', async () => {
+    const user = userEvent.setup();
+    render(<TextArea label="Notes" maxLength={12} />);
+    const field = screen.getByRole('textbox', { name: 'Notes' });
+    expect(screen.getByText('0/12')).toBeTruthy();
+    await user.type(field, 'hello');
+    expect(screen.getByText('5/12')).toBeTruthy();
+  });
 });

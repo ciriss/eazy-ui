@@ -153,7 +153,7 @@ describe('public API surface', () => {
     expect(metrics.art.exports).toBeLessThanOrEqual(14);
     expect(metrics.art.ownProps).toBeLessThanOrEqual(19);
     expect(metrics.practical.exports).toBeLessThanOrEqual(18);
-    expect(metrics.practical.ownProps).toBeLessThanOrEqual(46);
+    expect(metrics.practical.ownProps).toBeLessThanOrEqual(48);
     for (const [component, limit] of metrics.limits) {
       const current = metrics.additions.get(component);
       expect(current, component).toBeDefined();

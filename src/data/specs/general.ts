@@ -29,7 +29,7 @@ export const GENERAL_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'placeholder', type: 'string', default: "'Search…'", description: 'Text visible when searching.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Close the list and block input.' },
     ],
-    notes: 'Type to filter by label or description. Arrow keys skip disabled options. Enter selects the highlighted result. Escape and blur preserve the previous selection.',
+    notes: 'Type to filter by label or description. Arrow keys skip disabled options. Enter selects the highlighted result. Escape and blur preserve the previous selection. IME composition does not move the highlight or commit a choice.',
   },
   'date-range-picker': {
     props: [
@@ -69,11 +69,12 @@ export const GENERAL_SPECS: Record<GroupId, PrimitiveSpec> = {
   },
   'breadcrumbs': {
     props: [
-      { name: 'items', type: 'BreadcrumbItem[]', description: 'Path ordered from root to the current item, each with a unique id and label.' },
-      { name: 'onNavigate', type: '(id: string) => void', description: 'Receives the selected parent id.' },
+      { name: 'items', type: 'BreadcrumbItem[]', description: 'Path ordered from root to the current item, each with a unique id, label and optional href.' },
+      { name: 'onNavigate', type: '(id: string) => void', description: 'Receives the selected parent id. Optional when items provide href values.' },
       { name: 'label', type: 'string', default: "'Breadcrumbs'", description: 'Accessible name of the navigation region.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable parent links, the overflow menu and callback navigation.' },
     ],
-    notes: 'The last item represents the current location. Paths with more than three entries keep the first and last visible and move the middle entries into a keyboard-accessible menu.',
+    notes: 'The last item represents the current location. Paths with more than three entries keep the first and last visible and move the middle entries into a keyboard-accessible menu. Items may include an href for native link navigation.',
   },
   'color-picker': {
     props: [
@@ -151,7 +152,7 @@ export const GENERAL_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'onChange', type: '(values: string[]) => void', description: 'Receives every selected value, including any outside the current filter.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Block filtering and selection.' },
     ],
-    notes: 'Lists longer than six choices include a filter for labels and descriptions. Tab between matches and press Space to toggle an item.',
+    notes: 'Lists longer than six choices include a filter for labels and descriptions. Select all applies to enabled matches and keeps selections outside the filter. Clear all removes every selection. Tab between matches and press Space to toggle an item.',
   },
   'split-pane': {
     props: [
@@ -182,9 +183,10 @@ export const GENERAL_SPECS: Record<GroupId, PrimitiveSpec> = {
     props: [
       { name: 'code', type: 'string', description: 'Source text to render and copy.' },
       { name: 'filename', type: 'string', description: 'Optional caption for the code.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable the copy button.' },
+      { name: 'lineNumbers', type: 'boolean', default: 'false', description: 'Show a line-number gutter beside the source.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable copy and the code tools.' },
     ],
-    notes: 'Long lines wrap on screen. Copy uses the original string and reports a failed write if the browser blocks clipboard access.',
+    notes: 'Long lines wrap on screen. Tools toggle line numbers, wrapping and expansion of blocks longer than twelve lines. Copy uses the original string and reports a failed write if the browser blocks clipboard access.',
   },
   'rating': {
     props: [
@@ -194,7 +196,8 @@ export const GENERAL_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'defaultValue', type: 'number', default: '0', description: 'Initial rating.' },
       { name: 'onChange', type: '(value: number) => void', description: 'Receives the selected score.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Block changes and hover previews.' },
+      { name: 'readOnly', type: 'boolean', default: 'false', description: 'Show the score without hover previews or edits.' },
     ],
-    notes: 'Hover previews a score. Click or tap to select it. Arrow keys move the native radio selection. Only a selected score is submitted with the form.',
+    notes: 'Hover previews a score. Click or tap to select it. Click the current score, or press Backspace, Delete or 0, to clear it. Arrow keys move the native radio selection. Only a selected score is submitted with the form.',
   },
 };

@@ -23,6 +23,10 @@ it('keeps filtered selections and never toggles unavailable choices', async () =
   expect(screen.getAllByRole('checkbox', { checked: true })).toHaveLength(2);
   await user.click(screen.getByRole('checkbox', { name: 'Film' }));
   expect(change).toHaveBeenLastCalledWith(['Music']);
+  await user.click(screen.getByRole('button', { name: 'Select all' }));
+  expect(change).toHaveBeenLastCalledWith(['Music', 'Film', 'Photo', 'Voice', 'Text', 'Other']);
+  await user.click(screen.getByRole('button', { name: 'Clear all' }));
+  expect(change).toHaveBeenLastCalledWith([]);
 });
 
 it('calculates overnight, zero and incomplete local time intervals', () => {
@@ -73,6 +77,17 @@ it('only commits ratings on selection, including native arrow changes', async ()
   const score = screen.getByRole<HTMLInputElement>('radio', { checked: true });
   expect(new FormData(score.form!).get('rating')).toBe('3');
   expect(change).toHaveBeenLastCalledWith(3);
+  await user.click(screen.getByRole('radio', { name: '3 stars' }));
+  expect(change).toHaveBeenLastCalledWith(0);
+});
+
+it('keeps a read-only rating visible without accepting edits', async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  render(<Rating label="Rate" defaultValue={4} onChange={change} readOnly />);
+  expect(screen.getByRole<HTMLInputElement>('radio', { name: '4 stars' }).checked).toBe(true);
+  await user.click(screen.getByRole('radio', { name: '5 stars' }));
+  expect(change).not.toHaveBeenCalled();
 });
 
 it('keeps navigation independent from file selection and skips collapsed descendants', async () => {
@@ -122,12 +137,15 @@ it('renders code as inert text and reports both clipboard outcomes', async () =>
   try {
     const { container } = render(<CodeBlock code={code} />);
     expect(container.querySelector('code')?.textContent).toBe(code);
-    const copy = screen.getByRole('button');
+    const copy = screen.getByRole('button', { name: 'Copy code' });
     await user.click(copy);
     expect(screen.getByRole('status').textContent).toBe('Copy failed');
     await user.click(copy);
     expect(write).toHaveBeenLastCalledWith(code);
     expect(screen.getByRole('status').textContent).toBe('Copied');
+    await user.click(screen.getByRole('button', { name: 'Show line numbers' }));
+    expect(container.querySelector('.code-gutter')?.textContent).toBe('123');
+    expect(container.querySelector('code')?.textContent).toBe(code);
   } finally { write.mockRestore(); }
 });
 
