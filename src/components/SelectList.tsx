@@ -83,7 +83,7 @@ export function SelectList({ label, items, value, onChange, empty }: SelectListP
                   if (!blocked) onChange(item.id);
                 }}
                 onKeyDown={(event) => onKeyDown(event, index)}
-                className={`focus-ring relative flex min-h-11 min-w-0 cursor-pointer items-start gap-3 rounded-[var(--r-md)] px-3 py-2.5 outline-none transition-[background-color,box-shadow] duration-150 ease-[var(--ease-out)] ${
+                className={`focus-ring tactile-press relative flex min-h-11 min-w-0 cursor-pointer items-start gap-3 rounded-[var(--r-md)] px-3 py-2.5 outline-none ${
                   selected
                     ? 'bg-[var(--accent-tint)] shadow-[inset_0_0_0_1px_var(--accent-glow)]'
                     : (forced === 'hover' && index === tabStop) || !blocked ? `${forced === 'hover' && index === tabStop ? 'bg-[var(--bg-hover)]' : ''} hover:bg-[var(--bg-hover)]` : ''

@@ -1,26 +1,44 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { X } from '@phosphor-icons/react';
 import { useForcedState } from '../context/ForcedStateContext';
+import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { PixelRing } from './Spinner';
 
 export interface DrawerProps {
   title: string;
   trigger: string;
   children: ReactNode;
+  description?: string;
+  footer?: ReactNode;
+  direction?: 'left' | 'right' | 'bottom';
   open?: boolean;
   onOpenChange?: (next: boolean) => void;
   disabled?: boolean;
 }
 
-export function Drawer({ title, trigger, children, open, onOpenChange, disabled }: DrawerProps) {
+export function Drawer({
+  title,
+  trigger,
+  children,
+  description,
+  footer,
+  direction = 'right',
+  open,
+  onOpenChange,
+  disabled,
+}: DrawerProps) {
   const id = useId();
   const forced = useForcedState();
+  const reduced = useStudioReducedMotion();
   const off = disabled || forced === 'disabled' || (open !== undefined && !onOpenChange);
   const loading = forced === 'loading';
   const [local, setLocal] = useState(false);
-  const visible = (open ?? local) && !off && !loading;
+  const requested = (open ?? local) && !off && !loading;
+  const [mounted, setMounted] = useState(requested);
+  const [exiting, setExiting] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  const visible = requested || exiting;
 
   function change(next: boolean) {
     if (open === undefined) setLocal(next);
@@ -28,15 +46,35 @@ export function Drawer({ title, trigger, children, open, onOpenChange, disabled 
   }
 
   useLayoutEffect(() => {
+    if (requested) {
+      setMounted(true);
+      setExiting(false);
+      return;
+    }
+    if (!mounted) return;
+    if (reduced) {
+      setMounted(false);
+      setExiting(false);
+      return;
+    }
+    setExiting(true);
+    const timer = window.setTimeout(() => {
+      setMounted(false);
+      setExiting(false);
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [requested, mounted, reduced]);
+
+  useLayoutEffect(() => {
     const element = sheet.current;
-    if (!element || !visible) return;
+    if (!element || !mounted) return;
     const button = opener.current;
-    element.showModal();
+    if (!element.open) element.showModal();
     return () => {
       if (element.open) element.close();
       if (document.activeElement === document.body) button?.focus({ preventScroll: true });
     };
-  }, [visible]);
+  }, [mounted]);
 
   return (
     <>
@@ -46,7 +84,7 @@ export function Drawer({ title, trigger, children, open, onOpenChange, disabled 
         aria-haspopup="dialog"
         aria-controls={visible ? id : undefined}
         aria-expanded={visible}
-        className="btn focus-ring tactile-press dialog-trigger pointer-coarse:min-h-11"
+        className="btn focus-ring tactile-press dialog-trigger overlay-trigger pointer-coarse:min-h-11"
         data-state={forced}
         data-forced-state={forced}
         disabled={off || loading}
@@ -54,14 +92,18 @@ export function Drawer({ title, trigger, children, open, onOpenChange, disabled 
         aria-busy={loading || undefined}
         onClick={() => change(true)}
       >
-        {loading ? <PixelRing size={14} /> : trigger}
+        {loading ? <PixelRing size={14} /> : null}
+        {trigger}
       </button>
-      {visible && (
+      {mounted && (
         <dialog
           ref={sheet}
           id={id}
           className="drawer-sheet"
+          data-side={direction}
+          data-exiting={exiting || undefined}
           aria-labelledby={id + '-title'}
+          aria-describedby={description ? id + '-desc' : undefined}
           onCancel={event => { event.preventDefault(); change(false); }}
           onClose={event => { if (sheet.current === event.currentTarget && !event.currentTarget.open) change(false); }}
           onKeyDown={event => event.stopPropagation()}
@@ -76,10 +118,14 @@ export function Drawer({ title, trigger, children, open, onOpenChange, disabled 
                 onClick={() => change(false)}
                 className="btn-quiet shrink-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
               >
-                <X size={16} aria-hidden="true" />
+                <X size={16} weight="bold" aria-hidden="true" />
               </button>
             </div>
-            <div className="relative z-[1]">{children}</div>
+            {description ? (
+              <p id={id + '-desc'} className="relative z-[1] mb-4 mt-0 text-[length:var(--t-small)] leading-5 text-[var(--ink-3)]">{description}</p>
+            ) : null}
+            <div className="drawer-scroll relative z-[1] min-h-0 flex-1">{children}</div>
+            {footer ? <div className="drawer-footer relative z-[1]">{footer}</div> : null}
           </div>
         </dialog>
       )}

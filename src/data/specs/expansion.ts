@@ -62,7 +62,7 @@ export const EXPANSION_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'onChange', type: '(date: string) => void', description: 'Receives the selected date.' },
       { name: 'disabled', type: 'boolean', description: 'Block selection.' },
     ],
-    notes: 'Intensity uses four steps against the highest value. Empty days stay on the track color. Cells stay at least 24px; extra weeks scroll inside the board. Reduced motion skips the settle animation.',
+    notes: 'Intensity uses four steps against the highest value. Empty days stay on the track color. A Less to More legend sits under the board. Arrow keys move by weekday or week on the column grid and move focus with the selection. Cells stay at least 24px; extra weeks scroll inside the board. Reduced motion skips the settle animation.',
   },
   sparkline: {
     props: [
@@ -73,16 +73,18 @@ export const EXPANSION_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'onChange', type: '(index: number) => void', description: 'Receives the selected index.' },
       { name: 'disabled', type: 'boolean', description: 'Block inspection.' },
     ],
-    notes: 'Arrow keys move the readout. A flat series still draws a midline. Reduced motion shows the settled dots immediately.',
+    notes: 'Arrow keys move the readout. Pointer hover and drag scrub the nearest sample across the plot. Square marks sit on the line. Empty and read-only series stay at full opacity. A flat series still draws a midline. Reduced motion shows the settled marks immediately.',
   },
   'suggestion-row': {
     props: [
       { name: 'label', type: 'string', description: 'Group label above the chips.' },
       { name: 'items', type: 'SuggestionItem[]', description: 'Follow-up or starter prompts.' },
+      { name: 'value', type: 'string | null', description: 'Controlled selected chip id.' },
+      { name: 'defaultValue', type: 'string | null', default: 'null', description: 'Initial chip when uncontrolled.' },
       { name: 'onSelect', type: '(id: string) => void', description: 'Receives the chosen chip id.' },
       { name: 'disabled', type: 'boolean', description: 'Block selection.' },
     ],
-    notes: 'Arrow keys move between chips. Home and End jump to the ends of the row. The chosen chip stays pressed.',
+    notes: 'Arrow keys move between chips. Home and End jump to the ends of the row. The chosen chip stays pressed. An empty list states that there are no suggestions.',
   },
   'citation-chip': {
     props: [
@@ -90,27 +92,32 @@ export const EXPANSION_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'title', type: 'string', description: 'Source title.' },
       { name: 'source', type: 'string', description: 'Short source name.' },
       { name: 'snippet', type: 'string', description: 'Quoted passage revealed on expand.' },
+      { name: 'href', type: 'string', description: 'Optional source URL shown as a link after expand.' },
       { name: 'disabled', type: 'boolean', description: 'Block expansion.' },
     ],
-    notes: 'The chip toggles the snippet. The expanded surface uses the same coordinate lattice as other empty wells.',
+    notes: 'The chip toggles the snippet. The expanded chip uses a tinted surface and a short accent mark. When href is set, the passage includes a link to the source. Width follows the container.',
   },
   'attachment-tray': {
     props: [
       { name: 'label', type: 'string', description: 'Tray heading.' },
       { name: 'items', type: 'AttachmentItem[]', description: 'Attached files with optional detail and kind.' },
       { name: 'onRemove', type: '(id: string) => void', description: 'Called when a file is removed.' },
+      { name: 'onAdd', type: '() => void', description: 'Shows an add control when provided.' },
+      { name: 'onRetry', type: '(id: string) => void', description: 'Retries a failed upload when provided.' },
       { name: 'disabled', type: 'boolean', description: 'Block removal.' },
     ],
-    notes: 'An empty tray keeps the lattice and states that no files are attached. Remove returns no replacement file.',
+    notes: 'An empty tray keeps the lattice and states that no files are attached. Image items can show a preview. Uploading items show a progress track. Failed items can retry. Remove returns no replacement file.',
   },
   'voice-meter': {
     props: [
       { name: 'label', type: 'string', description: 'Meter name.' },
       { name: 'level', type: 'number', default: '0', description: 'Amplitude from 0 to 1.' },
-      { name: 'state', type: "'idle' | 'listening' | 'thinking'", default: "'idle'", description: 'Capture state that changes the grain field.' },
+      { name: 'state', type: "'idle' | 'listening' | 'thinking' | 'error'", default: "'idle'", description: 'Capture state that changes the grain field.' },
+      { name: 'error', type: 'string', description: 'Failure copy shown under the field.' },
+      { name: 'onToggle', type: '() => void', description: 'Shows Start or Stop when provided.' },
       { name: 'disabled', type: 'boolean', description: 'Dim the meter.' },
     ],
-    notes: 'The component never opens a microphone. Listening raises columns from the supplied level. Thinking shows the pixel loader.',
+    notes: 'The component never opens a microphone. Listening raises columns from the supplied level. Thinking shows the pixel loader. Error keeps the field still and shows the failure copy. Start and Stop appear only with onToggle.',
   },
   stepper: {
     props: [
@@ -119,20 +126,24 @@ export const EXPANSION_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'value', type: 'string', description: 'Controlled current step id.' },
       { name: 'defaultValue', type: 'string', description: 'Initial step when uncontrolled.' },
       { name: 'onChange', type: '(id: string) => void', description: 'Receives the chosen step id.' },
+      { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'vertical'", description: 'Stack steps in a column or a row.' },
       { name: 'disabled', type: 'boolean', description: 'Block step changes.' },
     ],
-    notes: 'Completed steps show a check. The current step fills with accent and grain. Loading replaces the current mark with a pixel ring.',
+    notes: 'Completed steps show a check. The current step uses a tinted surface and a short accent mark. A step with status error keeps a warning mark. Uncontrolled clicks update the current step from defaultValue. Loading replaces the current mark with a pixel ring.',
   },
   drawer: {
     props: [
       { name: 'title', type: 'string', description: 'Sheet heading.' },
       { name: 'trigger', type: 'string', description: 'Label of the opening button.' },
       { name: 'children', type: 'ReactNode', description: 'Sheet content.' },
+      { name: 'description', type: 'string', description: 'Supporting line under the title.' },
+      { name: 'footer', type: 'ReactNode', description: 'Actions pinned under the scrollable body.' },
+      { name: 'direction', type: "'left' | 'right' | 'bottom'", default: "'right'", description: 'Edge the sheet enters from.' },
       { name: 'open', type: 'boolean', description: 'Controlled open state.' },
       { name: 'onOpenChange', type: '(next: boolean) => void', description: 'Receives open and close requests.' },
       { name: 'disabled', type: 'boolean', description: 'Block opening.' },
     ],
-    notes: 'The browser owns modal focus. Escape, the close button and a backdrop click dismiss the sheet and return focus to the trigger.',
+    notes: 'The browser owns modal focus. The scrim matches Dialog. The body scrolls inside the sheet. Escape, the close button and a backdrop click dismiss the sheet and return focus to the trigger. Loading keeps the trigger label and shows a pixel ring.',
   },
   'memory-note': {
     props: [
@@ -144,7 +155,7 @@ export const EXPANSION_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'onDismiss', type: '() => void', description: 'Removes the note when provided.' },
       { name: 'disabled', type: 'boolean', description: 'Block pin and dismiss.' },
     ],
-    notes: 'Pin and dismiss appear only when their callbacks are provided. The surface keeps the coordinate lattice.',
+    notes: 'Pin and dismiss appear only when their callbacks are provided. Long passages clamp until Show more. The article itself is not a tab stop. The surface keeps the coordinate lattice.',
   },
   'token-meter': {
     props: [
@@ -153,7 +164,7 @@ export const EXPANSION_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'limit', type: 'number', description: 'Token budget.' },
       { name: 'disabled', type: 'boolean', description: 'Dim the meter.' },
     ],
-    notes: 'Forty cells fill from the used share. The readout stays numeric so the field is not the only source of the value.',
+    notes: 'Forty cells fill from the used share. The readout stays numeric so the field is not the only source of the value. From 80 percent the meter warns. At or over the limit it switches to the danger tone and states the condition.',
   },
   'empty-state': {
     props: [

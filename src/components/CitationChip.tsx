@@ -1,3 +1,4 @@
+import { ArrowSquareOut } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { PixelRing } from './Spinner';
@@ -7,10 +8,11 @@ export interface CitationChipProps {
   title: string;
   source: string;
   snippet: string;
+  href?: string;
   disabled?: boolean;
 }
 
-export function CitationChip({ index, title, source, snippet, disabled }: CitationChipProps) {
+export function CitationChip({ index, title, source, snippet, href, disabled }: CitationChipProps) {
   const forced = useForcedState();
   const loading = forced === 'loading';
   const off = disabled || forced === 'disabled';
@@ -19,7 +21,7 @@ export function CitationChip({ index, title, source, snippet, disabled }: Citati
 
   return (
     <div
-      className={`w-full max-w-[420px] ${off ? 'opacity-45' : ''}`}
+      className={`w-full min-w-0 ${off ? 'opacity-45' : ''}`}
       data-state={forced}
       aria-disabled={off || undefined}
       aria-busy={loading || undefined}
@@ -35,13 +37,22 @@ export function CitationChip({ index, title, source, snippet, disabled }: Citati
         <span className="grain-dot grid size-5 shrink-0 place-items-center bg-[var(--bg-sunken)] font-mono text-[length:var(--t-micro)] text-[var(--ink-2)]">
           {loading ? <PixelRing size={10} /> : index}
         </span>
-        <span className="min-w-0 flex-1 truncate text-[length:var(--t-small)]">{title}</span>
+        <span className="min-w-0 flex-1 truncate text-[length:var(--t-small)] text-[var(--ink-1)]">{title}</span>
         <span className="shrink-0 font-mono text-[length:var(--t-micro)] text-[var(--ink-4)]">{source}</span>
       </button>
       {expanded && !loading ? (
-        <p className="lattice-wash relative mt-2 overflow-hidden rounded-[var(--r-sm)] bg-[var(--bg-sunken)] px-3 py-2 text-[length:var(--t-meta)] leading-5 text-[var(--ink-2)]">
-          <span className="relative z-[1]">{snippet}</span>
-        </p>
+        <div className="lattice-wash relative mt-2 overflow-hidden rounded-[var(--r-sm)] bg-[var(--bg-sunken)] px-3 py-2 text-[length:var(--t-meta)] leading-5 text-[var(--ink-2)]">
+          <p className="relative z-[1] m-0">{snippet}</p>
+          {href ? (
+            <a
+              href={href}
+              className="focus-ring relative z-[1] mt-2 inline-flex min-h-6 items-center gap-1 text-[length:var(--t-meta)] text-[var(--accent-ink)]"
+            >
+              Open {source}
+              <ArrowSquareOut size={12} weight="bold" aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

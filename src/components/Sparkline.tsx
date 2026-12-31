@@ -1,4 +1,4 @@
-import { useId, useState, type KeyboardEvent } from 'react';
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { PixelRing } from './Spinner';
@@ -38,15 +38,29 @@ export function Sparkline({ label, values, labels, value, onChange, disabled }: 
   const forced = useForcedState();
   const reduced = useStudioReducedMotion();
   const loading = forced === 'loading';
-  const off = disabled || forced === 'disabled' || values.length === 0 || (value !== undefined && !onChange);
+  const empty = values.length === 0;
+  const locked = disabled || forced === 'disabled';
+  const readOnly = !locked && !empty && value !== undefined && !onChange;
+  const interactive = !locked && !loading && !empty && !readOnly;
   const [local, setLocal] = useState(Math.max(0, values.length - 1));
-  const index = Math.max(0, Math.min(values.length - 1, value ?? local));
+  const [preview, setPreview] = useState<number | null>(null);
+  const plot = useRef<HTMLDivElement>(null);
+  const index = Math.max(0, Math.min(Math.max(values.length - 1, 0), preview ?? value ?? local));
   const current = values[index];
+  const mode = locked ? 'disabled' : empty ? 'empty' : readOnly ? 'readonly' : 'live';
 
   function choose(next: number) {
-    if (off || loading) return;
+    if (!interactive) return;
     if (value === undefined) setLocal(next);
     onChange?.(next);
+  }
+
+  function indexFromPointer(event: PointerEvent<HTMLDivElement>) {
+    const rect = plot.current?.getBoundingClientRect();
+    if (!rect || values.length === 0) return 0;
+    if (values.length === 1) return 0;
+    const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    return Math.round(ratio * (values.length - 1));
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -62,32 +76,51 @@ export function Sparkline({ label, values, labels, value, onChange, disabled }: 
 
   return (
     <section
-      className={`panel w-full rounded-[var(--r-lg)] p-4 ${off ? 'opacity-45' : ''}`}
+      className={`sparkline panel w-full rounded-[var(--r-lg)] p-4 ${locked ? 'opacity-45' : ''}`}
       data-state={forced}
+      data-mode={mode}
       aria-label={label}
-      aria-disabled={off || undefined}
+      aria-disabled={locked || undefined}
       aria-busy={loading || undefined}
     >
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <h3 id={id} className="m-0 text-[length:var(--t-small)] font-semibold tracking-tight text-[var(--ink-1)]">{label}</h3>
         {loading ? <PixelRing size={14} /> : (
           <output className="font-mono text-[length:var(--t-meta)] tabular-nums text-[var(--ink-2)]">
-            {labels?.[index] ? `${labels[index]} · ` : ''}{current ?? '—'}
+            {empty ? 'No samples' : `${labels?.[index] ? `${labels[index]} · ` : ''}${current ?? '—'}`}
           </output>
         )}
       </div>
       <div
+        ref={plot}
         role="slider"
-        tabIndex={off || loading ? -1 : 0}
+        tabIndex={interactive ? 0 : -1}
         aria-labelledby={id}
         aria-valuemin={0}
         aria-valuemax={Math.max(0, values.length - 1)}
-        aria-valuenow={index}
-        aria-valuetext={`${labels?.[index] ?? `Point ${index + 1}`}: ${current ?? 0}`}
-        aria-disabled={off || loading || undefined}
+        aria-valuenow={empty ? 0 : index}
+        aria-valuetext={empty ? 'No samples' : `${labels?.[index] ?? `Point ${index + 1}`}: ${current ?? 0}`}
+        aria-disabled={!interactive || undefined}
         data-forced-state={forced === 'default' ? undefined : forced}
-        className={`spark-hit focus-ring rounded-[var(--r-sm)] outline-none ${forced === 'active' ? 'scale-[0.992] bg-[var(--bg-hover)]' : ''}`}
+        className={`spark-hit focus-ring tactile-press rounded-[var(--r-sm)] outline-none ${forced === 'active' ? 'bg-[var(--bg-hover)]' : ''}`}
         onKeyDown={onKeyDown}
+        onPointerMove={event => {
+          if (!interactive) return;
+          setPreview(indexFromPointer(event));
+        }}
+        onPointerLeave={() => setPreview(null)}
+        onPointerDown={event => {
+          if (!interactive) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          const next = indexFromPointer(event);
+          setPreview(next);
+          choose(next);
+        }}
+        onPointerUp={event => {
+          if (!interactive) return;
+          choose(indexFromPointer(event));
+          setPreview(null);
+        }}
       >
         <svg className="spark-plot" viewBox="0 0 100 72" preserveAspectRatio="none" role="img" aria-hidden="true">
           <path className="spark-line" d={pathOf(values)} vectorEffect="non-scaling-stroke" />
@@ -105,7 +138,6 @@ export function Sparkline({ label, values, labels, value, onChange, disabled }: 
                 top: `${(point.y / 72) * 100}%`,
                 animationDelay: reduced ? undefined : `${pointIndex * 28}ms`,
               }}
-              onClick={() => choose(pointIndex)}
             />
           );
         })}
