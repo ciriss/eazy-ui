@@ -86,7 +86,8 @@ node scripts/artwork/render.mjs
 
 ## Documentation
 
-- [Design & Review Manual (中文)](docs/design-review.md) — visual hierarchy decisions, particle/halftone geometry, before/after comparisons, and component review checklists.
+- [Design Specification (中文)](docs/design.md) — authoritative visual and interaction rules for the full Studio catalog, including illustrations, motion, media, and visual effects.
+- [Design & Review Notes (中文)](docs/design-review.md) — historical Rounds 1–6 review log, before/after comparisons, and earlier checklists.
 - [Factory docs](docs/factory/BOARD.md) — design trade-offs, PR pass conditions, evidence rules, and the task board.
 - [Contributing Guide](CONTRIBUTING.md) — local workflow, contract rules, and verification requirements for pull requests.
 - [AGENTS.md](AGENTS.md) — repository rules for coding agents.

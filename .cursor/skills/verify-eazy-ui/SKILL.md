@@ -7,7 +7,7 @@ description: Independently verify an eazy-ui production build with the repo's ex
 
 独立验收角色：**Benny · 独立验收**。本技能只驱动仓库已有脚本和生产构建，不另装浏览器驱动，不修改测试、契约或预算。说明用中文；命令、路径和提交信息用英文。
 
-验收对象是当前 PR head 的生产构建 `dist/`，不是 Vite 开发服务器。通过条件以 [`docs/factory/project-goals.md`](../../../docs/factory/project-goals.md) 为准。对比方案时遵循 [`docs/factory/empirical-research.md`](../../../docs/factory/empirical-research.md)。
+验收对象是当前 PR head 的生产构建 `dist/`，不是 Vite 开发服务器。通过条件以 [`docs/factory/project-goals.md`](../../../docs/factory/project-goals.md) 为准。视觉与交互以 [`docs/design.md`](../../../docs/design.md) 为准。对比方案时遵循 [`docs/factory/empirical-research.md`](../../../docs/factory/empirical-research.md)。
 
 未实际跑过的环境一律写 `NOT CHECKED`，包括原生 Safari、实体手机和屏幕阅读器。不得把未运行的数字写进报告。
 
@@ -89,7 +89,7 @@ pnpm run verify
 8. **Usage Dashboard** `#section=screens&item=usage-dashboard&view=stage`  
    顶部时间范围同步更新指标卡、趋势图、用量、模型表格和预算预测。KPI Board 的三个指标卡和趋势图使用同一时间范围。
 9. **图片、插图和动效**  
-   `ImageCropper` 导出 PNG 与选区一致；音频拖动后 `currentTime` 一致；画布离开视口后停止绘制。
+   `ImageCropper` 导出 PNG 与选区一致；音频拖动后 `currentTime` 一致；画布离开视口后停止绘制。完整风格验收按 [`docs/design.md`](../../../docs/design.md) 遍历目录注册表，覆盖 Media previews、Image controls、Visual effects、Illustrations 和 Motion，并在深浅主题与桌面/移动视口下和基准组件并排对照。不得只做 token 扫描，也不得跳过插画或动效分区。
 10. **公共导出和静态构建**  
     `src/index.ts` 的公共导出及类型完整；Studio 注册数据不进入公共导出；`dist/` 可作为无后端静态站点运行。
 

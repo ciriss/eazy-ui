@@ -12,6 +12,10 @@ pnpm install
 pnpm run dev
 ```
 
+## Design Specification
+
+Visual and interaction decisions follow [docs/design.md](docs/design.md). Historical review notes remain in [docs/design-review.md](docs/design-review.md). Token values live in `src/styles/tokens.css`; executable checks live in `pnpm run check`.
+
 ## Enforced Repository Contracts
 
 Before opening a pull request, make sure your changes satisfy the contracts enforced by `node scripts/check-contract.mjs` and the unit test suite:
