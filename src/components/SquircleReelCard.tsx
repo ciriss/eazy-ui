@@ -385,6 +385,13 @@ export function SquircleReelCard({
         style={reflowingWidth && !reducedMotion ? { maxWidth: maxWidthCss } : undefined}
       >
         {/* ---- The frame ------------------------------------------------- */}
+        <div
+          className={
+            variant === 'framed'
+              ? 'media-frame frame w-full rounded-[var(--r-lg)] p-1'
+              : undefined
+          }
+        >
         <motion.div
           ref={attachRef()}
           role="button"
@@ -412,11 +419,7 @@ export function SquircleReelCard({
               toggle();
             }
           }}
-          className={`machined-sheen before:z-20 focus-ring relative w-full select-none overflow-hidden bg-[var(--bg-media)] transition-shadow duration-[var(--dur-slow)] ${
-            variant === 'framed'
-              ? 'panel rounded-[var(--r-xl)] p-1.5'
-              : 'rounded-[var(--r-xl)]'
-          } ${
+          className={`machined-sheen before:z-20 focus-ring relative w-full select-none overflow-hidden rounded-[var(--r-md)] bg-[var(--bg-media)] transition-shadow duration-[var(--dur-slow)] ${
             isDisabled
               ? 'pointer-events-none opacity-[var(--opacity-disabled)]'
               : 'cursor-pointer'
@@ -435,7 +438,7 @@ export function SquircleReelCard({
         >
           {/* Viewport. Pure picture — no overlay chips, no labels. */}
           <motion.div
-            className="well relative w-full overflow-hidden rounded-[var(--r-lg)]"
+            className="media-canvas relative w-full overflow-hidden rounded-[var(--r-md)]"
             style={{
               aspectRatio: reducedMotion
                 ? aspectRatio === '16:9'
@@ -508,33 +511,29 @@ export function SquircleReelCard({
                 transition: 'opacity 200ms var(--ease-out), transform 200ms var(--ease-out)',
               }}
             >
-              <span className="flex size-9 items-center justify-center rounded-[var(--r-sm)] bg-[var(--media-scrim)] shadow-[var(--rim-full)] backdrop-blur-md">
+              <span className="flex size-9 items-center justify-center rounded-[var(--r-xs)] bg-[var(--media-scrim)] text-[var(--ink-on-media)] shadow-[var(--shadow-1)]">
                 {playing ? (
-                  <Pause size={15} weight="fill" className="text-[var(--ink-on-media)]/90" />
+                  <Pause size={15} weight="fill" />
                 ) : (
-                  <Play size={15} weight="fill" className="text-[var(--ink-on-media)]/90" />
+                  <Play size={15} weight="fill" />
                 )}
               </span>
 
-              <span
-                className="rounded-[var(--r-xs)] bg-[var(--media-scrim)] px-2.5 py-1 text-[length:var(--t-micro)] text-[var(--ink-on-media)]/75 backdrop-blur-md"
-                style={{ fontFamily: 'var(--font-mono)' }}
-              >
+              <span className="media-caption">
                 {aspectRatio}
               </span>
             </div>
           </motion.div>
         </motion.div>
 
-        {/* ---- Plinth: metadata below the frame, on the stage surface ----- */}
+        {/* ---- Plinth: metadata below the canvas, on the theme surface ----- */}
         {showCaption && (
-          <figcaption className="mt-3 flex items-center justify-between gap-4 px-1">
-            <p className="min-w-0 truncate text-[length:var(--t-body)] font-medium tracking-[-0.011em] text-[var(--ink-1)]">
+          <figcaption className="media-readout mt-1 rounded-[var(--r-md)]">
+            <p className="min-w-0 truncate text-[length:var(--t-small)] font-medium tracking-[-0.011em] text-[var(--ink-1)]">
               {preset.title}
             </p>
             <span
-              className="status-label shrink-0 items-center gap-1.5 text-[length:var(--t-meta)] tabular-nums text-[var(--ink-3)]"
-              style={{ fontFamily: 'var(--font-mono)' }}
+              className="media-badge status-label shrink-0 items-center gap-1.5 tabular-nums text-[var(--ink-3)]"
             >
               {playing && (
                 <span className="grain-dot h-1.5 w-1.5 bg-[var(--accent)]" />
@@ -545,6 +544,7 @@ export function SquircleReelCard({
             </span>
           </figcaption>
         )}
+        </div>
       </motion.div>
     </figure>
   );

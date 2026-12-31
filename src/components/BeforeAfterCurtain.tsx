@@ -338,11 +338,11 @@ export function BeforeAfterCurtain({
   return (
     <div
       data-state={forcedState}
-      className={`frame w-full max-w-[660px] rounded-[var(--r-xl)] p-2 transition-opacity ${
+      className={`frame media-frame w-full max-w-[660px] rounded-[var(--r-lg)] p-1 transition-opacity ${
         isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
-      <div className="overflow-hidden rounded-[var(--r-lg)] bg-[var(--bg-panel)]">
+      <div className="media-frame-inner overflow-hidden rounded-[var(--r-md)] bg-[var(--bg-panel)]">
         {/* Split viewport */}
         <div
           ref={stageRef}
@@ -374,17 +374,17 @@ export function BeforeAfterCurtain({
             if (!dragging) clearHandleRim();
           }}
           onKeyDown={handleKeyDown}
-          className={`focus-ring well relative aspect-[16/9] w-full cursor-ew-resize touch-none select-none overflow-hidden ${
+          className={`focus-ring media-canvas relative aspect-[16/9] w-full cursor-ew-resize touch-none select-none overflow-hidden ${
             dragging ? 'cursor-grabbing' : ''
           }`}
         >
           {isLoading ? (
-            <div className="skeleton-sweep flex h-full w-full items-center justify-center bg-[var(--bg-sunken)]" aria-busy="true">
+            <div className="skeleton-sweep flex h-full w-full items-center justify-center bg-[var(--bg-media)]" aria-busy="true">
               <span
-                className="text-[length:var(--t-meta)] text-[var(--ink-4)]"
+                className="text-[length:var(--t-meta)] text-[var(--ink-on-media)]"
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
-                aligning frames…
+                Aligning frames
               </span>
             </div>
           ) : (
@@ -415,7 +415,7 @@ export function BeforeAfterCurtain({
               >
                 <span
                   ref={handleRef}
-                  className={`machined-sheen absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[var(--r-sm)] bg-[var(--bg-panel)]/92 text-[var(--ink-1)] backdrop-blur-md transition-transform ${
+                  className={`machined-sheen absolute left-1/2 top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[3px] bg-[var(--bg-panel)] text-[var(--ink-1)] transition-transform ${
                     engaged
                       ? 'scale-105 shadow-[0_0_0_1px_var(--accent),var(--shadow-2)]'
                       : hovered
@@ -429,19 +429,10 @@ export function BeforeAfterCurtain({
               </motion.div>
 
               {/* Minimal corner captions */}
-              <span
-                className="pointer-events-none absolute left-3 top-3 rounded-[5px] bg-[var(--media-scrim)] px-2 py-0.5 text-[length:var(--t-micro)] backdrop-blur-sm"
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  color: 'color-mix(in srgb, var(--ink-on-media) 78%, transparent)',
-                }}
-              >
+              <span className="media-caption pointer-events-none absolute left-3 top-3">
                 {beforeLabel}
               </span>
-              <span
-                className="pointer-events-none absolute right-3 top-3 rounded-[5px] bg-[var(--media-scrim)] px-2 py-0.5 text-[length:var(--t-micro)] text-[var(--ink-on-media)] backdrop-blur-sm"
-                style={{ fontFamily: 'var(--font-mono)' }}
-              >
+              <span className="media-caption pointer-events-none absolute right-3 top-3">
                 {afterLabel}
               </span>
             </>
@@ -449,7 +440,7 @@ export function BeforeAfterCurtain({
         </div>
 
         {/* Bottom snap rail */}
-        <div className="flex items-center justify-between gap-2 border-t border-[var(--line)] px-3.5 py-2">
+        <div className="media-readout">
           <span
             className="text-[length:var(--t-micro)] tabular-nums text-[var(--ink-4)]"
             style={{ fontFamily: 'var(--font-mono)' }}
@@ -504,7 +495,7 @@ export function BeforeAfterCurtain({
                             }
                       }
                       className="absolute inset-0 rounded-[var(--r-xs)] bg-[var(--bg-raised)]"
-                      style={{ boxShadow: 'var(--rim-top), 0 1px 2px color-mix(in srgb, var(--shadow-color) 40%, transparent)' }}
+                      style={{ boxShadow: 'var(--rim-top), var(--shadow-1)' }}
                     />
                   )}
                   <span className="relative z-10">{snap.label}</span>
