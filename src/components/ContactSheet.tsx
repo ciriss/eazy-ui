@@ -97,7 +97,7 @@ export function SafeZoneOverlay({
             initial={false}
             animate={{ height: `${geom.topPct}%` }}
             transition={zoneSpring}
-            className="absolute inset-x-0 top-0 border-b border-dashed border-[var(--accent)]/65"
+            className="absolute inset-x-0 top-0 border-b border-dashed border-[var(--ink-on-media)]/65"
             style={{ background: 'color-mix(in srgb, var(--media-scrim) 51%, transparent)' }}
           />
           {/* Bottom caption blind zone */}
@@ -105,7 +105,7 @@ export function SafeZoneOverlay({
             initial={false}
             animate={{ height: `${geom.bottomPct}%` }}
             transition={zoneSpring}
-            className="absolute inset-x-0 bottom-0 border-t border-dashed border-[var(--accent)]/65"
+            className="absolute inset-x-0 bottom-0 border-t border-dashed border-[var(--ink-on-media)]/65"
             style={{ background: 'color-mix(in srgb, var(--media-scrim) 58%, transparent)' }}
           />
           {/* Right engagement stack */}
@@ -117,7 +117,7 @@ export function SafeZoneOverlay({
               width: `${geom.rightPct}%`,
             }}
             transition={zoneSpring}
-            className="absolute right-0 border-l border-dashed border-[var(--accent)]/55"
+            className="absolute right-0 border-l border-dashed border-[var(--ink-on-media)]/55"
             style={{ background: 'color-mix(in srgb, var(--media-scrim) 40%, transparent)' }}
           />
           {/* Safe content frame label (shown on full viewports only) */}
@@ -126,11 +126,7 @@ export function SafeZoneOverlay({
               initial={false}
               animate={{ top: `${geom.topPct}%` }}
               transition={zoneSpring}
-              className="absolute left-2 mt-1 rounded-[4px] bg-[var(--media-scrim)] px-1.5 py-0.5 text-[length:var(--t-micro)] uppercase tracking-[0.08em]"
-              style={{
-                fontFamily: 'var(--font-mono)',
-                color: 'var(--accent-on-media)',
-              }}
+              className="media-caption absolute left-2 mt-1 uppercase tracking-[0.08em]"
             >
               {geom.label} safe
             </motion.span>
@@ -265,7 +261,7 @@ export function ContactSheet({
   return (
     <div
       data-state={forcedState}
-      className={`frame w-full ${aspectRatio === '9:16' ? 'max-w-[510px]' : 'max-w-[660px]'} rounded-[var(--r-lg)] p-1 transition-opacity ${
+      className={`frame media-frame w-full ${aspectRatio === '9:16' ? 'max-w-[510px]' : 'max-w-[660px]'} rounded-[var(--r-lg)] p-1 transition-opacity ${
         isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
@@ -281,7 +277,7 @@ export function ContactSheet({
               Keyframes
             </span>
             {warnCount > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--bg-sunken)] px-1.5 py-0.5 text-[length:var(--t-micro)] text-[var(--accent-ink)] shadow-[var(--rim-sunken)]">
+              <span className="media-badge text-[var(--warning-ink)]">
                 <Warning size={10} weight="bold" />
                 {warnCount} {warnCount === 1 ? 'issue' : 'issues'}
               </span>
@@ -358,7 +354,7 @@ export function ContactSheet({
                 )}
 
                 <div
-                  className={`relative w-full overflow-hidden rounded-[var(--r-xs)] bg-[var(--bg-media)] ${
+                  className={`media-canvas relative w-full overflow-hidden rounded-[var(--r-xs)] ${
                     aspectRatio === '9:16' ? 'aspect-[9/16]' : 'aspect-[16/9]'
                   }`}
                 >
@@ -396,7 +392,7 @@ export function ContactSheet({
 
         {/* Selected frame note footer */}
         {selectedFrame?.note ? (
-          <div className="flex items-center gap-2 border-t border-[var(--line)] bg-[var(--bg-panel)]/55 px-4 py-2 text-[length:var(--t-micro)]">
+          <div className="media-readout text-[length:var(--t-micro)]">
             <span
               className="shrink-0 tabular-nums text-[var(--ink-3)]"
               style={{ fontFamily: 'var(--font-mono)' }}
@@ -408,7 +404,7 @@ export function ContactSheet({
             </span>
             <span
               className={`truncate ${
-                selectedFrame.status === 'warn' ? 'text-[var(--accent-ink)]' : 'text-[var(--ink-3)]'
+                selectedFrame.status === 'warn' ? 'text-[var(--warning-ink)]' : 'text-[var(--ink-3)]'
               }`}
             >
               {selectedFrame.note}

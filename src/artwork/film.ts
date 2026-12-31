@@ -1,6 +1,6 @@
 import { GRAPHITE, threshold } from './optics';
 
-const { night, marine, shadow, lapis, cobalt, azure, edge, frost, snow } = GRAPHITE;
+const { night, marine, shadow, lapis, cobalt, edge, frost, snow } = GRAPHITE;
 
 const stops = (colors: string[]) => {
   const denom = Math.max(1, colors.length - 1);
@@ -10,9 +10,9 @@ const stops = (colors: string[]) => {
 };
 
 type Format = 'wide' | 'square' | 'portrait';
-const sky = stops([night, shadow, marine, lapis, cobalt]);
-const glass = stops([shadow, lapis, cobalt, azure, frost, snow]);
-const rim = stops([azure, edge, snow]);
+const sky = stops([night, shadow, marine, lapis]);
+const glass = stops([shadow, marine, lapis, cobalt, frost, snow]);
+const rim = stops([cobalt, edge, snow]);
 
 type Motif = 'curtain' | 'thumbnail' | 'fan';
 

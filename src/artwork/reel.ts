@@ -157,7 +157,7 @@ export function reelPainter(ctx: CanvasRenderingContext2D, scene: ReelScene) {
   const orbit = scene === 'orbital-rings';
   const backdrop = prism ? ramp(ctx, width * 0.16, height * 0.15, width, height, [night, shadow, marine, lapis])
     : orbit ? ramp(ctx, width * 0.5, height, width * 0.36, 0, [night, shadow, marine])
-    : ramp(ctx, width * 0.21, height * 0.75, width, 0, [night, shadow, marine, cobalt]);
+    : ramp(ctx, width * 0.21, height * 0.75, width, 0, [night, shadow, marine, lapis]);
   const { point, deposit, paint } = particleSurface(ctx, REEL_INK);
   const draw = (prism ? crystal : orbit ? rings : monolith)({ unit, portrait, cx: width / 2, cy: height / 2, point, deposit });
 
