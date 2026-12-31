@@ -186,7 +186,7 @@ export const GENERAL_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'lineNumbers', type: 'boolean', default: 'false', description: 'Show a line-number gutter beside the source.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable copy and the code tools.' },
     ],
-    notes: 'Long lines wrap on screen. Tools toggle line numbers, wrapping and expansion of blocks longer than twelve lines. Copy uses the original string and reports a failed write if the browser blocks clipboard access.',
+    notes: 'Long lines wrap on screen. Each line number stays on the same row as its source line, including wrapped lines. Tools toggle line numbers, wrapping and expansion of blocks longer than twelve lines. The collapsed view shows those twelve lines in full. Copy uses the original string and reports a failed write if the browser blocks clipboard access.',
   },
   'rating': {
     props: [

@@ -137,6 +137,25 @@ const sheet = `.cover {
   overflow: hidden;
 }`;
 
+const codeSample = `/* Night Ferry cover */
+.cover {
+  background: linear-gradient(180deg, var(--bg-stage), var(--bg-panel) 42%, var(--bg-sunken)); /* long declaration that wraps on the stage and on a 375px phone */
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  color: var(--ink-1);
+}
+.cover h1 {
+  margin: 0;
+  font-size: var(--t-title);
+  line-height: 1.1;
+}
+.cover p {
+  margin: 0;
+  color: var(--ink-3);
+}`;
+
 const sources: Record<string, string> = {
   'cover.css': sheet,
   'title.css': `.title {
@@ -311,7 +330,7 @@ export const GENERAL_STAGES: StageRendererMap<GeneralId> = {
     <Surface><PasswordField label="New password" defaultValue={preview ? 'Night Ferry' : ''} autoComplete="new-password" /></Surface>
   ),
   'code-block': ({}) => (
-    <div className="w-full max-w-[496px]"><CodeBlock filename="cover.css" code={sheet} /></div>
+    <div className="w-full max-w-[496px]"><CodeBlock filename="cover.css" code={codeSample} /></div>
   ),
   'rating': ({}) => (
     <Surface width={300}><Rating label="Rate this answer" defaultValue={4} /></Surface>

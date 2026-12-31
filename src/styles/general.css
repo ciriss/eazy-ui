@@ -571,26 +571,37 @@ html:has(.app-dialog[open]) { overflow: hidden; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.code-block pre code {
+  display: block;
+}
+.code-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  min-height: 1.7em;
+}
 .code-block pre[data-wrap="false"] {
   white-space: pre;
   overflow-x: auto;
   overflow-wrap: normal;
 }
-.code-block pre[data-lines="true"] {
-  display: grid;
+.code-block pre[data-wrap="false"] .code-row {
+  min-width: max-content;
+}
+.code-block pre[data-lines="true"] .code-row {
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: 14px;
 }
 .code-gutter {
-  display: grid;
-  align-content: start;
   color: var(--ink-4);
   text-align: right;
   user-select: none;
+  min-width: 2ch;
 }
-.code-block pre[data-collapsed="true"] {
-  max-height: 16.8em;
-  overflow: hidden;
+.code-source {
+  min-width: 0;
+  white-space: inherit;
+  overflow-wrap: inherit;
 }
 .combo-option[aria-disabled="true"] { cursor: default; }
 .combo-option:not([aria-disabled="true"]):hover { background: var(--bg-hover); }

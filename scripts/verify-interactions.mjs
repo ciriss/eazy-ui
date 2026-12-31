@@ -419,10 +419,10 @@ try {
   await route('file-tree');
   const tree = page.getByRole('tree', { name: 'Project files' });
   await tree.getByRole('treeitem', { name: 'cover.css' }).press('ArrowDown');
-  const code = page.locator('.code-block code');
-  const originalCode = await code.textContent();
+  const readCode = () => page.locator('.code-block .code-source').evaluateAll(nodes => nodes.map(node => node.textContent).join('\n'));
+  const originalCode = await readCode();
   await page.keyboard.press('Enter');
-  const titleCode = await code.textContent();
+  const titleCode = await readCode();
   record('file-tree:inspect', originalCode.includes('.cover') && titleCode.includes('.title') &&
     await tree.getByRole('treeitem', { name: 'title.css', selected: true }).count() === 1,
     'Focus can move without opening another file. Enter opens the focused source');
@@ -438,8 +438,47 @@ try {
   await page.evaluate(() => { navigator.clipboard.writeText = async text => { window.codeText = text; }; });
   await copyCode.click();
   await copyResult.filter({ hasText: 'Copied' }).waitFor({ timeout: 3000 });
-  record('code-block:copy', await page.evaluate(() => window.codeText) === originalCode,
+  const stageCode = await readCode();
+  record('code-block:copy', await page.evaluate(() => window.codeText) === stageCode,
     'Denied writes are reported and retry preserves the exact source');
+
+  const collapsed = await page.locator('.code-block').evaluate(block => {
+    const pre = block.querySelector('pre');
+    const rows = [...block.querySelectorAll('.code-row')];
+    const sources = [...block.querySelectorAll('.code-source')];
+    const box = pre.getBoundingClientRect();
+    const visible = sources.every(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1;
+    });
+    return {
+      rows: rows.length,
+      collapsed: pre.getAttribute('data-collapsed') === 'true',
+      visible,
+      last: sources.at(-1)?.textContent ?? '',
+    };
+  });
+  const collapsedLines = await page.locator('.code-block .code-source').evaluateAll(nodes =>
+    nodes.slice(9, 12).map(node => node.textContent));
+  record('code-block:collapsed', collapsed.collapsed && collapsed.rows === 12 && collapsed.visible &&
+    collapsedLines.length === 3 && collapsed.last.includes('var(--t-title)'),
+    `Collapsed block shows ${collapsed.rows} complete lines, including 10-12`);
+
+  await page.getByRole('button', { name: 'Show line numbers' }).click();
+  const aligned = await page.locator('.code-block').evaluate(block => {
+    const rows = [...block.querySelectorAll('.code-row')];
+    const wrapped = rows[2]?.querySelector('.code-source');
+    const lineHeight = wrapped ? parseFloat(getComputedStyle(wrapped).lineHeight) : 0;
+    const wraps = Boolean(wrapped && wrapped.getBoundingClientRect().height > lineHeight + 1);
+    const tops = rows.map(row => {
+      const number = row.querySelector('.code-gutter');
+      const source = row.querySelector('.code-source');
+      return number && source ? Math.abs(number.getBoundingClientRect().top - source.getBoundingClientRect().top) : 99;
+    });
+    return { wraps, maxDrift: Math.max(...tops), numbered: rows.every(row => row.querySelector('.code-gutter')) };
+  });
+  record('code-block:line-align', aligned.wraps && aligned.numbered && aligned.maxDrift <= 1,
+    `Wrapped line 3 stays paired with its number; max drift ${aligned.maxDrift.toFixed(2)}px`);
 
   await route('time-range');
   await page.getByLabel('Start time', { exact: true }).fill('23:30');
@@ -755,6 +794,35 @@ try {
   const phone = await browser.newPage({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
   phone.on('pageerror', (error) => errors.push(error.message));
   await phone.emulateMedia({ reducedMotion: 'reduce' });
+  await phone.goto(`${server.origin}/#section=components&item=code-block&view=stage`);
+  await phone.locator('[data-stage-component="code-block"]').waitFor();
+  await phone.getByRole('button', { name: 'Show line numbers' }).click();
+  const phoneAlign = await phone.locator('.code-block').evaluate(block => {
+    const pre = block.querySelector('pre');
+    const rows = [...block.querySelectorAll('.code-row')];
+    const sources = [...block.querySelectorAll('.code-source')];
+    const box = pre.getBoundingClientRect();
+    const wrapped = rows[2]?.querySelector('.code-source');
+    const lineHeight = wrapped ? parseFloat(getComputedStyle(wrapped).lineHeight) : 0;
+    const wraps = Boolean(wrapped && wrapped.getBoundingClientRect().height > lineHeight + 1);
+    const tops = rows.map(row => {
+      const number = row.querySelector('.code-gutter');
+      const source = row.querySelector('.code-source');
+      return number && source ? Math.abs(number.getBoundingClientRect().top - source.getBoundingClientRect().top) : 99;
+    });
+    const visible = sources.every(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1;
+    });
+    return {
+      wraps,
+      numbered: rows.length === 12 && rows.every(row => row.querySelector('.code-gutter')),
+      maxDrift: Math.max(...tops),
+      visible,
+    };
+  });
+  record('code-block:line-align-mobile', phoneAlign.wraps && phoneAlign.numbered && phoneAlign.maxDrift <= 1 && phoneAlign.visible,
+    `Mobile wrap keeps line numbers aligned; max drift ${phoneAlign.maxDrift.toFixed(2)}px`);
   await phone.goto(`${server.origin}/#section=components&item=badge&view=stage`);
   const badges = phone.locator('[data-stage-component="badge"] .truncate').filter({ hasText: /^Running$/ });
   await badges.first().waitFor();

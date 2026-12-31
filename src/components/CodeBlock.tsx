@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { ArrowsHorizontal, CaretDown, CaretUp, Check, Copy, FileCode, ListNumbers, TextAlignLeft, Warning } from '@phosphor-icons/react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { writeToClipboard } from '../utils/clipboard';
@@ -86,12 +86,17 @@ export function CodeBlock({ code, filename, lineNumbers = false, disabled }: Cod
         </button>
       </figcaption>
       <pre data-wrap={wrap ? 'true' : 'false'} data-lines={showLines ? 'true' : undefined} data-collapsed={!expanded && long ? 'true' : undefined}>
-        {showLines ? (
-          <span className="code-gutter" aria-hidden="true">
-            {visible.map((_, index) => <span key={index}>{index + 1}</span>)}
-          </span>
-        ) : null}
-        <code>{expanded || !long ? code : visible.join('\n')}</code>
+        <code>
+          {visible.map((line, index) => (
+            <Fragment key={index}>
+              <span className="code-row">
+                {showLines ? <span className="code-gutter" aria-hidden="true">{index + 1}</span> : null}
+                <span className="code-source">{line}</span>
+              </span>
+              {index < visible.length - 1 ? '\n' : null}
+            </Fragment>
+          ))}
+        </code>
       </pre>
     </figure>
   );
