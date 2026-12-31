@@ -412,7 +412,7 @@ export function CommandPalette({
                               if (activeIndex !== index) setActiveIndex(index);
                             }}
                             onClick={() => run(command)}
-                            className={`tactile-press relative flex w-full items-center justify-between gap-3 rounded-[var(--r-sm)] px-3 py-2.5 pointer-coarse:min-h-11 text-left transition-colors duration-100 ${
+                            className={`tactile-press relative flex w-full items-center justify-between gap-3 rounded-[var(--r-sm)] px-3 py-2.5 pointer-coarse:min-h-11 text-left transition-colors duration-[var(--dur-fast)] ${
                               isActive
                                 ? 'text-[var(--ink-1)]'
                                 : 'text-[var(--ink-2)] hover:bg-[var(--bg-surface)]/55'

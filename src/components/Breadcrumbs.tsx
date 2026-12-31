@@ -32,7 +32,7 @@ export function Breadcrumbs({ items, onNavigate, label = 'Breadcrumbs', disabled
 
   return (
     <nav aria-label={label} data-state={state} aria-busy={loading || undefined} aria-disabled={off || undefined}
-      className={`control-group ${off ? 'opacity-45' : ''}`}>
+      className={`control-group ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`}>
       <ol className="crumbs">
         {visible.map((item, index) => (
           <li key={item ? 'item-' + item.id : 'menu'} className="flex items-center gap-1">

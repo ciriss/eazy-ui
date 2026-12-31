@@ -180,8 +180,8 @@ export function FilmstripScrubber({
   return (
     <div
       data-state={forcedState}
-      className={`frame w-full max-w-[640px] rounded-[var(--r-lg)] p-1 transition-opacity duration-150 ${
-        isDisabled ? 'pointer-events-none select-none opacity-40' : ''
+      className={`frame w-full max-w-[640px] rounded-[var(--r-lg)] p-1 transition-opacity duration-[var(--dur-fast)] ${
+        isDisabled ? 'pointer-events-none select-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
       <div
@@ -339,7 +339,7 @@ export function FilmstripScrubber({
                       src={frame.thumbUrl}
                       alt=""
                       draggable={false}
-                      className={`h-full min-w-0 flex-1 object-cover transition-opacity duration-100 ${
+                      className={`h-full min-w-0 flex-1 object-cover transition-opacity duration-[var(--dur-fast)] ${
                         frame === activeFrame
                           ? 'opacity-100'
                           : simulateHover || engaged
@@ -367,7 +367,7 @@ export function FilmstripScrubber({
                     <span
                       key={chapter.id}
                       aria-hidden="true"
-                      className={`pointer-events-none absolute inset-y-0 w-px transition-colors duration-100 ${
+                      className={`pointer-events-none absolute inset-y-0 w-px transition-colors duration-[var(--dur-fast)] ${
                         isMagnetized ? 'bg-[var(--accent)]/90' : 'bg-[var(--ink-on-media)]/25'
                       }`}
                       style={{ left: `${((chapter.atMs / safeDurationMs) * 100).toFixed(3)}%` }}
@@ -393,7 +393,7 @@ export function FilmstripScrubber({
                   transition={reducedMotion ? { duration: 0 } : { duration: 0.1 }}
                 >
                   <span
-                    className={`absolute -top-px left-1/2 -translate-x-1/2 rounded-b-[2px] bg-[var(--accent)] transition-[width,height] duration-100 ${
+                    className={`absolute -top-px left-1/2 -translate-x-1/2 rounded-b-[2px] bg-[var(--accent)] transition-[width,height] duration-[var(--dur-fast)] ${
                       engaged ? 'h-3.5 w-2.5' : 'h-2 w-2'
                     }`}
                   />

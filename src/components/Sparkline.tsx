@@ -76,7 +76,7 @@ export function Sparkline({ label, values, labels, value, onChange, disabled }: 
 
   return (
     <section
-      className={`sparkline panel w-full rounded-[var(--r-lg)] p-4 ${locked ? 'opacity-45' : ''}`}
+      className={`sparkline panel w-full rounded-[var(--r-lg)] p-4 ${locked ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       data-state={forced}
       data-mode={mode}
       aria-label={label}

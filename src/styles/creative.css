@@ -12,7 +12,7 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
 .scene-media { aspect-ratio: 16 / 10; background: var(--bg-media); }
 .glyph-art[data-state="hover"] { box-shadow: var(--rim-full), var(--shadow-2); }
 .glyph-art[data-state="active"] { filter: brightness(1.15); box-shadow: var(--rim-sunken); }
-.glyph-art[data-state="disabled"] { opacity: 0.4; user-select: none; }
+.glyph-art[data-state="disabled"] { opacity: var(--opacity-disabled); user-select: none; }
 .glyph-art[aria-busy="true"] { opacity: 0.32; filter: blur(6px); }
 
 .ascii-image {
@@ -48,7 +48,7 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
   color: var(--ink-1);
   font-size: var(--t-small);
 }
-.control-group[aria-disabled="true"] { opacity: 0.45; }
+.control-group[aria-disabled="true"] { opacity: var(--opacity-disabled); }
 .control-group[aria-busy="true"] { pointer-events: none; cursor: progress; }
 .control-group[aria-busy="true"] > :not(.sr-only) { opacity: 0.3; }
 .control-plane {
@@ -62,7 +62,7 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
 }
 .control-plane[aria-disabled="true"] { cursor: default; }
 .control-plane:has(:focus-visible) {
-  outline: 2px solid var(--focus-ring);
+  outline: 1.5px solid var(--focus-ring);
   outline-offset: 3px;
 }
 .plane-pin {
@@ -215,11 +215,12 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
     var(--bg-stage);
 }
 .answer-option > span { width: 100%; }
-.answer-option:is(:hover, [data-forced-state="hover"]):not(:disabled) {
+.answer-option:is(:hover, [data-forced-state="hover"]):not(:disabled):not([aria-pressed="true"]) {
   box-shadow: inset 0 0 0 1px var(--line-strong), var(--shadow-1);
   background: var(--bg-surface);
 }
-.answer-option[aria-pressed="true"], .answer-option[aria-pressed="true"]:hover {
+.answer-option[aria-pressed="true"],
+.answer-option[aria-pressed="true"]:is(:hover, [data-forced-state="hover"]) {
   background: var(--accent-tint);
   box-shadow: inset 0 0 0 1px var(--accent-ink);
 }
@@ -260,9 +261,12 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
 .branch-node[aria-pressed="true"] > span:first-child {
   box-shadow: 0 0 0 3px var(--bg-stage), 0 0 0 5px currentColor, 0 0 0 11px var(--accent-tint);
 }
-.branch-node:is(:hover, [data-forced-state="hover"]):not(:disabled) {
+.branch-node:is(:hover, [data-forced-state="hover"]):not(:disabled):not([aria-pressed="true"]) {
   color: var(--ink-1);
   background: var(--line-soft);
+}
+.branch-node[aria-pressed="true"]:is(:hover, [data-forced-state="hover"]):not(:disabled) {
+  color: var(--ink-1);
 }
 .branch-node:is(:hover, [data-forced-state="hover"]):not(:disabled) > span:first-child { scale: 1.15; }
 
@@ -281,4 +285,4 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
 .flip-clock[data-forced-state="hover"] .clock-period { box-shadow: var(--rim-full), var(--shadow-1); }
 .flip-clock[data-state="focus-visible"] .clock-period,
 .flip-clock:focus-visible .clock-period { outline: 1.5px solid var(--focus-ring); outline-offset: 2px; }
-.flip-clock[data-state="disabled"] .clock-period { opacity: 0.7; }
+.flip-clock[data-state="disabled"] .clock-period { opacity: var(--opacity-disabled); }

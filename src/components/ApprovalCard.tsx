@@ -256,10 +256,10 @@ export function ApprovalCard({
     'relative w-full select-none overflow-hidden rounded-[var(--r-lg)]',
     'panel',
     'machined-sheen',
-    'transition-[background-color,box-shadow,transform,opacity] duration-200 ease-[var(--ease-out)]',
+    'transition-[background-color,box-shadow,transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-out)]',
     forcedState === 'hover' ? 'bg-[var(--bg-surface)]' : '',
     forcedState === 'active' ? 'scale-[0.994]' : '',
-    isDisabled ? 'pointer-events-none opacity-45' : '',
+    isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -417,11 +417,11 @@ export function ApprovalCard({
                     aria-checked={always}
                     disabled={busy}
                     onClick={() => setAlways((previous) => !previous)}
-                    className="focus-ring group inline-flex items-center gap-2 rounded-[6px] py-1.5 text-left disabled:cursor-not-allowed sm:py-1 pointer-coarse:min-h-11"
+                    className="focus-ring group inline-flex items-center gap-2 rounded-[var(--r-xs)] py-1.5 text-left disabled:cursor-not-allowed sm:py-1 pointer-coarse:min-h-11"
                   >
                     <span
                       aria-hidden="true"
-                      className={`flex size-5 shrink-0 items-center justify-center rounded-[3px] border transition-[background-color,border-color,color] duration-150 ease-[var(--ease-out)] ${
+                      className={`flex size-5 shrink-0 items-center justify-center rounded-[3px] border transition-[background-color,border-color,color] duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                         always
                           ? 'border-transparent bg-[var(--accent)] text-[var(--ink-on-accent)]'
                           : 'border-[var(--line-strong)] bg-transparent text-transparent group-hover:border-[var(--ink-3)]'

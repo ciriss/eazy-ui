@@ -21,7 +21,7 @@ export function CitationChip({ index, title, source, snippet, href, disabled }: 
 
   return (
     <div
-      className={`w-full min-w-0 ${off ? 'opacity-45' : ''}`}
+      className={`w-full min-w-0 ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       data-state={forced}
       aria-disabled={off || undefined}
       aria-busy={loading || undefined}

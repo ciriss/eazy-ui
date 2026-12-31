@@ -287,7 +287,7 @@ export function ModelPicker({
     }
   };
 
-  const rootTone = isDisabled ? 'pointer-events-none opacity-45' : '';
+  const rootTone = isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : '';
   const triggerForcedState = simulateFocus
     ? 'focus-visible'
     : simulateActive
@@ -306,7 +306,7 @@ export function ModelPicker({
       data-state={forcedState}
       aria-busy={isLoading || undefined}
       aria-disabled={isDisabled || undefined}
-      className={`relative w-full max-w-[360px] transition-opacity duration-200 ease-[var(--ease-out)] ${rootTone} ${className}`}
+      className={`relative w-full max-w-[360px] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] ${rootTone} ${className}`}
     >
       <button
         ref={triggerRef}
@@ -362,7 +362,7 @@ export function ModelPicker({
               size={12}
               weight="bold"
               aria-hidden="true"
-              className={`shrink-0 text-[var(--ink-4)] transition-transform duration-200 ease-[var(--ease-out)] ${
+              className={`shrink-0 text-[var(--ink-4)] transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] ${
                 isOpen ? 'rotate-180' : ''
               }`}
             />
@@ -408,7 +408,7 @@ export function ModelPicker({
                   }}
                   onPointerLeave={() => setHoveredId(null)}
                   onClick={() => choose(model)}
-                  className={`relative flex cursor-pointer items-center gap-2 rounded-[var(--r-sm)] px-2.5 py-2 transition-colors duration-150 ease-[var(--ease-out)] ${
+                  className={`relative flex cursor-pointer items-center gap-2 rounded-[var(--r-sm)] px-2.5 py-2 transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                     isActive || isSelected
                       ? 'bg-[var(--accent-tint)]'
                       : 'hover:bg-[var(--bg-surface)]'
@@ -451,7 +451,7 @@ export function ModelPicker({
                                 return (
                                   <span
                                     key={step}
-                                    className="block h-[7px] w-1.5 rounded-[2px] transition-colors duration-150 ease-[var(--ease-out)]"
+                                    className="block h-[7px] w-1.5 rounded-[2px] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)]"
                                     style={{ backgroundColor: filled ? STRENGTH_COLORS[key] : 'var(--line)' }}
                                   />
                                 );

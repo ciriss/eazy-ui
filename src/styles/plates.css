@@ -17,7 +17,7 @@
   mask-image: radial-gradient(ellipse, black, transparent 84%);
 }
 .diagram:focus-visible {
-  outline: 2px solid var(--focus-ink);
+  outline: 1.5px solid var(--focus-ink);
   outline-offset: -3px;
   border-radius: inherit;
 }

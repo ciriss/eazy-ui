@@ -279,7 +279,7 @@ describe('Progress six forced states', () => {
     renderProgress('disabled');
     const bar = screen.getByRole('progressbar');
     expect(bar.getAttribute('aria-valuenow')).toBe('40');
-    expect(bar.closest('[data-state="disabled"]')?.className).toContain('opacity-45');
+    expect(bar.closest('[data-state="disabled"]')?.className).toContain('opacity-[var(--opacity-disabled)]');
   });
 });
 

@@ -86,7 +86,7 @@ export function RangeSlider({
   );
   return (
     <div role="group" aria-label={label} data-state={state} aria-disabled={off || undefined} aria-busy={loading || undefined}
-      className={`control-group ${off ? 'opacity-45' : ''}`}>
+      className={`control-group ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`}>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <span className="field-label">{label}</span>
         <span className="font-mono tabular-nums text-[var(--ink-2)]">{format(lo)} – {format(hi)}</span>

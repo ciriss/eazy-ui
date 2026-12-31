@@ -100,9 +100,9 @@ export function DataTable<Row extends { id: string }>({
     <div
       data-state={forcedState}
       aria-busy={isLoading || undefined}
-      className={`panel w-full min-w-0 max-w-full overflow-hidden rounded-[var(--r-lg)] transition-[transform,opacity] duration-200 ease-out ${
+      className={`panel w-full min-w-0 max-w-full overflow-hidden rounded-[var(--r-lg)] transition-[transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
         forcedState === 'active' ? 'scale-[0.995]' : ''
-      } ${isDisabled ? 'opacity-45' : ''}`}
+      } ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''}`}
     >
       <div className="data-table-scroll overflow-x-auto">
         <table className="w-full min-w-[540px] border-collapse text-left">
@@ -145,7 +145,7 @@ export function DataTable<Row extends { id: string }>({
                           index === 0 && forcedState === 'focus-visible' ? 'focus-visible' : undefined
                         }
                         onClick={() => toggleSort(column.id)}
-                        className={`focus-ring -mx-1 inline-flex items-center gap-1.5 rounded px-1 py-1.5 transition-[color,background-color] duration-200 ease-out hover:text-[var(--ink-1)] sm:py-1 ${
+                        className={`focus-ring -mx-1 inline-flex items-center gap-1.5 rounded px-1 py-1.5 transition-[color,background-color] duration-[var(--dur-base)] ease-[var(--ease-out)] hover:text-[var(--ink-1)] sm:py-1 ${
                           column.align === 'right' ? 'flex-row-reverse' : ''
                         }`}
                       >
@@ -226,7 +226,7 @@ export function DataTable<Row extends { id: string }>({
                               y: { duration: 0.15, delay: Math.min(rowIndex, 6) * 0.012 },
                             }
                       }
-                      className={`group relative border-b border-[var(--line-soft)] transition-[background-color] duration-200 ease-out last:border-b-0 ${
+                      className={`group relative border-b border-[var(--line-soft)] transition-[background-color] duration-[var(--dur-base)] ease-[var(--ease-out)] last:border-b-0 ${
                         selected
                           ? 'bg-[var(--accent-tint)]'
                           : rowIndex === 0 && forcedState === 'hover'
@@ -256,7 +256,7 @@ export function DataTable<Row extends { id: string }>({
                       {columns.map((column) => (
                         <td
                           key={column.id}
-                          className={`px-4 py-3 text-[length:var(--t-small)] text-[var(--ink-2)] transition-colors duration-200 ${
+                          className={`px-4 py-3 text-[length:var(--t-small)] text-[var(--ink-2)] transition-colors duration-[var(--dur-base)] ${
                             column.align === 'right' ? 'text-right' : ''
                           } ${column.className ?? ''}`}
                         >
@@ -270,7 +270,7 @@ export function DataTable<Row extends { id: string }>({
               <tr>
                 <td
                   colSpan={columns.length + (selectable ? 1 : 0)}
-                  className="px-4 py-12 text-center text-[length:var(--t-small)] text-[var(--ink-3)] transition-opacity duration-200"
+                  className="px-4 py-12 text-center text-[length:var(--t-small)] text-[var(--ink-3)] transition-opacity duration-[var(--dur-base)]"
                 >
                   {emptyMessage}
                 </td>

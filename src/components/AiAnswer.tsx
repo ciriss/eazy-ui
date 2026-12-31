@@ -261,7 +261,7 @@ export function AiAnswer({
           setPinnedSource(pinnedSource === source.id ? null : source.id);
           onSourceOpen?.(source);
         }}
-        className={`focus-ring tactile-press -my-0.5 inline-flex min-h-6 min-w-6 items-center justify-center rounded-[var(--r-xs)] px-1.5 align-middle font-mono text-[length:var(--t-micro)] tabular-nums transition-colors duration-150 ${previewIndex === index
+        className={`focus-ring tactile-press -my-0.5 inline-flex min-h-6 min-w-6 items-center justify-center rounded-[var(--r-xs)] px-1.5 align-middle font-mono text-[length:var(--t-micro)] tabular-nums transition-colors duration-[var(--dur-fast)] ${previewIndex === index
           ? 'bg-[var(--accent-tint)] text-[var(--accent-ink)] shadow-[inset_0_0_0_1px_var(--accent-glow)]'
           : 'bg-[var(--bg-surface)] text-[var(--ink-3)] hover:text-[var(--ink-1)]'
         }`}
@@ -301,7 +301,7 @@ export function AiAnswer({
           setHoveredSource(null);
         }
       }}
-      className={`panel w-full min-w-0 overflow-hidden rounded-[var(--r-lg)] transition-shadow duration-200 ease-[var(--ease-out)] ${isDisabled ? 'pointer-events-none opacity-45' : ''}`}
+      className={`panel w-full min-w-0 overflow-hidden rounded-[var(--r-lg)] transition-shadow duration-[var(--dur-base)] ease-[var(--ease-out)] ${isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''}`}
     >
       <div className="p-4">
         {question ? (
@@ -403,13 +403,13 @@ export function AiAnswer({
             data-forced-state={forceActive ? 'active' : undefined}
             onClick={handleCopy}
             aria-label={copyState === 'failed' ? 'Retry copy' : `${copied ? 'Copied' : 'Copy'} answer${sources.length ? ' and sources' : ''}`}
-            className={`focus-ring tactile-press machined-sheen inline-flex h-7 items-center gap-1.5 rounded-[var(--r-xs)] px-2 text-[length:var(--t-meta)] transition-colors duration-150 ease-[var(--ease-out)] ${
+            className={`focus-ring tactile-press machined-sheen inline-flex h-7 items-center gap-1.5 rounded-[var(--r-xs)] px-2 text-[length:var(--t-meta)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
               copied
                 ? 'text-[var(--success-ink)]'
                 : forceActive
                   ? 'bg-[var(--bg-raised)] text-[var(--ink-1)]'
                   : 'text-[var(--ink-3)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-1)]'
-            } disabled:opacity-40`}
+            } disabled:opacity-[var(--opacity-disabled)]`}
           >
             {copied ? <Check size={12} weight="bold" /> : <Copy size={12} />}
             {copied ? 'Copied' : copyState === 'failed' ? 'Retry copy' : 'Copy'}
@@ -419,7 +419,7 @@ export function AiAnswer({
               type="button"
               disabled={isDisabled}
               onClick={handleStop}
-              className="focus-ring tactile-press machined-sheen inline-flex h-7 items-center gap-1.5 rounded-[var(--r-xs)] px-2 text-[length:var(--t-meta)] text-[var(--ink-3)] transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-1)] disabled:opacity-40"
+              className="focus-ring tactile-press machined-sheen inline-flex h-7 items-center gap-1.5 rounded-[var(--r-xs)] px-2 text-[length:var(--t-meta)] text-[var(--ink-3)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-1)] disabled:opacity-[var(--opacity-disabled)]"
             >
               <span aria-hidden="true" className="block h-2 w-2 rounded-[1.5px] bg-[var(--ink-3)]" />
               Show all
@@ -429,7 +429,7 @@ export function AiAnswer({
               type="button"
               disabled={isDisabled}
               onClick={handleRegenerate}
-              className="focus-ring tactile-press machined-sheen inline-flex h-7 items-center gap-1.5 rounded-[var(--r-xs)] px-2 text-[length:var(--t-meta)] text-[var(--ink-3)] transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-1)] disabled:opacity-40"
+              className="focus-ring tactile-press machined-sheen inline-flex h-7 items-center gap-1.5 rounded-[var(--r-xs)] px-2 text-[length:var(--t-meta)] text-[var(--ink-3)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-1)] disabled:opacity-[var(--opacity-disabled)]"
             >
               <ArrowClockwise size={12} />
               {onRegenerate ? 'Regenerate' : 'Replay'}
@@ -447,15 +447,15 @@ export function AiAnswer({
                 type="button"
                 disabled={isDisabled || busy}
                 onClick={() => onFollowUp(followUp)}
-                className="focus-ring group flex w-full items-center gap-2 rounded-[var(--r-xs)] px-1.5 py-1 text-left transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] disabled:opacity-40"
+                className="focus-ring group flex w-full items-center gap-2 rounded-[var(--r-xs)] px-1.5 py-1 text-left transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] disabled:opacity-[var(--opacity-disabled)]"
               >
                 <ArrowRight
                   size={10}
                   weight="bold"
                   aria-hidden="true"
-                  className="shrink-0 text-[var(--ink-4)] transition-colors duration-150 ease-[var(--ease-out)] group-hover:text-[var(--accent-ink)]"
+                  className="shrink-0 text-[var(--ink-4)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] group-hover:text-[var(--accent-ink)]"
                 />
-                <span className="min-w-0 flex-1 [overflow-wrap:anywhere] text-[length:var(--t-meta)] text-[var(--ink-3)] transition-colors duration-150 ease-[var(--ease-out)] group-hover:text-[var(--ink-1)]">
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere] text-[length:var(--t-meta)] text-[var(--ink-3)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] group-hover:text-[var(--ink-1)]">
                   {followUp}
                 </span>
               </button>

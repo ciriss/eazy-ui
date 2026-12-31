@@ -248,19 +248,19 @@ export function UsageMeter({
     level === 'limit' ? 'var(--danger)' : level === 'warn' ? 'var(--warning)' : 'var(--ink-3)';
   const rootClassName = [
     'usage-panel machined-sheen panel relative w-full select-none rounded-[var(--r-lg)] p-4 sm:p-6',
-    'transition-[background-color,box-shadow,transform,opacity] duration-200 ease-[var(--ease-out)]',
+    'transition-[background-color,box-shadow,transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-out)]',
     interactiveState === 'hover'
       ? 'bg-[var(--bg-surface)] shadow-[var(--rim-full),var(--shadow-2)]'
       : '',
     forcedState === 'active' ? 'scale-[0.997]' : '',
-    isDisabled ? 'pointer-events-none opacity-45' : '',
+    isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : '',
   ]
     .filter(Boolean)
     .join(' ');
 
   const segmentTransition = reducedMotion
     ? ''
-    : 'transition-[width,opacity] duration-200 ease-[var(--ease-out)]';
+    : 'transition-[width,opacity] duration-[var(--dur-base)] ease-[var(--ease-out)]';
 
   return (
     <section
@@ -473,7 +473,7 @@ export function UsageMeter({
                       className={`min-w-0 flex-1 rounded-t-[3px] ${
                         reducedMotion
                           ? ''
-                          : 'transition-[height,background-color] duration-200 ease-[var(--ease-out)]'
+                          : 'transition-[height,background-color] duration-[var(--dur-base)] ease-[var(--ease-out)]'
                       }`}
                       style={{
                         height: isFuture ? '2px' : `${barHeight}%`,

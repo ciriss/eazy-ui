@@ -28,7 +28,7 @@ export function VoiceMeter({ label, level = 0, state = 'idle', error, onToggle, 
 
   return (
     <section
-      className={`voice-meter panel w-full rounded-[var(--r-lg)] p-4 ${off ? 'opacity-45' : ''}`}
+      className={`voice-meter panel w-full rounded-[var(--r-lg)] p-4 ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       data-state={forced}
       data-capture={capture}
       aria-label={label}

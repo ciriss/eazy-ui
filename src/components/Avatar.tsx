@@ -279,7 +279,7 @@ export function Avatar({
     title: name,
     className: `${onClick || forcedState === 'active' ? 'tactile-press' : ''} focus-ring relative inline-flex shrink-0 select-none items-center justify-center overflow-visible align-middle transition-[box-shadow,opacity,transform,filter] duration-[160ms] ease-[var(--ease-out)] ${
       resolvedShape === 'circle' ? 'rounded-full' : 'rounded-[var(--r-sm)]'
-    } ${isDisabled ? 'pointer-events-none opacity-45 grayscale' : ''} ${onClick ? 'cursor-pointer' : ''}`,
+    } ${isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)] grayscale' : ''} ${onClick ? 'cursor-pointer' : ''}`,
     style: rootStyle,
   };
 

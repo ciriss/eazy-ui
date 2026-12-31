@@ -324,8 +324,8 @@ export function PromptLibrary({
       data-state={forcedState}
       aria-busy={isForcedBusy || undefined}
       aria-disabled={isDisabled || undefined}
-      className={`panel @container w-full min-w-0 overflow-hidden rounded-[var(--r-lg)] transition-shadow duration-200 ease-[var(--ease-out)] ${
-        isDisabled ? 'pointer-events-none opacity-45' : ''
+      className={`panel @container w-full min-w-0 overflow-hidden rounded-[var(--r-lg)] transition-shadow duration-[var(--dur-base)] ease-[var(--ease-out)] ${
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
       {/* Header: the library index and its filter. */}
@@ -351,7 +351,7 @@ export function PromptLibrary({
             aria-label="Filter prompt templates"
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onSearchKeyDown}
-            className="focus-ring field-well h-9 w-full rounded-[var(--r-sm)] py-1.5 pl-8 pr-8 text-[length:var(--t-meta)] text-[var(--ink-1)] shadow-[var(--rim-sunken)] outline-none transition-colors duration-150 ease-[var(--ease-out)] placeholder:text-[var(--ink-4)] disabled:opacity-45"
+            className="focus-ring field-well h-9 w-full rounded-[var(--r-sm)] py-1.5 pl-8 pr-8 text-[length:var(--t-meta)] text-[var(--ink-1)] shadow-[var(--rim-sunken)] outline-none transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] placeholder:text-[var(--ink-4)] disabled:opacity-[var(--opacity-disabled)]"
           />
           {query.length > 0 && !isForcedBusy && (
             <button
@@ -405,7 +405,7 @@ export function PromptLibrary({
           >
             <span
               aria-hidden="true"
-              className="absolute left-0 top-0 z-10 h-[55px] w-[2px] rounded-r-[1px] bg-[var(--accent)] transition-transform duration-200 ease-[var(--ease-out)]"
+              className="absolute left-0 top-0 z-10 h-[55px] w-[2px] rounded-r-[1px] bg-[var(--accent)] transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)]"
               style={{ transform: `translateY(${selectedIndex * ROW_HEIGHT}px)` }}
             />
             {filtered.map((template, index) => {
@@ -434,7 +434,7 @@ export function PromptLibrary({
                   }
                   onClick={() => choose(template.id)}
                   onKeyDown={(event) => onListKeyDown(event, index)}
-                  className={`focus-ring group relative flex h-[55px] min-w-0 flex-col justify-center gap-0.5 border-b border-[var(--line-soft)] pl-3 pr-2.5 text-left transition-colors duration-150 ease-[var(--ease-out)] last:border-b-0 ${
+                  className={`focus-ring group relative flex h-[55px] min-w-0 flex-col justify-center gap-0.5 border-b border-[var(--line-soft)] pl-3 pr-2.5 text-left transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] last:border-b-0 ${
                     isSelected
                       ? forceHover
                         ? 'bg-[var(--bg-hover)]'
@@ -505,7 +505,7 @@ export function PromptLibrary({
                         onFocus={() => setFocusedVariable(part.name)}
                         onBlur={() => setFocusedVariable(null)}
                         onKeyDown={(event) => onVariableKeyDown(event, part.name)}
-                        className={`focus-ring field-sizing-content mx-0 inline-block h-[1.7em] max-w-full min-w-[3.5ch] rounded-[var(--r-xs)] border border-solid px-1.5 pb-0.5 align-baseline text-[length:var(--t-body)] outline-none transition-colors duration-150 ease-[var(--ease-out)] placeholder:text-[var(--ink-4)] hover:bg-[var(--bg-surface)] ${
+                        className={`focus-ring field-sizing-content mx-0 inline-block h-[1.7em] max-w-full min-w-[3.5ch] rounded-[var(--r-xs)] border border-solid px-1.5 pb-0.5 align-baseline text-[length:var(--t-body)] outline-none transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] placeholder:text-[var(--ink-4)] hover:bg-[var(--bg-surface)] ${
                           focusedVariable === part.name
                             ? 'border-[var(--accent)] bg-[var(--accent-tint)] text-[var(--accent-ink)] hover:bg-[var(--accent-tint)]'
                             : 'border-[var(--accent-tint)] bg-[var(--accent-tint)] text-[var(--accent-ink)]'
@@ -541,7 +541,7 @@ export function PromptLibrary({
                     aria-disabled={!allFilled || undefined}
                     data-forced-state={forceActive ? 'active' : undefined}
                     onClick={handleUse}
-                    className={`focus-ring tactile-press machined-sheen inline-flex h-8 items-center gap-1.5 rounded-[var(--r-sm)] px-2.5 text-[length:var(--t-meta)] font-medium transition-colors duration-150 ease-[var(--ease-out)] ${
+                    className={`focus-ring tactile-press machined-sheen inline-flex h-8 items-center gap-1.5 rounded-[var(--r-sm)] px-2.5 text-[length:var(--t-meta)] font-medium transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                       allFilled
                         ? 'primary-action'
                         : 'bg-[var(--bg-surface)] text-[var(--ink-4)]'

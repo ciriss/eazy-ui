@@ -22,7 +22,11 @@
  *      `.btn` transition-duration and `.animate-spin` animation-duration both
  *      at or below 0.02s, screenshots, and a non-reduced baseline proving the
  *      assertion is meaningful;
- *   F. Compose view at both viewports: no overflow/errors, screenshot.
+ *   F. Compose view at both viewports: no overflow/errors, screenshot;
+ *   G. Stage DOM geometry: compact badge/icon centering, selected/current/error
+ *      hover paint, clipped interactive controls, and enabled controls nested
+ *      inside aria-disabled ancestors. Light-theme six-state coverage includes
+ *      every registered component.
  *
  * Registry counts are intentionally derived from the `STUDIO_PRIMITIVES` array:
  * no route/spec/state/screenshot count is hardcoded, so a correctly wired new
@@ -75,8 +79,9 @@ const THEMES = [
   { id: 'light', label: 'Ice' },
 ];
 
-/** Representative primitives whose six-state fidelity is also proven in light. */
-const LIGHT_STATE_SPOT_IDS = ['tactile-button', 'approval-card', 'trend-chart', 'tabs', 'ascii-orb', 'filmstrip-scrubber', 'focal-point', 'particle-text', 'color-picker', 'beat-grid', 'date-range-picker', 'image-cropper', 'file-tree', 'time-range', 'rating'];
+const CENTER_TOLERANCE_X_PX = 2;
+const CENTER_TOLERANCE_Y_PX = 3;
+const CLIP_TOLERANCE_PX = 2;
 
 /** Forced-state presets exposed by the workbench bar (`STATE_OPTIONS` in App.tsx). */
 const INTERACTIVE_STATES = [
@@ -297,6 +302,7 @@ function attachDiagnostics(page) {
     pageErrors: [],
     failedResponses: [],
     failedRequests: [],
+    finishedUrls: new Set(),
   };
 
   page.on('console', (message) => {
@@ -326,6 +332,9 @@ function attachDiagnostics(page) {
       error: request.failure()?.errorText ?? 'request failed',
     });
   });
+  page.on('requestfinished', (request) => {
+    raw.finishedUrls.add(request.url());
+  });
 
   const evaluateSnapshot = (snapshot) => {
     const ignored = [];
@@ -349,6 +358,12 @@ function attachDiagnostics(page) {
     for (const entry of snapshot.failedRequests) {
       if (isBenignResourceUrl(entry.url)) {
         ignored.push(entry.url);
+        continue;
+      }
+      // Intentional reloads and hash navigations cancel in-flight lazy chunks.
+      // If the same URL later finishes, the abort is not a missing asset.
+      if (entry.error === 'net::ERR_ABORTED' && raw.finishedUrls.has(entry.url)) {
+        ignored.push(`${entry.url} (aborted, later loaded)`);
         continue;
       }
       failedRequests.push(entry);
@@ -761,6 +776,157 @@ async function runStaticServerContractChecks({ origin, report }) {
   });
 }
 
+async function inspectStageGeometry(page) {
+  return page.evaluate(
+    ({ centerX, centerY, clipTol }) => {
+      const stage = document.querySelector('[data-stage-component], [data-plate]');
+      if (!(stage instanceof HTMLElement)) {
+        return { ok: false, failures: ['stage root missing'], counts: {} };
+      }
+      const failures = [];
+      const visible = (el) => {
+        const style = window.getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        return (
+          style.display !== 'none' &&
+          style.visibility !== 'hidden' &&
+          Number(style.opacity) > 0.01 &&
+          rect.width > 0 &&
+          rect.height > 0
+        );
+      };
+
+      let centered = 0;
+      for (const box of stage.querySelectorAll('*')) {
+        if (!(box instanceof HTMLElement) || !visible(box)) continue;
+        const rect = box.getBoundingClientRect();
+        const size = Math.min(rect.width, rect.height);
+        const ratio = rect.width / Math.max(rect.height, 0.01);
+        if (size < 16 || size > 44 || ratio < 0.82 || ratio > 1.22) continue;
+        const kids = [...box.children].filter((child) => child instanceof Element && visible(child));
+        if (kids.length !== 1) continue;
+        const child = kids[0];
+        const text = (box.textContent ?? '').trim();
+        const isSvg = child.tagName.toLowerCase() === 'svg' || child.querySelector('svg');
+        const shortText = text.length > 0 && text.length <= 3;
+        if (!isSvg && !shortText) continue;
+        const childRect = child.getBoundingClientRect();
+        const dx = Math.abs(childRect.left + childRect.width / 2 - (rect.left + rect.width / 2));
+        const dy = Math.abs(childRect.top + childRect.height / 2 - (rect.top + rect.height / 2));
+        centered += 1;
+        if (dx > centerX || dy > centerY) {
+          failures.push(
+            `badge/icon center drift ${dx.toFixed(1)}x${dy.toFixed(1)}px on ${box.className || box.tagName}`,
+          );
+        }
+      }
+
+      const controlSelector =
+        'button, a[href], input, select, textarea, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"]';
+      let controls = 0;
+      for (const control of stage.querySelectorAll(controlSelector)) {
+        if (!(control instanceof HTMLElement) || !visible(control)) continue;
+        const disabled =
+          control.disabled === true ||
+          control.getAttribute('aria-disabled') === 'true' ||
+          control.closest('[disabled], [aria-disabled="true"]') !== control &&
+            Boolean(control.closest('[aria-disabled="true"]'));
+        const ancestorDisabled = control.parentElement?.closest('[aria-disabled="true"]');
+        if (ancestorDisabled && control.disabled !== true && control.getAttribute('aria-disabled') !== 'true') {
+          failures.push(
+            `enabled control nested in aria-disabled ancestor: ${(control.getAttribute('aria-label') || control.textContent || control.tagName).trim().slice(0, 40)}`,
+          );
+        }
+        if (control.disabled === true || control.getAttribute('aria-disabled') === 'true') continue;
+        controls += 1;
+        const rect = control.getBoundingClientRect();
+        let ancestor = control.parentElement;
+        let scrollableX = false;
+        let scrollableY = false;
+        while (ancestor && ancestor !== stage.parentElement) {
+          const style = window.getComputedStyle(ancestor);
+          if (style.overflowX === 'auto' || style.overflowX === 'scroll') scrollableX = true;
+          if (style.overflowY === 'auto' || style.overflowY === 'scroll') scrollableY = true;
+          const clipsX = (style.overflowX === 'hidden' || style.overflowX === 'clip') && !scrollableX;
+          const clipsY = (style.overflowY === 'hidden' || style.overflowY === 'clip') && !scrollableY;
+          if (clipsX || clipsY) {
+            const clip = ancestor.getBoundingClientRect();
+            const clippedX = clipsX && (rect.left < clip.left - clipTol || rect.right > clip.right + clipTol);
+            const clippedY = clipsY && (rect.top < clip.top - clipTol || rect.bottom > clip.bottom + clipTol);
+            const intersects =
+              rect.right > clip.left && rect.left < clip.right && rect.bottom > clip.top && rect.top < clip.bottom;
+            if ((clippedX || clippedY) && intersects && ancestor.contains(control)) {
+              failures.push(
+                `enabled control clipped by overflow ancestor: ${(control.getAttribute('aria-label') || control.textContent || control.tagName).trim().slice(0, 40)}`,
+              );
+              break;
+            }
+          }
+          ancestor = ancestor.parentElement;
+        }
+        void disabled;
+      }
+
+      return {
+        ok: failures.length === 0,
+        failures: failures.slice(0, 8),
+        counts: { centered, controls, failures: failures.length },
+      };
+    },
+    { centerX: CENTER_TOLERANCE_X_PX, centerY: CENTER_TOLERANCE_Y_PX, clipTol: CLIP_TOLERANCE_PX },
+  );
+}
+
+async function inspectStateHover(page) {
+  const tokens = await page.evaluate(() => {
+    const probe = document.createElement('div');
+    probe.style.background = 'var(--bg-hover)';
+    document.body.appendChild(probe);
+    const hover = getComputedStyle(probe).backgroundColor;
+    probe.style.background = 'var(--danger-soft)';
+    const danger = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return { hover, danger };
+  });
+
+  const handles = await page.$$(
+    '[data-stage-component] [aria-selected="true"], [data-stage-component] [aria-pressed="true"], [data-stage-component] [aria-expanded="true"], [data-stage-component] [aria-current], [data-stage-component] [data-status="error"], [data-plate] [aria-selected="true"], [data-plate] [aria-pressed="true"]',
+  );
+  const failures = [];
+  let checked = 0;
+  for (const handle of handles.slice(0, 12)) {
+    const before = await handle.evaluate((el) => {
+      const style = getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+      return {
+        bg: style.backgroundColor,
+        visible: style.display !== 'none' && rect.width > 0 && rect.height > 0,
+        error: el.getAttribute('data-status') === 'error',
+        disabled: el.disabled === true || el.getAttribute('aria-disabled') === 'true',
+      };
+    });
+    if (!before.visible || before.disabled) continue;
+    try {
+      await handle.hover({ force: true, timeout: 1500 });
+    } catch {
+      continue;
+    }
+    const after = await handle.evaluate((el) => getComputedStyle(el).backgroundColor);
+    checked += 1;
+    if (after === tokens.hover && before.bg !== tokens.hover) {
+      failures.push(`hover degraded state background to --bg-hover (${before.bg} → ${after})`);
+    }
+    if (before.error && before.bg !== tokens.hover && after === tokens.hover) {
+      failures.push('error state lost danger paint under hover');
+    }
+    if (before.error && after !== before.bg && after === tokens.hover) {
+      failures.push('error hover background collapsed to --bg-hover');
+    }
+  }
+  await page.mouse.move(0, 0).catch(() => {});
+  return { ok: failures.length === 0, failures: failures.slice(0, 8), counts: { checked, failures: failures.length } };
+}
+
 /* ------------------------------------------------------------------ */
 /* Check A: Stage routes at both viewports                             */
 /* ------------------------------------------------------------------ */
@@ -835,6 +1001,11 @@ async function runStageRouteChecks({
             screenshotPath = path.join(viewsDir, `stage-${label}.png`);
             screenshotBytes = await captureScreenshot(worker.page, screenshotPath);
           }
+          const geometry = section === 'components' || section === 'screens' || section === 'blocks'
+            ? await inspectStageGeometry(worker.page)
+            : { ok: true, failures: [], counts: {} };
+          const hover =
+            section === 'components' ? await inspectStateHover(worker.page) : { ok: true, failures: [], counts: {} };
           const issues = worker.diagnostics.take();
           const clippedTop = vertical?.clippedTop ?? 0;
           const pass =
@@ -842,6 +1013,8 @@ async function runStageRouteChecks({
             overflow.overflowPx <= OVERFLOW_TOLERANCE_PX &&
             clippedTop <= 2 &&
             issues.issueCount === 0 &&
+            geometry.ok &&
+            hover.ok &&
             (screenshots ? screenshotBytes >= MIN_SCREENSHOT_BYTES : true);
 
           check.pass = pass;
@@ -851,6 +1024,8 @@ async function runStageRouteChecks({
             scrollTop: vertical?.scrollTop ?? null,
             ...overflow,
             ...diagnosticsCounts(issues),
+            geometry: geometry.counts,
+            hover: hover.counts,
             ...(screenshots ? { screenshotBytes } : {}),
           };
           check.artifacts = screenshotPath ? [toRepoRelative(screenshotPath)] : [];
@@ -860,6 +1035,8 @@ async function runStageRouteChecks({
             `overflow=${overflow.overflowPx}px (scrollWidth=${overflow.scrollWidth}, innerWidth=${overflow.innerWidth})`,
             `console/page errors=${issues.consoleErrors.length + issues.pageErrors.length}`,
             `failed requests=${issues.failedResponses.length + issues.failedRequests.length}`,
+            `geometry=${geometry.counts.failures ?? 0}`,
+            `stateHover=${hover.counts.failures ?? 0}`,
             issues.ignored.length > 0 ? `ignored benign requests=${issues.ignored.length}` : null,
           ]
             .filter(Boolean)
@@ -877,6 +1054,8 @@ async function runStageRouteChecks({
               );
             }
             if (issues.issueCount > 0) reasons.push(describeIssues(issues));
+            if (!geometry.ok) reasons.push(...geometry.failures);
+            if (!hover.ok) reasons.push(...hover.failures);
             if (screenshots && screenshotBytes < MIN_SCREENSHOT_BYTES) {
               reasons.push(`screenshot is only ${screenshotBytes} bytes`);
             }
@@ -1927,6 +2106,7 @@ async function runLibraryIndexChecks({
       });
       await page.reload({ waitUntil: 'domcontentloaded', timeout: 20000 });
       await waitForLibraryCards(page, library.total);
+      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     }
 
     // Search must narrow the catalog without losing the page.
@@ -2521,23 +2701,28 @@ async function main() {
         });
       }
 
-      const lightSpotIds = LIGHT_STATE_SPOT_IDS.filter((id) => selectedIds.includes(id));
-      if (chosenThemes.some((theme) => theme.id === 'light') && lightSpotIds.length > 0) {
+      const lightStateIds = chosenThemes.some((theme) => theme.id === 'light') ? selectedIds : [];
+      const lightShards = chunkItems(lightStateIds, Math.min(4, Math.max(1, concurrency - 2)));
+      const lightShardReports = lightShards.map(() => new BufferedReport());
+      for (let i = 0; i < lightShards.length; i++) {
+        const shardIds = lightShards[i];
+        const shardReport = lightShardReports[i];
+        if (shardIds.length === 0) continue;
         phaseTwoTasks.push(async () => {
           const lightSession = await openStudioPage({
             browser,
             origin: server.origin,
             viewport: CONTROL_VIEWPORT,
             theme: 'light',
-            initialId: lightSpotIds[0],
+            initialId: shardIds[0],
           });
           try {
             await runStateInspectorChecks({
               page: lightSession.page,
               diagnostics: lightSession.diagnostics,
-              ids: lightSpotIds,
+              ids: shardIds,
               theme: 'light',
-              report: lightStateReport,
+              report: shardReport,
             });
           } finally {
             await lightSession.context.close().catch(() => {});
@@ -2546,6 +2731,7 @@ async function main() {
       }
 
       phaseTwoTasks._darkShardReports = darkShardReports;
+      phaseTwoTasks._lightShardReports = lightShardReports;
     }
 
     if (chosenThemes.some((theme) => theme.id === 'light')) {
@@ -2573,6 +2759,7 @@ async function main() {
     for (const shardReport of phaseTwoTasks._darkShardReports ?? []) shardReport.flushInto(darkStateReport);
     darkStateReport.flushInto(report);
     keyboardReport.flushInto(report);
+    for (const shardReport of phaseTwoTasks._lightShardReports ?? []) shardReport.flushInto(lightStateReport);
     lightStateReport.flushInto(report);
     themeReport.flushInto(report);
     for (const r of reducedReports) r.flushInto(report);

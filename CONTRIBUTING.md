@@ -20,6 +20,7 @@ Before opening a pull request, make sure your changes satisfy the contracts enfo
    - Do not use arbitrary pixel font sizes (`text-[13px]` or inline `fontSize`) in TypeScript/TSX. Always reference the type ramp (`--t-display`, `--t-title`, `--t-subtitle`, `--t-body`, `--t-small`, `--t-meta`, `--t-micro`).
    - Do not introduce raw color literals (`#hex`, `rgb()`, `hsl()`) in components. Consume semantic tokens from `src/styles/tokens.css`. Decorative SVG/canvas illustration modules are the sole allowlisted exception and must carry the explicit header marker checked by `scripts/checks/hygiene.mjs`.
    - Maintain theme symmetry and WCAG 4.5:1 text / 3:1 focus contrast floors across both `:root` (dark) and `[data-theme="light"]` (light).
+   - Keep surface utilities from owning layout (`:where()` defaults), guard `:hover` paint on selected/current/error controls, and consume `--opacity-disabled`, `--dur-*`, `--ease-*`, 1.5px `--focus-ring`, and `--r-*` radii (`scripts/checks/cascade.mjs`).
 
 2. **Interaction, accessibility, and reduced motion**
    - Interactive controls must remain operable via pointer, touch (`>= 24×24` CSS px hit targets on mobile), and keyboard (including IME composition guards where text is entered).

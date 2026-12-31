@@ -26,7 +26,7 @@ export function PasswordField({ label, name, autoComplete = 'current-password', 
   const Icon = revealed ? EyeSlash : Eye;
 
   return (
-    <div className={`control-group wrap-anywhere ${off ? 'opacity-45' : ''}`} data-state={state} aria-busy={loading || undefined} aria-disabled={off || undefined}
+    <div className={`control-group wrap-anywhere ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`} data-state={state} aria-busy={loading || undefined} aria-disabled={off || undefined}
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setVisible(false);
       }}>

@@ -287,9 +287,9 @@ export function NotificationStack({
     remaining.length > 0 ? frontHeight + Math.min(remaining.length - 1, MAX_DEPTH + 1) * PEEK : 0;
   const rootClassName = [
     'machined-sheen relative w-full select-none rounded-[var(--r-md)]',
-    'transition-[background-color,box-shadow,transform,opacity] duration-200 ease-[var(--ease-out)]',
+    'transition-[background-color,box-shadow,transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-out)]',
     forcedState === 'active' ? 'scale-[0.997]' : '',
-    isDisabled ? 'pointer-events-none opacity-45' : '',
+    isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : '',
     className,
   ]
     .filter(Boolean)
@@ -297,7 +297,7 @@ export function NotificationStack({
 
   const cardTransition = reducedMotion
     ? ''
-    : 'transition-[transform,opacity,height] duration-200 ease-[var(--ease-out)]';
+    : 'transition-[transform,opacity,height] duration-[var(--dur-base)] ease-[var(--ease-out)]';
 
   return (
     <section
@@ -370,7 +370,7 @@ export function NotificationStack({
         </div>
       ) : (
         <div
-          className={`relative ${reducedMotion ? '' : 'transition-[height] duration-200 ease-[var(--ease-out)]'}`}
+          className={`relative ${reducedMotion ? '' : 'transition-[height] duration-[var(--dur-base)] ease-[var(--ease-out)]'}`}
           style={{ height: deckHeight }}
         >
           {remaining.map((notice, depth) => {
@@ -436,7 +436,7 @@ export function NotificationStack({
                         type="button"
                         disabled={busy || !isFront}
                         onClick={() => notice.action?.onClick?.()}
-                        className="tactile-press focus-ring mt-2 inline-flex h-7 items-center gap-1 rounded-[var(--r-xs)] bg-[var(--bg-surface)] px-2 text-[length:var(--t-meta)] font-medium text-[var(--ink-1)] transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-1)] disabled:cursor-not-allowed disabled:opacity-40"
+                        className="tactile-press focus-ring mt-2 inline-flex h-7 items-center gap-1 rounded-[var(--r-xs)] bg-[var(--bg-surface)] px-2 text-[length:var(--t-meta)] font-medium text-[var(--ink-1)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-1)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)]"
                       >
                         {notice.action.label}
                         <ArrowUpRight size={10} weight="bold" aria-hidden="true" />

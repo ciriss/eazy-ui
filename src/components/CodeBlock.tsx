@@ -56,7 +56,7 @@ export function CodeBlock({ code, filename, lineNumbers = false, disabled }: Cod
   const visible = expanded || !long ? lines : lines.slice(0, COLLAPSE_AFTER);
 
   return (
-    <figure className={`control-group code-block panel ${off ? 'opacity-45' : ''}`} data-state={state} aria-busy={loading || pending || undefined}
+    <figure className={`control-group code-block panel ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`} data-state={state} aria-busy={loading || pending || undefined}
       aria-disabled={off || undefined}>
       <figcaption className="flex flex-wrap items-center gap-1 py-1 pl-4 pr-1 text-[var(--ink-3)]">
         <FileCode size={16} aria-hidden="true" className="shrink-0" />

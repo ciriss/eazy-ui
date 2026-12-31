@@ -27,13 +27,13 @@ export function MediaChip({ attachment }: { attachment: PromptAttachment }) {
       ref={ref}
       {...rimProps}
       title={`${attachment.label} · ${attachment.resolution}`}
-      className="machined-sheen inline-flex items-center gap-2 rounded-[9px] bg-[var(--bg-raised)] py-1 pl-1 pr-2.5 shadow-[var(--rim-full),var(--shadow-1)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-hover)]"
+      className="machined-sheen inline-flex items-center gap-2 rounded-[var(--r-sm)] bg-[var(--bg-raised)] py-1 pl-1 pr-2.5 shadow-[var(--rim-full),var(--shadow-1)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-hover)]"
     >
       <img
         src={attachment.previewUrl}
         alt=""
         draggable={false}
-        className="h-7 w-7 rounded-[6px] object-cover"
+        className="h-7 w-7 rounded-[var(--r-xs)] object-cover"
       />
       <span className="max-w-[150px] truncate text-[length:var(--t-meta)] text-[var(--ink-2)]">
         {attachment.label}
@@ -159,7 +159,7 @@ export function ChatStream({
   return (
     <div
       data-state={forcedState}
-      className={`panel relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-[var(--r-lg)] transition-shadow duration-[var(--dur-fast)] ease-[var(--ease-out)] ${isDisabled ? 'pointer-events-none opacity-45' : ''} ${className}`}
+      className={`panel relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-[var(--r-lg)] transition-shadow duration-[var(--dur-fast)] ease-[var(--ease-out)] ${isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''} ${className}`}
     >
       {/* Turns */}
       <div
@@ -212,7 +212,7 @@ export function ChatStream({
                         ? 'Copy failed, try again'
                         : 'Copy turn'
                   }
-                  className={`tactile-press focus-ring flex h-8 min-h-8 min-w-8 items-center gap-1 rounded-[5px] px-1.5 text-[length:var(--t-micro)] text-[var(--ink-4)] transition-opacity duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:text-[var(--ink-2)] pointer-coarse:min-h-11 pointer-coarse:min-w-11 ${
+                  className={`tactile-press focus-ring flex h-8 min-h-8 min-w-8 items-center justify-center gap-1 rounded-[5px] px-1.5 text-[length:var(--t-micro)] text-[var(--ink-4)] transition-opacity duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:text-[var(--ink-2)] pointer-coarse:min-h-11 pointer-coarse:min-w-11 ${
                     copiedId === message.id || copyFailedId === message.id || (forceHover && isLast)
                       ? 'opacity-100'
                       : 'opacity-70 sm:opacity-0 sm:focus-visible:opacity-100 sm:group-hover/turn:opacity-100'

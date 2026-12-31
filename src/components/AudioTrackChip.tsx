@@ -223,7 +223,7 @@ export function AudioTrackChip({
       data-state={forcedState}
       {...rimProps}
       className={`track-panel machined-sheen panel w-full max-w-[580px] overflow-hidden rounded-[var(--r-lg)] p-4 transition-opacity ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
       style={simulateHover ? { boxShadow: 'var(--rim-full), var(--shadow-3)' } : undefined}
     >
@@ -396,7 +396,7 @@ export function AudioTrackChip({
                   )}
                   <span
                     aria-hidden="true"
-                    className="w-full max-w-[5px] rounded-[1px] transition-[background-color,transform,opacity] duration-100"
+                    className="w-full max-w-[5px] rounded-[1px] transition-[background-color,transform,opacity] duration-[var(--dur-fast)]"
                     style={{
                       height: `${Math.max(3, Math.round(amp * 40))}px`,
                       background: barBg,
@@ -422,7 +422,7 @@ export function AudioTrackChip({
             {/* Playhead needle */}
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-y-1 -translate-x-1/2 bg-[var(--ink-1)] transition-[width] duration-100 ${
+              className={`pointer-events-none absolute inset-y-1 -translate-x-1/2 bg-[var(--ink-1)] transition-[width] duration-[var(--dur-fast)] ${
                 engaged ? 'w-[2px]' : 'w-[1.5px]'
               }`}
               style={{

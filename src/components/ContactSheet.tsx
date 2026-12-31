@@ -266,7 +266,7 @@ export function ContactSheet({
     <div
       data-state={forcedState}
       className={`frame w-full ${aspectRatio === '9:16' ? 'max-w-[510px]' : 'max-w-[660px]'} rounded-[var(--r-lg)] p-1 transition-opacity ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
       <div
@@ -358,7 +358,7 @@ export function ContactSheet({
                 )}
 
                 <div
-                  className={`relative w-full overflow-hidden rounded-[6px] bg-[var(--bg-media)] ${
+                  className={`relative w-full overflow-hidden rounded-[var(--r-xs)] bg-[var(--bg-media)] ${
                     aspectRatio === '9:16' ? 'aspect-[9/16]' : 'aspect-[16/9]'
                   }`}
                 >
@@ -370,7 +370,7 @@ export function ContactSheet({
                         src={frame.thumbUrl}
                         alt={`Frame at ${frame.timecode}`}
                         draggable={false}
-                        className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-[var(--dur-slow)] group-hover:scale-105"
                       />
                       <SafeZoneOverlay profile={activeZone} compact />
                     </>

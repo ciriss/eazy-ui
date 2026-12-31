@@ -292,7 +292,7 @@ export function TasteDnaCard({
         }
       }}
       className={`panel w-full max-w-[460px] rounded-[var(--r-lg)] transition-opacity ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
       <div
@@ -376,7 +376,7 @@ export function TasteDnaCard({
                     className="tactile-press focus-ring group relative flex min-w-0 flex-col justify-between rounded-[var(--r-sm)] text-left focus-visible:z-10"
                   >
                     <span
-                      className="grain-swatch flex h-16 w-full items-center justify-center rounded-[var(--r-sm)] shadow-[inset_0_0_0_1px_var(--line-strong)] transition-transform duration-200 group-hover:-translate-y-0.5"
+                      className="grain-swatch flex h-16 w-full items-center justify-center rounded-[var(--r-sm)] shadow-[inset_0_0_0_1px_var(--line-strong)] transition-transform duration-[var(--dur-base)] group-hover:-translate-y-0.5"
                       style={{ background: swatch.color }}
                     >
                       <AnimatePresence initial={false}>

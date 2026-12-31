@@ -53,7 +53,7 @@ export function SuggestionRow({ label, items, value, defaultValue = null, onSele
 
   return (
     <div
-      className={`w-full ${off ? 'opacity-45' : ''}`}
+      className={`w-full ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       data-state={forced}
       aria-disabled={off || undefined}
       aria-busy={loading || undefined}

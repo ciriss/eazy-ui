@@ -19,6 +19,7 @@ import { runHygieneChecks } from './checks/hygiene.mjs';
 import { runContractChecks } from './checks/contracts.mjs';
 import { runMotionChecks } from './checks/motion.mjs';
 import { runCopyChecks } from './checks/copy.mjs';
+import { runCascadeChecks } from './checks/cascade.mjs';
 
 function main() {
   const report = createReport();
@@ -59,6 +60,12 @@ function main() {
     'Facts, not marketing: no exclamations, fabricated metrics, superlatives or placeholder copy.',
   );
   runCopyChecks(report, ctx);
+
+  report.section(
+    'G. Cascade, state-hover and style-drift contract',
+    'Surface utilities cannot override layout; hover cannot wipe selected/error paint; disabled/press/motion/focus/radius stay tokenized.',
+  );
+  runCascadeChecks(report, ctx);
 
   const output = report.render();
   console.log(output);

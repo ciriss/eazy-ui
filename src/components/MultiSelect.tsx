@@ -68,7 +68,7 @@ export function MultiSelect({ label, options, value, defaultValue = [], onChange
   }
 
   return (
-    <div role="group" aria-labelledby={id} className={`control-group ${off ? 'opacity-45' : ''}`} data-state={state}
+    <div role="group" aria-labelledby={id} className={`control-group ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`} data-state={state}
       aria-disabled={off || undefined} aria-busy={loading || undefined}>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <span className="field-label wrap-anywhere" id={id}>{label}</span>

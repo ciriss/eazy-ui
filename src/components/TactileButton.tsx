@@ -391,14 +391,14 @@ export const TactileButton = forwardRef<HTMLButtonElement, TactileButtonProps>(
         onClick={state.handleClick}
         className={`tactile-press machined-sheen machined-pull focus-ring relative inline-flex shrink-0 select-none items-center justify-center border-0 font-medium tracking-[-0.015em] whitespace-nowrap disabled:cursor-not-allowed aria-disabled:cursor-default ${
           iconOnly ? ICON_ONLY_SIZE_CLASSES[size] : SIZE_CLASSES[size]
-        } ${surface.className} ${state.isDisabled ? 'opacity-40' : ''} ${className}`}
+        } ${surface.className} ${state.isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''} ${className}`}
         style={{ ...surface.style, ...style }}
         {...getRimProps(rest)}
       >
         <span className="relative inline-grid place-items-center gap-[inherit]">
           <span
             aria-hidden={state.isLocked || state.actionError || undefined}
-            className={`col-start-1 row-start-1 inline-flex items-center ${contentGapClass} transition-opacity duration-120 ${
+            className={`col-start-1 row-start-1 inline-flex items-center ${contentGapClass} transition-opacity duration-[var(--dur-fast)] ${
               state.isLocked || state.actionError ? 'opacity-0' : 'opacity-100'
             }`}
           >
@@ -506,13 +506,13 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       onClick={state.handleClick}
       className={`tactile-press machined-sheen ${pull ? 'machined-pull' : ''} focus-ring relative inline-flex shrink-0 select-none items-center justify-center border-0 p-0 disabled:cursor-not-allowed aria-disabled:cursor-default ${
         ICON_SIZE_CLASSES[size]
-      } ${surface.className} ${state.isDisabled ? 'opacity-40' : ''} ${className}`}
+      } ${surface.className} ${state.isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''} ${className}`}
       style={{ ...surface.style, ...style }}
       {...getRimProps(rest)}
     >
       <span
         aria-hidden={state.isLocked || state.actionError || undefined}
-        className={`inline-flex transition-opacity duration-120 ${
+        className={`inline-flex transition-opacity duration-[var(--dur-fast)] ${
           state.isLocked || state.actionError ? 'opacity-0' : 'opacity-100'
         }`}
       >

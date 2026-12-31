@@ -307,7 +307,7 @@ function PopoverSurface({
                 onClose();
                 anchorRef.current?.focus();
               }}
-              className={`tactile-press focus-ring relative flex w-full items-center justify-between gap-3 rounded-[var(--r-sm)] px-3 py-2.5 text-left text-[length:var(--t-small)] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+              className={`tactile-press focus-ring relative flex w-full items-center justify-between gap-3 rounded-[var(--r-sm)] px-3 py-2.5 text-left text-[length:var(--t-small)] transition-colors disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] ${
                 item.danger
                   ? isHighlighted
                     ? 'text-[var(--danger-surface-ink)]'
@@ -404,7 +404,7 @@ export function ActionPopover({
           <CaretDown
             size={12}
             weight="bold"
-            className={`text-[var(--ink-3)] transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+            className={`text-[var(--ink-3)] transition-transform duration-[var(--dur-fast)] ${open ? 'rotate-180' : ''}`}
           />
         )}
         aria-haspopup="menu"

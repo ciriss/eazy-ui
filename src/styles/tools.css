@@ -19,7 +19,7 @@
   outline-offset: 2px;
 }
 .copy-trigger:disabled,
-.copy-trigger[data-state="disabled"] { opacity: 0.45; cursor: not-allowed; }
+.copy-trigger[data-state="disabled"] { opacity: var(--opacity-disabled); cursor: not-allowed; }
 .copy-trigger[aria-busy] { opacity: 0.6; }
 .copy-trigger [role="status"] { white-space: nowrap; }
 
@@ -70,8 +70,8 @@
   outline-offset: 2px;
 }
 .ratio-picker:disabled label,
-.ratio-picker[aria-disabled="true"] label { cursor: default; opacity: 0.45; }
-.ratio-picker[data-state="loading"] { opacity: 0.45; }
+.ratio-picker[aria-disabled="true"] label { cursor: default; opacity: var(--opacity-disabled); }
+.ratio-picker[data-state="loading"] { opacity: var(--opacity-disabled); }
 
 .focal-point .control-plane { aspect-ratio: auto; overflow: clip; }
 .focal-point img { width: 100%; height: auto; display: block; }
@@ -159,7 +159,7 @@
   transform: scale(0.985);
 }
 .gradient-editor:disabled .gradient-stops label,
-.gradient-editor[aria-disabled="true"] .gradient-stops label { cursor: default; opacity: 0.55; }
+.gradient-editor[aria-disabled="true"] .gradient-stops label { cursor: default; opacity: var(--opacity-disabled); }
 .gradient-editor:disabled .gradient-stops input { cursor: default; }
 @media (pointer: coarse) {
   .gradient-stops label, .gradient-stops button { min-height: 44px; }
@@ -227,7 +227,7 @@
   border-radius: inherit;
   background: radial-gradient(circle, var(--line-strong) 0.7px, transparent 1px) center / 12px 12px;
 }
-.sketch-surface[aria-disabled] { cursor: default; opacity: 0.55; }
+.sketch-surface[aria-disabled] { opacity: var(--opacity-disabled); cursor: default; }
 .sketch-surface:not([aria-disabled]):is(:hover, [data-forced-state="hover"]) {
   box-shadow: inset 0 0 0 1px var(--ink-4);
   background: var(--bg-surface);
@@ -241,7 +241,7 @@
 }
 .sketch-surface:not(:focus-visible, [data-forced-state="focus-visible"]) .sketch-pen { display: none; }
 .sketch-pad button { min-height: 36px; min-width: 36px; }
-.sketch-pad[aria-disabled="true"] button { opacity: 0.45; }
+.sketch-pad[aria-disabled="true"] button { opacity: var(--opacity-disabled); }
 @media (pointer: coarse) {
   .sketch-pad button, .gradient-stops button, .copy-trigger, .media-error .btn-quiet, .chat-jump {
     min-height: 44px;

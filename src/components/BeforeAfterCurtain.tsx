@@ -339,7 +339,7 @@ export function BeforeAfterCurtain({
     <div
       data-state={forcedState}
       className={`frame w-full max-w-[660px] rounded-[var(--r-xl)] p-2 transition-opacity ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
       <div className="overflow-hidden rounded-[var(--r-lg)] bg-[var(--bg-panel)]">
@@ -503,7 +503,7 @@ export function BeforeAfterCurtain({
                               scaleY: { type: 'spring', stiffness: 500, damping: 32 },
                             }
                       }
-                      className="absolute inset-0 rounded-[6px] bg-[var(--bg-raised)]"
+                      className="absolute inset-0 rounded-[var(--r-xs)] bg-[var(--bg-raised)]"
                       style={{ boxShadow: 'var(--rim-top), 0 1px 2px color-mix(in srgb, var(--shadow-color) 40%, transparent)' }}
                     />
                   )}

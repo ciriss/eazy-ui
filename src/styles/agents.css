@@ -38,7 +38,7 @@
   50% { background-color: var(--lit); box-shadow: 4px 0 currentColor, 4px 4px var(--lit), 0 4px currentColor; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .live-mark::before { animation: live-tick 1.1s ease-in-out infinite; }
+  .live-mark::before { animation: live-tick 1.1s var(--ease-in-out) infinite; }
 }
 
 .status-label {

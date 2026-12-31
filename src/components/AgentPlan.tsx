@@ -284,10 +284,10 @@ export function AgentPlan({
 
   const rootClassName = [
     'agent-plan panel relative w-full select-none rounded-[var(--r-lg)]',
-    'transition-[background-color,box-shadow,opacity,transform] duration-200 ease-[var(--ease-out)]',
+    'transition-[background-color,box-shadow,opacity,transform] duration-[var(--dur-base)] ease-[var(--ease-out)]',
     forcedState === 'hover' ? 'bg-[var(--bg-surface)]' : '',
     forcedState === 'active' ? 'scale-[0.994]' : '',
-    isDisabled ? 'pointer-events-none opacity-45' : '',
+    isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -383,7 +383,7 @@ export function AgentPlan({
                   aria-current={stepStatus === 'active' ? 'step' : undefined}
                   aria-label={`Step ${index + 1}: ${step.title}`}
                   onKeyDown={(event) => handleRowKeyDown(event, index)}
-                  className={`group/step focus-ring relative flex items-start gap-3 rounded-[var(--r-sm)] px-1.5 py-2 outline-none transition-colors duration-150 ease-[var(--ease-out)] ${
+                  className={`group/step focus-ring relative flex items-start gap-3 rounded-[var(--r-sm)] px-1.5 py-2 outline-none transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                     highlighted ? 'bg-[var(--accent-tint)]' : canEdit || onSelectStep ? 'hover:bg-[var(--bg-surface)]' : ''
                   }`}
                 >

@@ -28,7 +28,7 @@ export function AttachmentTray({ label, items, onRemove, onAdd, onRetry, disable
 
   return (
     <section
-      className={`lattice-wash relative w-full overflow-hidden rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--bg-panel)] p-3 ${off ? 'opacity-45' : ''}`}
+      className={`lattice-wash relative w-full overflow-hidden rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--bg-panel)] p-3 ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       data-state={forced}
       aria-label={label}
       aria-disabled={off || undefined}

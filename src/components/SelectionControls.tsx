@@ -54,8 +54,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       <label
         htmlFor={id}
         data-state={forcedState}
-        className={`choice-row group relative flex items-start gap-3 rounded-[var(--r-sm)] py-2 transition-[background-color,color] duration-200 ease-out ${
-          isDisabled ? 'cursor-not-allowed opacity-45' : 'cursor-pointer'
+        className={`choice-row group relative flex items-start gap-3 rounded-[var(--r-sm)] py-2 transition-[background-color,color] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
+          isDisabled ? 'cursor-not-allowed opacity-[var(--opacity-disabled)]' : 'cursor-pointer'
         } ${forcedState === 'hover' ? 'bg-[var(--bg-surface)]/65' : 'hover:bg-[var(--bg-surface)]/45'} ${className}`}
       >
         <input
@@ -77,10 +77,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         />
         <span
           aria-hidden="true"
-          data-forced-state={forcedState === 'focus-visible' ? 'focus-visible' : undefined}
-          className={`focus-ring mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] text-[var(--ink-on-accent)] transition-[background-color,box-shadow,transform,border-color] duration-200 ease-out peer-active:scale-90 ${
-            forcedState === 'active' ? 'scale-90' : ''
-          } ${
+          data-forced-state={forcedState === 'focus-visible' || forcedState === 'active' ? forcedState : undefined}
+          className={`tactile-press focus-ring mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[var(--r-xs)] text-[var(--ink-on-accent)] transition-[background-color,box-shadow,transform,border-color] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
             checked || indeterminate
               ? 'bg-[var(--accent)] shadow-[var(--rim-top),var(--shadow-1)]'
               : 'bg-[var(--bg-stage)] shadow-[inset_0_0_0_1px_var(--ink-4)] group-hover:bg-[var(--bg-surface)]'
@@ -121,13 +119,13 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           </AnimatePresence>
         </span>
         <span className="min-w-0">
-          <span className="block text-[length:var(--t-small)] font-medium text-[var(--ink-2)] transition-colors duration-200 group-hover:text-[var(--ink-1)]">
+          <span className="block text-[length:var(--t-small)] font-medium text-[var(--ink-2)] transition-colors duration-[var(--dur-base)] group-hover:text-[var(--ink-1)]">
             {label}
           </span>
           {description ? (
             <span
               id={descriptionId}
-              className="mt-0.5 block text-[length:var(--t-meta)] leading-relaxed text-[var(--ink-3)] transition-colors duration-200"
+              className="mt-0.5 block text-[length:var(--t-meta)] leading-relaxed text-[var(--ink-3)] transition-colors duration-[var(--dur-base)]"
             >
               {description}
             </span>
@@ -169,7 +167,7 @@ export function RadioGroup({
       disabled={isDisabled || isLoading}
       aria-busy={isLoading || undefined}
       data-state={forcedState}
-      className={`min-w-0 border-0 p-0 ${isDisabled ? 'opacity-45' : ''}`}
+      className={`min-w-0 border-0 p-0 ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''}`}
     >
       <legend className="mb-2 p-0 text-[length:var(--t-small)] font-medium text-[var(--ink-2)]">
         {label}
@@ -181,8 +179,8 @@ export function RadioGroup({
           return (
             <label
               key={option.value}
-              className={`choice-row group relative flex items-start gap-2.5 rounded-[var(--r-sm)] py-1.5 transition-[background-color,color] duration-200 ease-out ${
-                optionDisabled ? 'cursor-not-allowed opacity-45' : 'cursor-pointer'
+              className={`choice-row group relative flex items-start gap-2.5 rounded-[var(--r-sm)] py-1.5 transition-[background-color,color] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
+                optionDisabled ? 'cursor-not-allowed opacity-[var(--opacity-disabled)]' : 'cursor-pointer'
               } ${forcedState === 'hover' && checked ? 'bg-[var(--bg-surface)]/60' : 'hover:bg-[var(--bg-surface)]/40'}`}
             >
               <input
@@ -199,10 +197,12 @@ export function RadioGroup({
               />
               <span
                 aria-hidden="true"
-                data-forced-state={forcedState === 'focus-visible' && checked ? 'focus-visible' : undefined}
-                className={`focus-ring mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full transition-[background-color,box-shadow,transform] duration-200 ease-out peer-active:scale-90 ${
-                  forcedState === 'active' && checked ? 'scale-90' : ''
-                } ${checked ? 'bg-[var(--accent)] shadow-[var(--rim-top),var(--shadow-1)]' : 'bg-[var(--bg-stage)] shadow-[inset_0_0_0_1px_var(--ink-4)]'}`}
+                data-forced-state={
+                  (forcedState === 'focus-visible' && checked) || (forcedState === 'active' && checked)
+                    ? forcedState
+                    : undefined
+                }
+                className={`tactile-press focus-ring mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full transition-[background-color,box-shadow,transform] duration-[var(--dur-base)] ease-[var(--ease-out)] ${checked ? 'bg-[var(--accent)] shadow-[var(--rim-top),var(--shadow-1)]' : 'bg-[var(--bg-stage)] shadow-[inset_0_0_0_1px_var(--ink-4)]'}`}
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {isLoading && checked ? (
@@ -228,13 +228,13 @@ export function RadioGroup({
                 </AnimatePresence>
               </span>
               <span>
-                <span className="block text-[length:var(--t-small)] text-[var(--ink-2)] transition-colors duration-200 group-hover:text-[var(--ink-1)]">
+                <span className="block text-[length:var(--t-small)] text-[var(--ink-2)] transition-colors duration-[var(--dur-base)] group-hover:text-[var(--ink-1)]">
                   {option.label}
                 </span>
                 {option.description ? (
                   <span
                     id={`${name}-${option.value}-description`}
-                    className="mt-0.5 block text-[length:var(--t-meta)] text-[var(--ink-3)] transition-colors duration-200"
+                    className="mt-0.5 block text-[length:var(--t-meta)] text-[var(--ink-3)] transition-colors duration-[var(--dur-base)]"
                   >
                     {option.description}
                   </span>

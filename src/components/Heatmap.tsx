@@ -70,7 +70,7 @@ export function Heatmap({ label, cells, value, onChange, disabled }: HeatmapProp
 
   return (
     <section
-      className={`panel w-full rounded-[var(--r-lg)] p-4 ${off && (disabled || forced === 'disabled') ? 'opacity-45' : ''}`}
+      className={`panel w-full rounded-[var(--r-lg)] p-4 ${off && (disabled || forced === 'disabled') ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       data-state={forced}
       aria-label={label}
       aria-disabled={off || undefined}

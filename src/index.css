@@ -236,7 +236,7 @@
 .table-check > span:last-child { display: none; }
 
 .choice-row input:focus-visible + .focus-ring {
-  outline: 2px solid var(--focus-ring);
+  outline: 1.5px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -485,7 +485,7 @@
   48% { opacity: 0.48; }
 }
 
-.skeleton-sweep {
+:where(.skeleton-sweep) {
   position: relative;
   overflow: hidden;
 }
@@ -501,12 +501,13 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .skeleton-sweep::after, .control-group[aria-busy="true"]::after {
-    animation: print-pulse 1160ms ease-in-out infinite;
+    animation: print-pulse 1160ms var(--ease-in-out) infinite;
   }
 }
 
-/* Quiet coordinate lattice for empty, recovery and drop surfaces. */
-.lattice-wash {
+/* Quiet coordinate lattice for empty, recovery and drop surfaces.
+   Layout defaults live in :where() so component position/display rules win. */
+:where(.lattice-wash) {
   position: relative;
 }
 .lattice-wash::before {
@@ -542,7 +543,7 @@
   opacity: 0.52;
 }
 
-.color-field-grain {
+:where(.color-field-grain) {
   overflow: hidden;
 }
 .color-field-grain::after {
@@ -555,7 +556,7 @@
   opacity: 0.22;
 }
 
-.fill-grain {
+:where(.fill-grain) {
   position: relative;
   overflow: hidden;
 }
@@ -573,13 +574,15 @@
   opacity: 0.42;
 }
 
-.grain-dot {
+:where(.grain-dot) {
   display: inline-block;
   flex-shrink: 0;
+}
+.grain-dot {
   border-radius: 1.5px;
 }
 
-.grain-swatch {
+:where(.grain-swatch) {
   position: relative;
   overflow: hidden;
 }
@@ -597,7 +600,7 @@
   opacity: 0.3;
 }
 
-.phase-grain {
+:where(.phase-grain) {
   position: relative;
   overflow: hidden;
 }
@@ -735,7 +738,7 @@
 }
 
 .btn:disabled {
-  opacity: 0.4;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -770,7 +773,7 @@
 }
 
 .btn-quiet:disabled {
-  opacity: 0.35;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -803,7 +806,7 @@
   transition: scale var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast);
 }
 
-.theme-track:disabled { opacity: 0.46; }
+.theme-track:disabled { opacity: var(--opacity-disabled); }
 .theme-track:is(:hover:enabled, [data-forced-state="hover"]), .theme-switch[data-state="hover"] .theme-track { box-shadow: 0 0 0 3px var(--focus-ring-soft), var(--shadow-2); }
 .theme-track:is(:active:enabled, [data-forced-state="active"]) { scale: 0.975; cursor: grabbing; }
 
@@ -831,7 +834,7 @@
   height: 28px;
   padding: 0 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--r-xs);
   background: transparent;
   color: var(--ink-3);
   font-family: var(--font-sans);
@@ -863,7 +866,7 @@
 }
 
 .seg-item:disabled {
-  opacity: 0.35;
+  opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
 

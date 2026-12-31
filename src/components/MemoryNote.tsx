@@ -25,7 +25,7 @@ export function MemoryNote({ title, body, source, pinned = false, onPin, onDismi
 
   return (
     <article
-      className={`memory-note tactile-press lattice-wash relative w-full overflow-hidden rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--bg-panel)] p-4 ${off ? 'opacity-45' : ''} ${
+      className={`memory-note tactile-press lattice-wash relative w-full overflow-hidden rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--bg-panel)] p-4 ${off ? 'opacity-[var(--opacity-disabled)]' : ''} ${
         forced === 'hover' ? 'bg-[var(--bg-hover)]' : ''
       }`}
       data-state={forced}

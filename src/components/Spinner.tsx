@@ -137,7 +137,7 @@ export function Spinner({
       aria-disabled={isDisabled || undefined}
       className={`focus-ring inline-flex items-center align-middle transition-[color,opacity,transform] duration-[160ms] ease-[var(--ease-out)] ${
         forcedState === 'active' && !isDisabled ? 'scale-90' : ''
-      } ${isDisabled ? 'opacity-40' : ''}`}
+      } ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       style={color ? { color } : undefined}
     >
       <span

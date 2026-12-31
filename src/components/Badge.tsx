@@ -139,7 +139,7 @@ export function Badge({
         isStacked
           ? `flex-col items-start rounded-[var(--r-sm)] ${STACKED_SIZE_CLASS[size]}`
           : `${SIZE_CLASS[size]} items-center rounded-[var(--r-xs)] ${count !== undefined && children == null ? 'min-w-5 justify-center px-1.5' : ''}`
-      } ${isDisabled ? 'pointer-events-none opacity-45' : ''}`}
+      } ${isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''}`}
       style={{
         color: style.color,
         backgroundColor: isHovered ? style.hoverBackground : style.background,

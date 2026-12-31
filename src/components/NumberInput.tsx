@@ -280,13 +280,13 @@ export function NumberInput({
   // Every forced state is its own complete class string, so two background
   // paints never race in the generated stylesheet.
   const stepperFill = isInert
-    ? 'pointer-events-none opacity-40'
+    ? 'pointer-events-none opacity-[var(--opacity-disabled)]'
     : forcedState === 'hover'
       ? 'bg-[var(--accent-tint)] text-[var(--accent-ink)]'
       : forcedState === 'active'
-        ? 'bg-[var(--bg-sunken)] text-[var(--ink-1)] scale-[0.96]'
-        : 'text-[var(--ink-2)] hover:bg-[var(--accent-tint)] hover:text-[var(--accent-ink)] active:scale-[0.96] active:bg-[var(--bg-sunken)] active:text-[var(--ink-1)]';
-  const stepperClass = `relative inline-flex w-9 shrink-0 pointer-coarse:w-11 items-center justify-center transition-[background-color,color,transform,opacity] duration-[140ms] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--focus-ring)] ${stepperFill}`;
+        ? 'bg-[var(--bg-sunken)] text-[var(--ink-1)]'
+        : 'text-[var(--ink-2)] hover:bg-[var(--accent-tint)] hover:text-[var(--accent-ink)] active:bg-[var(--bg-sunken)] active:text-[var(--ink-1)]';
+  const stepperClass = `tactile-press relative inline-flex w-9 shrink-0 pointer-coarse:w-11 items-center justify-center transition-[background-color,color,transform,opacity] duration-[140ms] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--focus-ring)] ${stepperFill}`;
   const limitClass = (limited: boolean) => (limited && !isInert ? '!text-[var(--ink-4)]' : '');
 
   return (
@@ -294,7 +294,7 @@ export function NumberInput({
       data-state={forcedState}
       aria-disabled={isDisabled || undefined}
       aria-busy={isLoading || undefined}
-      className={`w-full ${isDisabled ? 'opacity-45' : ''}`}
+      className={`w-full ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''}`}
     >
       {label ? (
         <div className="mb-2 flex items-baseline justify-between gap-3">
@@ -380,6 +380,7 @@ export function NumberInput({
             aria-controls={inputId}
             aria-disabled={atMin || isInert || readOnly || undefined}
             disabled={atMin || isInert || readOnly}
+            data-forced-state={forcedState === 'active' || forcedState === 'hover' ? forcedState : undefined}
             onPointerDown={startHold(-1)}
             onPointerUp={stopHold}
             onPointerLeave={stopHold}
@@ -398,6 +399,7 @@ export function NumberInput({
             aria-controls={inputId}
             aria-disabled={atMax || isInert || readOnly || undefined}
             disabled={atMax || isInert || readOnly}
+            data-forced-state={forcedState === 'active' || forcedState === 'hover' ? forcedState : undefined}
             onPointerDown={startHold(1)}
             onPointerUp={stopHold}
             onPointerLeave={stopHold}

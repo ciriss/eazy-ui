@@ -416,8 +416,8 @@ export function TraceWaterfall({
       data-state={forcedState}
       aria-busy={isLoading || undefined}
       aria-disabled={isDisabled || undefined}
-      className={`machined-sheen panel @container w-full overflow-hidden rounded-[var(--r-lg)] transition-opacity duration-200 ease-[var(--ease-out)] ${
-        isDisabled ? 'pointer-events-none opacity-45' : ''
+      className={`machined-sheen panel @container w-full overflow-hidden rounded-[var(--r-lg)] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] ${
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       }`}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-[var(--line)] px-3.5 py-2.5">
@@ -555,7 +555,7 @@ export function TraceWaterfall({
                     if (!isLocked) setHoveredId(span.id);
                   }}
                   onPointerLeave={() => setHoveredId((current) => (current === span.id ? null : current))}
-                  className={`tactile-press focus-ring flex items-center rounded-[6px] px-1 outline-none transition-colors duration-150 ease-[var(--ease-out)] ${
+                  className={`tactile-press focus-ring flex items-center rounded-[var(--r-xs)] px-1 outline-none transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                     isInspected || ownHint === 'hover'
                       ? 'bg-[var(--bg-surface)]'
                       : 'hover:bg-[var(--bg-surface)]'

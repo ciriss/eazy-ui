@@ -162,7 +162,7 @@ export function LibraryRail({
                 aria-label={`${SECTION_LABELS[sectionId]} section, ${count} ${
                   count === 1 ? 'item' : 'items'
                 }`}
-                className={`focus-ring group relative flex h-9 w-full items-center gap-2.5 rounded-[var(--r-sm)] px-3 text-left transition-colors duration-150 ease-[var(--ease-out)] ${
+                className={`focus-ring group relative flex h-9 w-full items-center gap-2.5 rounded-[var(--r-sm)] px-3 text-left transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                   active
                     ? 'bg-[var(--bg-panel)] text-[var(--ink-1)] shadow-[var(--rim-full),var(--shadow-1)]'
                     : 'text-[var(--ink-3)] hover:bg-[var(--bg-panel)] hover:text-[var(--ink-1)]'
@@ -206,7 +206,7 @@ export function LibraryRail({
                       onKeyDown={(event) => handleItemKeyDown(event, entry.id)}
                       aria-current={active ? 'page' : undefined}
                       data-rail-active={active ? 'true' : undefined}
-                      className={`focus-ring relative flex min-h-8 items-center gap-2 rounded-[var(--r-inset)] px-3 py-1 text-left transition-colors duration-150 ease-[var(--ease-out)] scroll-m-10 ${
+                      className={`focus-ring relative flex min-h-8 items-center gap-2 rounded-[var(--r-inset)] px-3 py-1 text-left transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] scroll-m-10 ${
                         active
                           ? 'bg-[var(--accent-tint)] font-medium text-[var(--accent-ink)]'
                           : 'text-[var(--ink-3)] hover:bg-[var(--bg-panel)] hover:text-[var(--ink-1)]'
