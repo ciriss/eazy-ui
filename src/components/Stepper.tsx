@@ -85,7 +85,7 @@ export function Stepper({
                 onClick={() => choose(step.id)}
                 onKeyDown={event => onKeyDown(event, index)}
               >
-                <span className={`grain-dot mt-0.5 grid size-5 shrink-0 place-items-center font-mono text-[length:var(--t-micro)] ${
+                <span className={`stepper-mark ${
                   error
                     ? 'bg-[var(--danger-soft)] text-[var(--danger-ink)]'
                     : current
@@ -95,7 +95,7 @@ export function Stepper({
                   {loading && current ? <PixelRing size={10} /> : error ? <Warning size={12} weight="bold" aria-hidden="true" /> : done ? <Check size={12} weight="bold" aria-hidden="true" /> : index + 1}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[length:var(--t-small)] font-medium text-[var(--ink-1)]">{step.label}</span>
+                  <span className="block text-[length:var(--t-small)] font-medium leading-5 text-[var(--ink-1)]">{step.label}</span>
                   {step.description ? (
                     <span className={`mt-0.5 block text-[length:var(--t-meta)] ${error ? 'text-[var(--danger-ink)]' : 'text-[var(--ink-3)]'}`}>
                       {step.description}
