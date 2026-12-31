@@ -33,7 +33,7 @@ export function AsciiOrb({ state = 'idle', variant = 'orb', level, paused = fals
     const radius = Math.min(width, height) * 0.44;
     const rings = Math.max(192, Math.min(600, Math.round(radius * 2.98)));
     const columns = Math.round(rings * 0.56);
-    const { stamp, flush } = brush(3.65 * radius / rings, ['--accent-ink', '--viz-2', '--ink-2', '--ink-1']);
+    const { stamp, flush } = brush(3.65 * radius / rings, ['--ink-4', '--ink-3', '--ink-2', '--ink-1'], 'square');
     const secCosV = new Float32Array(columns);
     const secSinV = new Float32Array(columns);
     const secFiber = new Float32Array(columns);
@@ -158,7 +158,7 @@ export function AsciiOrb({ state = 'idle', variant = 'orb', level, paused = fals
     const group = 4;
     const columns = Math.ceil(w * 1.61 / group) * group;
     const { point, paint } = particleSurface(ctx, [
-      'transparent', color('--signal-shadow'), color('--signal-base'), color('--signal-mid'), color('--signal-light'),
+      'transparent', color('--ink-4'), color('--ink-3'), color('--ink-2'), color('--ink-1'),
     ]);
     let heightGain = 0;
     let pitch = 1;
@@ -211,7 +211,7 @@ export function AsciiOrb({ state = 'idle', variant = 'orb', level, paused = fals
           light0 = light1;
         }
       }
-      paint(undefined, 0.59 * w * h / (lines * columns));
+      paint('--bg-sunken', 0.59 * w * h / (lines * columns));
       return true;
     };
   }, []);
@@ -220,5 +220,5 @@ export function AsciiOrb({ state = 'idle', variant = 'orb', level, paused = fals
   return <SceneCanvas data-state={forced} paused={paused || forced === 'disabled' || forced === 'loading'}
     reading={`${state}/${level}`} scene={variant === 'spectrum' ? spectrum : createScene}
     label={label ?? `Voice · ${state}`}
-    className={variant === 'spectrum' ? 'voice-spectrum aspect-square' : 'aspect-square'} />;
+    className={variant === 'spectrum' ? 'ascii-orb voice-spectrum tactile-press aspect-square' : 'ascii-orb tactile-press aspect-square'} />;
 }

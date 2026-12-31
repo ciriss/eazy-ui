@@ -74,7 +74,7 @@ export function AsciiImage({ src, alt, columns = 512, invert = false, colorize =
   const scene = useCallback<CanvasScene>(({ ctx, width, height, brush }) => {
     const cell = Math.min(width / count, height * 0.6 / (art?.height ?? 1));
     const left = (width - cell * count) / 2;
-    const { stamp, flush } = brush(cell * (colorize ? 1.54 : 1.37), ['--accent-on-media', '--media-ice', '--ink-on-media', '--ink-on-media']);
+    const { stamp, flush } = brush(cell * (colorize ? 1.54 : 1.37), ['--ink-on-media', '--ink-on-media'], 'square');
     return ({ time, still }) => {
       if (!art) return false;
       // The bright outlines register first, followed by the shadow detail.
@@ -127,7 +127,7 @@ export function AsciiImage({ src, alt, columns = 512, invert = false, colorize =
           </pre>
         </>
       ) : (
-        <div className="grid aspect-[3/2] place-items-center text-[length:var(--t-small)] text-[var(--ink-on-media)]">
+        <div className="ascii-image-empty grid aspect-[3/2] place-items-center text-[length:var(--t-small)] text-[var(--ink-3)]">
           {!loading && 'Image unavailable'}
         </div>
       )}

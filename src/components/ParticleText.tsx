@@ -50,7 +50,7 @@ export function ParticleText({ text, paused = false }: ParticleTextProps) {
   const createScene = useCallback<CanvasScene>(({ width, height, brush }) => {
     const columns = Math.max(512, Math.min(884, Math.round(width * 1.38)), Math.min(1024, text.length * 86));
     const step = width / columns;
-    const { stamp, flush } = brush(step * 1.21, ['--accent-ink', '--viz-2', '--ink-2', '--ink-1'], 'square');
+    const { stamp, flush } = brush(step * 1.21, ['--ink-4', '--ink-3', '--ink-2', '--ink-1'], 'square');
     const { targets, inkHeight } = sampleWord(text.trim(), width, height, step);
     const left = targets.at(0)?.x ?? 0;
     const span = Math.max(1, (targets.at(-1)?.x ?? width) - left);
@@ -130,5 +130,5 @@ export function ParticleText({ text, paused = false }: ParticleTextProps) {
   }, [text]);
   const forced = useForcedState();
   return <SceneCanvas data-state={forced} paused={paused || forced === 'disabled' || forced === 'loading'}
-    scene={createScene} label={text.trim() || 'Empty text'} className="aspect-[3]" />;
+    scene={createScene} label={text.trim() || 'Empty text'} className="particle-text tactile-press aspect-[3]" />;
 }
