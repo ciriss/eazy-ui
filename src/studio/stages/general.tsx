@@ -192,15 +192,15 @@ function FileStage({ preview }: StageRendererProps) {
 function SplitStage() {
   const [selected, setSelected] = useState('cover.css');
   return (
-    <div className="panel w-full max-w-[612px] overflow-hidden rounded-[var(--r-lg)]">
+    <div className="panel h-[420px] w-full max-w-[612px] overflow-hidden rounded-[var(--r-lg)] [&>.split-pane]:h-full">
       <SplitPane label="Project files" defaultValue={45}
         first={
-          <div className="flex h-full flex-col justify-center p-4">
+          <div className="h-full overflow-auto p-4">
             <FileTree items={project} label="Project files" defaultExpanded={['src', 'styles']} value={selected} onChange={setSelected} />
           </div>
         }
         second={
-          <div className="flex h-full min-w-0 flex-col justify-center bg-[var(--bg-panel)] p-4">
+          <div className="h-full min-w-0 overflow-auto bg-[var(--bg-panel)] p-4">
             <CodeBlock filename={selected} code={sources[selected]} />
           </div>
         } />

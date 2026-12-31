@@ -715,9 +715,10 @@ try {
   const previewFits = await pane.locator('pre, code').first().evaluate(el =>
     el.scrollWidth <= el.clientWidth + 1 || getComputedStyle(el).overflowX !== 'visible');
   await divider.press('Home');
+  const resizedHeight = await pane.evaluate(el => el.clientHeight);
   await pane.getByRole('treeitem', { name: 'title.css' }).click();
   record('split-pane:touch', previewFits && percent > 55 && await divider.getAttribute('aria-valuenow') === '20' &&
-    (await pane.textContent()).includes('title.css') && await pane.evaluate(el => el.clientHeight) === initialHeight,
+    (await pane.textContent()).includes('title.css') && resizedHeight === initialHeight,
     'Drag, End and Home resize the editor without shifting the panel. File selection reaches the preview');
   const beforeFile = await pane.locator('pre').innerText();
   await pane.getByRole('treeitem', { name: 'cover.css' }).click();
