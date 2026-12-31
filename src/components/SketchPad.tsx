@@ -57,9 +57,10 @@ export function SketchPad({ label, value, defaultValue = [], onChange, disabled 
     <div className="control-group sketch-pad" data-state={state} aria-disabled={off || undefined} aria-busy={busy || undefined}>
       <div className="mb-2 flex items-center gap-1">
         <span className="field-label mr-auto">{label}</span>
-        <button type="button" className="btn-quiet" aria-label="Undo stroke" disabled={busy || off || !paths.length}
+        <button type="button" className="btn-quiet focus-ring tactile-press" aria-label="Undo stroke" disabled={busy || off || !paths.length}
+          data-forced-state={state === 'default' ? undefined : state}
           onClick={() => { commit(paths.slice(0, -1)); pad.current?.focus(); }}><ArrowBendUpLeft size={16} aria-hidden="true" /></button>
-        <button type="button" className="btn-quiet" aria-label="Clear drawing" disabled={busy || off || !paths.length}
+        <button type="button" className="btn-quiet focus-ring tactile-press" aria-label="Clear drawing" disabled={busy || off || !paths.length}
           onClick={() => { commit([]); pad.current?.focus(); }}><Trash size={16} aria-hidden="true" /></button>
       </div>
       <div ref={pad} className="sketch-surface field-well focus-ring" aria-label={label} role="group"
@@ -89,7 +90,7 @@ export function SketchPad({ label, value, defaultValue = [], onChange, disabled 
             {paths.map((d, i) => <path key={i} d={d} />)}
             {stroke && <path d={stroke} />}
           </g>
-          <circle cx={cursor[0]} cy={cursor[1]} r="6" fill="currentColor" />
+          <rect className="sketch-pen" x={cursor[0] - 5} y={cursor[1] - 5} width="10" height="10" rx="2" fill="currentColor" />
         </svg>
       </div>
     </div>

@@ -149,5 +149,6 @@ it('reports image-space coordinates, clamps a zoomed edge and clears a failed re
   expect(zoom.disabled).toBe(true);
   fireEvent.error(screen.getByRole('img', { hidden: true }));
   expect(change).toHaveBeenLastCalledWith(null);
-  expect(screen.getByRole('alert').textContent).toBe('Image unavailable');
+  expect(screen.getByRole('alert').textContent).toContain('Image unavailable');
+  expect(screen.getByRole('button', { name: 'Retry' })).toBeTruthy();
 });

@@ -59,8 +59,43 @@ it('clears stale copy feedback and permits a retry', async () => {
   expect(screen.queryByText('Copy failed')).toBeNull();
   await user.click(screen.getByRole('button'));
   expect(await screen.findByText('Copied')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Copied' })).toBeTruthy();
   expect(write).toHaveBeenLastCalledWith('second');
   write.mockRestore();
+});
+
+it('reports copy results through the optional callback', async () => {
+  const user = userEvent.setup();
+  const onCopyResult = vi.fn();
+  const write = vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('Denied'));
+  render(<CopyButton text="token" onCopyResult={onCopyResult} />);
+  await user.click(screen.getByRole('button', { name: 'Copy' }));
+  expect(await screen.findByRole('button', { name: 'Copy failed, try again' })).toBeTruthy();
+  expect(onCopyResult).toHaveBeenLastCalledWith(false);
+  await user.click(screen.getByRole('button', { name: 'Copy failed, try again' }));
+  expect(await screen.findByRole('button', { name: 'Copied' })).toBeTruthy();
+  expect(onCopyResult).toHaveBeenLastCalledWith(true);
+  write.mockRestore();
+});
+
+it('retries a palette after a failed sample and keeps the empty-state copy', async () => {
+  const user = userEvent.setup();
+  render(<ImagePalette src="broken" alt="Cover" />);
+  fireEvent.error(screen.getByRole('img'));
+  expect(screen.getByText('No colors available')).toBeTruthy();
+  await user.click(screen.getByRole('button', { name: 'Retry' }));
+  expect(screen.getByRole('img')).toBeTruthy();
+});
+
+it('shows live focal coordinates and a retry after the image fails', async () => {
+  const user = userEvent.setup();
+  const { rerender } = render(<FocalPoint src="cover" alt="Frame" defaultValue={[34, 52]} />);
+  expect(screen.getByText('34% 52%')).toBeTruthy();
+  fireEvent.error(screen.getByRole('img'));
+  expect(screen.getByRole('alert').textContent).toContain('Image unavailable');
+  await user.click(screen.getByRole('button', { name: 'Retry' }));
+  rerender(<FocalPoint src="cover" alt="Frame" defaultValue={[34, 52]} />);
+  expect(screen.getByRole('img')).toBeTruthy();
 });
 
 it('commits, cancels and undoes keyboard sketches', async () => {

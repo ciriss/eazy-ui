@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Warning } from '@phosphor-icons/react';
 import { useForcedState } from '../context/ForcedStateContext';
 
 export interface ImageCrop {
@@ -34,6 +35,7 @@ export function ImageCropper({ src, alt, onChange, disabled }: ImageCropperProps
   const off = disabled || state === 'disabled';
   const [image, setImage] = useState<{ src: string; width: number; height: number; zoom: number; crop: ImageCrop }>();
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
   const drag = useRef({ x: 0, y: 0, scale: 1 });
   const current = image?.src === src ? image : undefined;
   const failed = !src || error === src;
@@ -51,7 +53,8 @@ export function ImageCropper({ src, alt, onChange, disabled }: ImageCropperProps
   }
 
   return (
-    <div className="control-group" data-state={state} aria-disabled={off || undefined} aria-busy={loading || undefined}>
+    <div className="control-group crop-tool" data-state={state} data-forced-state={state === 'default' ? undefined : state}
+      aria-disabled={off || undefined} aria-busy={loading || undefined}>
       <div className="crop-viewport" data-forced-state={state} aria-disabled={locked || undefined}>
         <div className="crop-window"
           onPointerDown={event => {
@@ -66,7 +69,7 @@ export function ImageCropper({ src, alt, onChange, disabled }: ImageCropperProps
             const start = drag.current;
             move(start.x - event.clientX * start.scale, start.y - event.clientY * start.scale);
           }}>
-          {src && <img key={src} src={src} alt={alt} draggable={false}
+          {src && <img key={`${src}:${attempt}`} src={src} alt={alt} draggable={false}
             style={current ? { width: `${100 * width / size}%`, left: `${-100 * x / size}%`, top: `${-100 * y / size}%` } : { visibility: 'hidden' }}
             onLoad={event => {
               const { naturalWidth: w, naturalHeight: h } = event.currentTarget;
@@ -86,12 +89,22 @@ export function ImageCropper({ src, alt, onChange, disabled }: ImageCropperProps
             </>
           )}
         </div>
-        {failed && <span role="alert">Image unavailable</span>}
+        {failed && (
+          <div className="media-error crop-error lattice-wash" role="alert">
+            <Warning size={18} aria-hidden="true" />
+            <p>Image unavailable</p>
+            <button type="button" className="btn-quiet focus-ring tactile-press" disabled={off || !src}
+              onClick={() => { setError(''); setImage(undefined); setAttempt(n => n + 1); }}>
+              Retry
+            </button>
+          </div>
+        )}
       </div>
-      <label className="mt-2 flex items-center gap-3 text-[var(--ink-2)]">
+      <label className="crop-zoom-row mt-2 flex items-center gap-3 text-[var(--ink-2)]">
         Zoom
         <input type="range" min={1} max={4} step={0.05} value={zoom} disabled={locked} aria-label="Zoom" aria-valuetext={`${Math.round(zoom * 100)}%`}
           className="crop-zoom focus-ring h-11 min-w-0 flex-1"
+          data-forced-state={state === 'default' ? undefined : state}
           style={{ backgroundSize: `${(zoom - 1) / 3 * 100}% 4px, 100% 4px` }}
           onChange={event => move(x, y, event.target.valueAsNumber)} />
         <span className="w-11 text-right tabular-nums">{Math.round(zoom * 100)}%</span>

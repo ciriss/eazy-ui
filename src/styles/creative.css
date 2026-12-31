@@ -265,3 +265,20 @@ canvas.glyph-art { touch-action: pan-y pinch-zoom; }
   background: var(--line-soft);
 }
 .branch-node:is(:hover, [data-forced-state="hover"]):not(:disabled) > span:first-child { scale: 1.15; }
+
+.flip-clock .clock-period {
+  align-self: flex-end;
+  margin: 0 0 0.18em 0.28em;
+  padding: 0.12em 0.28em;
+  border-radius: var(--r-xs);
+  background: var(--bg-panel);
+  box-shadow: var(--rim-full);
+  color: var(--ink-2);
+  font: 600 0.28em/1 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.flip-clock[data-state="hover"] .clock-period,
+.flip-clock[data-forced-state="hover"] .clock-period { box-shadow: var(--rim-full), var(--shadow-1); }
+.flip-clock[data-state="focus-visible"] .clock-period,
+.flip-clock:focus-visible .clock-period { outline: 1.5px solid var(--focus-ring); outline-offset: 2px; }
+.flip-clock[data-state="disabled"] .clock-period { opacity: 0.7; }
