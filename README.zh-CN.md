@@ -87,6 +87,7 @@ node scripts/artwork/render.mjs
 ## 相关文档
 
 - [设计与评审手册](docs/design-review.md) — 整库视觉层级重做、颗粒与形体构图、前后对照图片/录像及组件评审清单。
+- [工厂文档](docs/factory/BOARD.md) — 设计取舍、PR 通过条件、实证对比规则与任务看板。
 - [贡献指南（英文）](CONTRIBUTING.md) — 本地开发工作流、契约细则与 PR 验证要求。
 - [AGENTS.md](AGENTS.md) — 代码智能体协作约定。
 
