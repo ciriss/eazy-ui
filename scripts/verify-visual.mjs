@@ -302,6 +302,7 @@ function attachDiagnostics(page) {
     pageErrors: [],
     failedResponses: [],
     failedRequests: [],
+    finishedUrls: new Set(),
   };
 
   page.on('console', (message) => {
@@ -331,6 +332,9 @@ function attachDiagnostics(page) {
       error: request.failure()?.errorText ?? 'request failed',
     });
   });
+  page.on('requestfinished', (request) => {
+    raw.finishedUrls.add(request.url());
+  });
 
   const evaluateSnapshot = (snapshot) => {
     const ignored = [];
@@ -354,6 +358,12 @@ function attachDiagnostics(page) {
     for (const entry of snapshot.failedRequests) {
       if (isBenignResourceUrl(entry.url)) {
         ignored.push(entry.url);
+        continue;
+      }
+      // Intentional reloads and hash navigations cancel in-flight lazy chunks.
+      // If the same URL later finishes, the abort is not a missing asset.
+      if (entry.error === 'net::ERR_ABORTED' && raw.finishedUrls.has(entry.url)) {
+        ignored.push(`${entry.url} (aborted, later loaded)`);
         continue;
       }
       failedRequests.push(entry);
@@ -2096,6 +2106,7 @@ async function runLibraryIndexChecks({
       });
       await page.reload({ waitUntil: 'domcontentloaded', timeout: 20000 });
       await waitForLibraryCards(page, library.total);
+      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
     }
 
     // Search must narrow the catalog without losing the page.
