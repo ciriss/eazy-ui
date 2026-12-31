@@ -55,4 +55,4 @@ Before submitting a pull request, run the full real-Chrome verification suite (`
 pnpm run verify
 ```
 
-In your pull request description, clearly distinguish between checks and environments you actually ran (e.g., Chrome desktop/mobile via `pnpm run verify`) and environments not tested (e.g., physical mobile hardware, native Safari, or screen readers).
+In your pull request description, clearly distinguish between checks and environments you actually ran (e.g., Chrome desktop/mobile via `pnpm run verify`) and environments not tested (e.g., physical mobile hardware, native Safari, or screen readers). Mark untested environments as `NOT CHECKED`. Independent verification follows `.cursor/skills/verify-eazy-ui/SKILL.md`.
