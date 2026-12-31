@@ -1,5 +1,6 @@
 .copy-trigger {
   min-height: 36px;
+  white-space: nowrap;
   transition:
     background-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out),
@@ -20,6 +21,7 @@
 .copy-trigger:disabled,
 .copy-trigger[data-state="disabled"] { opacity: 0.45; cursor: not-allowed; }
 .copy-trigger[aria-busy] { opacity: 0.6; }
+.copy-trigger [role="status"] { white-space: nowrap; }
 
 .ratio-picker > div {
   display: grid;

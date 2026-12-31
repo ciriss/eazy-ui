@@ -55,7 +55,7 @@ export function ImageCropper({ src, alt, onChange, disabled }: ImageCropperProps
   return (
     <div className="control-group crop-tool" data-state={state} data-forced-state={state === 'default' ? undefined : state}
       aria-disabled={off || undefined} aria-busy={loading || undefined}>
-      <div className="crop-viewport" data-forced-state={state} aria-disabled={locked || undefined}>
+      <div className="crop-viewport" data-forced-state={state} aria-disabled={(off || loading) || undefined}>
         <div className="crop-window"
           onPointerDown={event => {
             if (locked || !event.isPrimary || event.button !== 0) return;

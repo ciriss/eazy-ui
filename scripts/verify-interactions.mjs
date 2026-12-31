@@ -863,6 +863,53 @@ try {
   record('image-cropper:png', Number(await left.inputValue()) < startX && sameCrop,
     'Replaced image, zoomed and dragged by touch. Every exported PNG pixel matches the source rectangle');
 
+  const cropRetry = async (target, theme) => {
+    await target.goto(`${server.origin}/#section=components&item=image-cropper&view=stage`);
+    await target.locator('[data-stage-component="image-cropper"]').waitFor();
+    await target.evaluate((nextTheme) => {
+      document.documentElement.dataset.theme = nextTheme;
+    }, theme);
+    const image = target.locator('.crop-window img');
+    await image.waitFor();
+    await image.evaluate((img) => {
+      img.src = 'data:image/png;base64,bm90LWFuLWltYWdl';
+    });
+    const retry = target.getByRole('button', { name: 'Retry' });
+    await retry.waitFor();
+    const geometry = await target.evaluate(() => {
+      const viewport = document.querySelector('.crop-viewport');
+      const button = document.querySelector('.crop-error button');
+      const alert = document.querySelector('.crop-error');
+      if (!(viewport instanceof HTMLElement) || !(button instanceof HTMLElement) || !(alert instanceof HTMLElement)) {
+        return { inside: false, hittable: false, disabledAncestor: true, textVisible: false };
+      }
+      const view = viewport.getBoundingClientRect();
+      const hit = button.getBoundingClientRect();
+      const card = alert.getBoundingClientRect();
+      const cx = hit.left + hit.width / 2;
+      const cy = hit.top + hit.height / 2;
+      const top = document.elementFromPoint(cx, cy);
+      return {
+        inside: hit.left >= view.left - 0.5 && hit.right <= view.right + 0.5 && hit.top >= view.top - 0.5 && hit.bottom <= view.bottom + 0.5
+          && card.top >= view.top - 0.5 && card.bottom <= view.bottom + 0.5,
+        hittable: Boolean(top && (top === button || button.contains(top))),
+        disabledAncestor: Boolean(button.closest('[aria-disabled="true"]')),
+        textVisible: card.height > 0 && alert.textContent?.includes('Image unavailable') === true
+          && getComputedStyle(alert).overflow !== 'hidden',
+      };
+    });
+    await retry.click();
+    await target.getByLabel('Crop left').waitFor({ timeout: 5000 });
+    return geometry.inside && geometry.hittable && !geometry.disabledAncestor && geometry.textVisible
+      && await target.getByRole('button', { name: 'Retry' }).count() === 0;
+  };
+  const desktopRetryDark = await cropRetry(page, 'dark');
+  const desktopRetryLight = await cropRetry(page, 'light');
+  const mobileRetryDark = await cropRetry(phone, 'dark');
+  const mobileRetryLight = await cropRetry(phone, 'light');
+  record('image-cropper:retry', desktopRetryDark && desktopRetryLight && mobileRetryDark && mobileRetryLight,
+    `Retry stayed inside the crop viewport and recovered after a broken image (desktop dark/light=${desktopRetryDark}/${desktopRetryLight}, mobile dark/light=${mobileRetryDark}/${mobileRetryLight})`);
+
   await phone.goto(`${server.origin}/#section=components&item=particle-text&view=stage`);
   const touchGlyphs = phone.locator('canvas.glyph-art');
   const held = await readGlyphs(phone);

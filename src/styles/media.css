@@ -70,15 +70,29 @@
 .crop-zoom[data-forced-state="active"]:not(:disabled) {
   transform: scaleY(1.08);
 }
-.crop-error {
+.crop-viewport > .crop-error.lattice-wash {
   position: absolute;
   inset: 12%;
   z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  overflow: auto;
   background: color-mix(in srgb, var(--bg-media-raised) 88%, transparent);
   color: var(--ink-on-media);
 }
-.crop-error p { color: var(--ink-on-media); }
-.crop-error .btn-quiet { color: var(--ink-on-media); }
+.crop-viewport > .crop-error.lattice-wash p { color: var(--ink-on-media); }
+.crop-viewport > .crop-error.lattice-wash .btn-quiet {
+  color: var(--ink-on-media);
+  min-height: 36px;
+  min-width: 72px;
+}
+@media (pointer: coarse) {
+  .crop-viewport > .crop-error.lattice-wash .btn-quiet {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
 .crop-zoom-row { transition: opacity var(--dur-fast) var(--ease-out); }
 .control-group[aria-disabled="true"] .crop-zoom-row,
 .control-group[aria-busy="true"] .crop-zoom-row { opacity: 0.55; }
