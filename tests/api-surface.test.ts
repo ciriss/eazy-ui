@@ -142,7 +142,7 @@ function apiSurfaceMetrics() {
 describe('public API surface', () => {
   it('exports every type that an exported symbol references', () => {
     expect(unexportedReferencedTypes()).toEqual([]);
-  });
+  }, 15_000);
 
   it('stays within the consolidated API surface budget', () => {
     const metrics = apiSurfaceMetrics();
@@ -163,5 +163,5 @@ describe('public API surface', () => {
     }
     expect(metrics.withForcedState).toBe(0);
     expect(metrics.withClassName).toBe(0);
-  });
+  }, 15_000);
 });

@@ -44,9 +44,6 @@ import { Breadcrumbs } from '../../src/components/Breadcrumbs';
 import { ColorPicker } from '../../src/components/ColorPicker';
 import { RangeSlider } from '../../src/components/RangeSlider';
 import { Dialog } from '../../src/components/Dialog';
-import { AsciiOrb } from '../../src/components/AsciiOrb';
-import { ParticleText } from '../../src/components/ParticleText';
-import { AsciiImage } from '../../src/components/AsciiImage';
 import { BlendPad } from '../../src/components/BlendPad';
 import { BeatGrid } from '../../src/components/BeatGrid';
 import { EditReview } from '../../src/components/EditReview';
@@ -242,9 +239,6 @@ const FIXTURES: Fixture[] = [
   { id: 'password-field', element: <PasswordField label="Password" /> },
   { id: 'code-block', element: <CodeBlock code="const a = 1;" /> },
   { id: 'rating', element: <Rating label="Rating" /> },
-  { id: 'ascii-orb', element: <AsciiOrb /> },
-  { id: 'particle-text', element: <ParticleText text="Type" /> },
-  { id: 'ascii-image', element: <AsciiImage src="/sample.png" alt="Sketch" /> },
   { id: 'flip-clock', element: <FlipClock /> },
   { id: 'blend-pad', element: <BlendPad labels={['A', 'B', 'C', 'D']} /> },
   { id: 'beat-grid', element: <BeatGrid /> },

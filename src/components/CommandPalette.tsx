@@ -27,7 +27,6 @@ export const DEFAULT_COMMANDS: PaletteCommand[] = [
   { id: 'go-prompt-box', label: 'PromptBox', group: 'Input', keywords: 'prompt input' },
   { id: 'go-thinking-trace', label: 'ThinkingTrace', group: 'Input', keywords: 'thinking loading progress' },
   { id: 'go-chat-stream', label: 'ChatStream', group: 'Input', keywords: 'chat messages' },
-  { id: 'go-squircle-reel-card', label: 'SquircleReelCard', group: 'Media', keywords: 'card reel video' },
   { id: 'go-filmstrip-scrubber', label: 'FilmstripScrubber', group: 'Media', keywords: 'timeline scrub' },
   { id: 'go-stage-capsule', label: 'StageCapsule', group: 'Media', keywords: 'controls transport' },
   { id: 'go-trace-sidebar', label: 'TraceSidebar', group: 'Shell', keywords: 'nav sidebar' },
@@ -63,7 +62,7 @@ export const DEFAULT_COMMANDS: PaletteCommand[] = [
   { id: 'copy-link', label: 'Copy link', group: 'Actions' },
 ];
 
-/** Subsequence match: "sqrc" → "SquircleReelCard". Returns null on no match. */
+/** Subsequence match: "flsc" → "FilmstripScrubber". Returns null on no match. */
 function subsequenceScore(query: string, target: string): number | null {
   if (!query) return 0;
   const q = query.toLowerCase();

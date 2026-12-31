@@ -157,55 +157,6 @@ function pinwheel({ base, field, h, random }) {
   });
 }
 
-function saturn({ base, field, h, random }) {
-  // The text conversion sees luminance. Separate the rings and leave a
-  // dark gap between them and the lit hemisphere, even after downsampling.
-  base(114, 462, 895, 43, [GRAPHITE_INK.night, GRAPHITE_INK.shadow, GRAPHITE_INK.marine]);
-  field(mark => {
-    const tilt = -0.375;
-    const c = cos(tilt), s = sin(tilt);
-    const paint = (x, y, tone, size) => mark(505 + c * x - s * y, h / 2 + s * x + c * y, tone, 1, size);
-    function orbit(front) {
-      for (let j = 0; j < 460; j++) {
-        const r = 232 + j / 2;
-        if ((r > 258 && r < 269) || (r > 368 && r < 391) || (r > 435 && r < 451)) continue;
-        const path = 0.59 + 0.24 * sin(r / 19) + 0.118 * sin(r * 0.49);
-        for (let i = 0; i < 1650; i++) {
-          const a = i * PI / 1650 + (front ? 0 : PI);
-          const x = cos(a), y = sin(a);
-          const breakup = max(0, sin(4 * a + r * 0.036)) ** 4;
-          const rough = max(breakup, abs(r - 345) / 143);
-          if (rough * rough * 0.968 > random() && abs(r - 450) > 2.25) continue;
-          const drift = (random() - 0.5) * rough ** 3 * min(1, abs(r - 450) / 14);
-          const shade = r < 238 || r > 447 || j % 57 < 5 ? 0.962 : path - 0.216 * cos(a * 2.8 + 0.35);
-          paint((r + 54 * drift) * x, r * y * 0.187 + drift * 29, shade, 1.49);
-        }
-      }
-    }
-    orbit(false);
-    for (let j = 0; j <= 700; j++) {
-      const latitude = PI * (j / 700 - 0.5);
-      const r = cos(latitude);
-      const latitudeY = sin(latitude);
-      for (let i = 0; i <= 940; i++) {
-        const meridian = PI * (i / 470 - 1);
-        const x = r * sin(meridian), z = r * cos(meridian);
-        const y = latitudeY * 0.978 + z * 0.208;
-        const normal = z * 0.978 - latitudeY * 0.208;
-        if (normal < -0.01) continue;
-        const light = 0.29 * z - 0.57 * x - 0.735 * latitudeY;
-        const belt = sin(41 * latitude + 0.89 * sin(5 * meridian - 3 * latitude));
-        const texture = max(0, cos(13 * latitude + meridian * 1.28) - 0.12) ** 2;
-        const spray = texture * (random() - 0.5) * 0.52;
-        const tone = 0.49 + light * 0.49 + 0.048 * belt + spray;
-        const line = j % 35 <= 2 || normal < 0.113;
-        paint(x * 189, y * 189, line ? 0.945 - 0.23 * light : tone, line ? 2.8 : 1.89);
-      }
-    }
-    orbit(true);
-  });
-}
-
 function fold({ base, field, random }) {
   base(385, 396, 1003, 92, [night, shadow, marine, cobalt]);
   field(mark => {
@@ -282,7 +233,6 @@ export const media = {
   'viewfinder': portals,
   'draft': pinwheel,
   'draft-tall': pinwheel,
-  'saturn': saturn,
   'studio': fold,
   'nocturne': moon,
 };

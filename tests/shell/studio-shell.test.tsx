@@ -76,11 +76,11 @@ function rail(): HTMLElement {
 }
 
 describe('library index through the app route', () => {
-  it('renders one card per library entry, grouped by the five sections', async () => {
+  it('renders one card per library entry, grouped by the four sections', async () => {
     await openLibrary();
     await waitForLibraryCards();
     const sections = document.querySelectorAll('[data-library-section]');
-    expect(sections.length).toBe(5);
+    expect(sections.length).toBe(4);
     expect(document.body.textContent).toContain(`${LIBRARY_TOTAL} library items`);
   });
 
@@ -331,14 +331,14 @@ describe('spec detail routes', () => {
 
   it('renders build notes for a plate', async () => {
     renderShell();
-    await navigate('#section=illustrations&item=layer-stack&view=spec');
+    await navigate('#section=motion&item=grid-background&view=spec');
 
     await waitFor(() =>
-      expect(document.querySelector('[data-spec-section="layer-stack"]')).not.toBeNull(),
+      expect(document.querySelector('[data-spec-section="grid-background"]')).not.toBeNull(),
     );
     expect(screen.getByText('Build notes')).toBeTruthy();
-    const layer = findLibraryEntry('illustrations', 'layer-stack')!;
-    expect(screen.getByText(layer.notes!)).toBeTruthy();
+    const plate = findLibraryEntry('motion', 'grid-background')!;
+    expect(screen.getByText(plate.notes!)).toBeTruthy();
   });
 
   it('moves a plate between Stage and Notes from the view segment', async () => {

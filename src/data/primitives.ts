@@ -10,8 +10,6 @@ import type {
 import prism from '../assets/prism.webp';
 import monolith from '../assets/monolith.webp';
 import caustic from '../assets/caustic.webp';
-import type { Option } from '../types/option';
-import type { AsciiOrbProps } from '../components/AsciiOrb';
 import { NEW_PRIMITIVE_META } from './registry/new-primitives';
 import { AGENTS_RUNS_SPECS } from './specs/agents-runs';
 import { AGENT_VIEWS_SPECS } from './specs/agent-views';
@@ -61,14 +59,6 @@ const BASE_META: PrimitiveMetaSeed[] = [
     summary: 'Clean conversation thread with inline steps and image chips.',
     available: true,
     keys: '↵ send',
-  },
-  {
-    id: 'squircle-reel-card',
-    name: 'SquircleReelCard',
-    category: 'STAGE & MEDIA',
-    summary: 'Framed 16:9 and 9:16 video card with hover playback.',
-    available: true,
-    keys: '↵ play / pause',
   },
   {
     id: 'filmstrip-scrubber',
@@ -385,50 +375,6 @@ const BASE_SPECS: Record<Exclude<PrimitiveId, NewPrimitiveId>, PrimitiveSpec> = 
     notes:
       'Requests align right. Agent replies keep their trace steps and media chips together on the left. Enter sends a turn and Shift+Enter inserts a line break. The transcript follows growing streamed text while pinned to the latest turn, and Latest returns after scrolling away. Stop appears while a turn is streaming.',
   },
-  'squircle-reel-card': {
-    props: [
-      { name: 'preset', type: 'ReelPreset', default: 'REEL_PRESETS[0]', description: 'Media source and metadata.' },
-      {
-        name: 'aspectRatio',
-        type: "'16:9' | '9:16'",
-        default: "'16:9'",
-        description: 'Viewport ratio; the bezel reflows around it.',
-      },
-      { name: 'stagePlaying', type: 'boolean', default: 'false', description: 'Externally driven transport.' },
-      { name: 'onTogglePlay', type: '() => void', description: 'Connects playback requests on the frame to the external transport.' },
-      {
-        name: 'preferProcedural',
-        type: 'boolean',
-        default: 'false',
-        description: 'Forces the canvas light study instead of the mp4 stream.',
-      },
-      { name: 'showCaption', type: 'boolean', default: 'true', description: 'Plinth metadata line below the bezel.' },
-      {
-        name: 'seekMs',
-        type: 'number',
-        description: 'External playhead in milliseconds; maps onto the media duration.',
-      },
-      {
-        name: 'durationMs',
-        type: 'number',
-        default: '6000',
-        description: 'Logical timeline length used to map seekMs and onTimeUpdate.',
-      },
-      {
-        name: 'onTimeUpdate',
-        type: '(ms: number) => void',
-        description: 'Emits playback progress in milliseconds while the card plays.',
-      },
-      {
-        name: 'variant',
-        type: "'framed' | 'bare'",
-        default: "'framed'",
-        description: 'Framed draws the bezel; bare drops it when the card sits inside a larger frame.',
-      },
-    ],
-    notes:
-      'Hover previews the reel. Click, Space or Enter toggles playback. With reduced motion, only explicit playback runs. The canvas also appears while the video loads or when a source fails.',
-  },
   'filmstrip-scrubber': {
     props: [
       { name: 'frames', type: 'FilmstripFrame[]', description: 'Ordered keyframe thumbnails.' },
@@ -513,7 +459,7 @@ const BASE_SPECS: Record<Exclude<PrimitiveId, NewPrimitiveId>, PrimitiveSpec> = 
       { name: 'onRun', type: '(command: PaletteCommand) => void', description: 'Fires on Enter.' },
     ],
     notes:
-      'Search names, categories and keywords. Name abbreviations also work, such as “sqrc” for SquircleReelCard. Arrow keys wrap through results.',
+      'Search names, categories and keywords. Name abbreviations also work, such as “flsc” for FilmstripScrubber. Arrow keys wrap through results.',
   },
   'tactile-button': {
     props: [
@@ -845,11 +791,6 @@ export const PRIMITIVE_SPECS: Record<PrimitiveId, PrimitiveSpec> = {
   ...NEW_SPECS,
 };
 
-export const VOICE_MODES: Option<NonNullable<AsciiOrbProps['state']>>[] = [
-  { value: 'idle', label: 'Idle' }, { value: 'listening', label: 'Listen' },
-  { value: 'thinking', label: 'Think' }, { value: 'speaking', label: 'Speak' },
-];
-
 export interface PromptAttachment {
   id: string;
   label: string;
@@ -919,39 +860,6 @@ export const DEFAULT_THINKING_STEPS: ThinkingStepItem[] = [
     detail: '',
     durationMs: 540,
     status: 'pending',
-  },
-];
-
-export interface ReelPreset {
-  id: string;
-  title: string;
-  spec: string;
-  durationLabel: string;
-  videoSrc?: string;
-  proceduralScene: 'obsidian-prism' | 'orbital-rings' | 'monolith-sweep';
-}
-
-export const REEL_PRESETS: ReelPreset[] = [
-  {
-    id: 'neural-prism',
-    title: 'Glass Card Launch',
-    spec: '16:9 · 16s',
-    durationLabel: '00:16',
-    proceduralScene: 'obsidian-prism',
-  },
-  {
-    id: 'kinetic-transformer',
-    title: 'Kinetic Product Tour',
-    spec: '16:9 · 16s',
-    durationLabel: '00:16',
-    proceduralScene: 'orbital-rings',
-  },
-  {
-    id: 'apollo-monolith',
-    title: 'Terminal Release Clip',
-    spec: '9:16 · 20s',
-    durationLabel: '00:20',
-    proceduralScene: 'monolith-sweep',
   },
 ];
 

@@ -1,7 +1,6 @@
 import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 import type {
   BlockId,
-  IllustrationId,
   LibrarySection,
   MotionId,
   ScreenId,
@@ -13,12 +12,6 @@ const UsageDashboard = lazy(async () => ({ default: (await import('../screens/Us
 const KpiBoard = lazy(async () => ({ default: (await import('../blocks/KpiBoard')).KpiBoard }));
 const MissionTimeline = lazy(async () => ({ default: (await import('../blocks/MissionTimeline')).MissionTimeline }));
 const AgentOverview = lazy(async () => ({ default: (await import('../blocks/AgentOverview')).AgentOverview }));
-const AgentTeam = lazy(async () => ({ default: (await import('../illustrations/AgentTeam')).AgentTeam }));
-const IntegrationFlow = lazy(async () => ({ default: (await import('../illustrations/IntegrationFlow')).IntegrationFlow }));
-const LayerStack = lazy(async () => ({ default: (await import('../illustrations/LayerStack')).LayerStack }));
-const InspectComposer = lazy(async () => ({ default: (await import('../illustrations/InspectComposer')).InspectComposer }));
-const VoiceCapture = lazy(async () => ({ default: (await import('../illustrations/VoiceCapture')).VoiceCapture }));
-const ModelWheel = lazy(async () => ({ default: (await import('../illustrations/ModelWheel')).ModelWheel }));
 const GridBackground = lazy(async () => ({ default: (await import('../motion/GridBackground')).GridBackground }));
 const NumberTicker = lazy(async () => ({ default: (await import('../motion/NumberTicker')).NumberTicker }));
 const TextReveal = lazy(async () => ({ default: (await import('../motion/TextReveal')).TextReveal }));
@@ -54,15 +47,6 @@ const BLOCK_COMPONENTS: Record<BlockId, PlateComponent> = {
   'kpi-board': KpiBoard,
   'mission-timeline': MissionTimeline,
   'agent-overview': AgentOverview,
-};
-
-const ILLUSTRATION_COMPONENTS: Record<IllustrationId, PlateComponent> = {
-  'agent-team': AgentTeam,
-  'integration-flow': IntegrationFlow,
-  'layer-stack': LayerStack,
-  'inspect-composer': InspectComposer,
-  'voice-capture': VoiceCapture,
-  'model-wheel': ModelWheel,
 };
 
 const MOTION_COMPONENTS: Record<MotionId, PlateComponent> = {
@@ -110,17 +94,6 @@ export function LibraryStage({ section, id, preview = false }: LibraryStageProps
         <PageFrame id={id}>
           <PlateContent component={Component} />
         </PageFrame>
-      </div>
-    );
-  }
-  if (section === 'illustrations') {
-    const Component = ILLUSTRATION_COMPONENTS[id as IllustrationId];
-    if (!Component) return null;
-    return (
-      <div className="relative my-auto w-full max-w-[760px]">
-        <PlateFrame id={id} ratio="16 / 10">
-          <PlateContent component={Component} />
-        </PlateFrame>
       </div>
     );
   }

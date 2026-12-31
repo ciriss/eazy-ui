@@ -5,21 +5,17 @@ import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import {
   CHAT_TRANSCRIPT,
   FILMSTRIP_DURATION_MS,
-  REEL_PRESETS,
+  FILMSTRIP_FRAMES,
   type ChatMessage,
 } from '../data/primitives';
 import type { AspectRatioMode } from '../types/studio';
 import { ChatStream } from './ChatStream';
 import { FilmstripScrubber, ScrubberTransport } from './FilmstripScrubber';
-import { SegmentedControl } from './SegmentedControl';
-import { SquircleReelCard, makeStudyFrames } from './SquircleReelCard';
 
 export interface ComposedShowcaseProps {
   aspectRatio: AspectRatioMode;
   onAspectRatioChange: (ratio: AspectRatioMode) => void;
 }
-
-const PRESET_SLUGS = ['Prism', 'Orbit', 'Stack'];
 
 export function ComposedShowcase({
   aspectRatio,
@@ -28,11 +24,15 @@ export function ComposedShowcase({
   const reducedMotion = useStudioReducedMotion();
   const [playing, setPlaying] = useState(false);
   const [playheadMs, setPlayheadMs] = useState(2600);
-  const [presetIndex, setPresetIndex] = useState(0);
   const [transcript, setTranscript] = useState<ChatMessage[]>(CHAT_TRANSCRIPT);
 
-  const preset = REEL_PRESETS[presetIndex];
-  const frames = useMemo(() => makeStudyFrames(preset.proceduralScene, aspectRatio), [preset, aspectRatio]);
+  const frames = FILMSTRIP_FRAMES;
+  const frameIndex = Math.min(
+    frames.length - 1,
+    Math.max(0, Math.floor((playheadMs / FILMSTRIP_DURATION_MS) * frames.length)),
+  );
+  const preview = frames[frameIndex];
+  const previewSrc = useMemo(() => preview?.thumbUrl ?? '', [preview]);
 
   const handleDispatch = (prompt: string) => {
     setTranscript((prev) => [
@@ -91,31 +91,21 @@ export function ComposedShowcase({
         <div className="compose-editor">
           <div className="flex flex-col items-center gap-3">
             <ForcedState state={forcedState === 'hover' || forcedState === 'active' ? forcedState : 'default'}>
-              <SquircleReelCard
-                preset={preset}
-                preferProcedural
-                aspectRatio={aspectRatio}
-                stagePlaying={playing}
-                onTogglePlay={() => setPlaying((previous) => !previous)}
-                seekMs={playheadMs}
-                durationMs={FILMSTRIP_DURATION_MS}
-                onTimeUpdate={setPlayheadMs}
-                className="max-w-[560px]"
-                showCaption={false}
-              />
+              <figure
+                className="panel m-0 w-full max-w-[560px] overflow-hidden rounded-[var(--r-lg)] bg-[var(--bg-media)]"
+                data-aspect={aspectRatio}
+              >
+                {previewSrc ? (
+                  <img
+                    src={previewSrc}
+                    alt={preview?.label ?? 'Timeline frame'}
+                    className="block aspect-video w-full object-cover"
+                  />
+                ) : null}
+              </figure>
             </ForcedState>
 
             <div className="flex flex-wrap items-center justify-center gap-2">
-              <SegmentedControl<number>
-                ariaLabel="Stage reel preset"
-                size="sm"
-                value={presetIndex}
-                onChange={setPresetIndex}
-                options={REEL_PRESETS.map((_, index) => ({
-                  value: index,
-                  label: `0${index + 1} ${PRESET_SLUGS[index]}`,
-                }))}
-              />
               <ScrubberTransport
                 playing={playing}
                 onToggle={() => setPlaying((prev) => !prev)}
@@ -134,7 +124,7 @@ export function ComposedShowcase({
                   setPlaying(false);
                 }}
                 durationMs={FILMSTRIP_DURATION_MS}
-                className={aspectRatio === '9:16' ? 'compose-scrubber compose-portrait' : 'compose-scrubber'}
+                className="compose-scrubber"
               />
             </ForcedState>
           </div>

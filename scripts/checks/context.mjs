@@ -36,7 +36,6 @@ export const INTERNAL_COMPONENT_MODULES = new Set([
   'RevisionStack.tsx',
   'RunControls.tsx',
   'SourceMap.tsx',
-  'SquircleReelCard.tsx',
   'StageCapsule.tsx',
   'TasteDnaCard.tsx',
   'ThinkingTrace.tsx',
@@ -214,17 +213,11 @@ export function buildContext() {
   const sectionUnions = {
     screens: parseStringUnion(libraryTypesSource, 'ScreenId'),
     blocks: parseStringUnion(libraryTypesSource, 'BlockId'),
-    illustrations: parseStringUnion(libraryTypesSource, 'IllustrationId'),
     motion: parseStringUnion(libraryTypesSource, 'MotionId'),
   };
   const sectionItems = {
     screens: parseSectionItems(libraryDataSource, 'src/data/library.ts', 'export const SCREEN_ITEMS'),
     blocks: parseSectionItems(libraryDataSource, 'src/data/library.ts', 'export const BLOCK_ITEMS'),
-    illustrations: parseSectionItems(
-      libraryDataSource,
-      'src/data/library.ts',
-      'export const ILLUSTRATION_ITEMS',
-    ),
     motion: parseSectionItems(libraryDataSource, 'src/data/library.ts', 'export const MOTION_ITEMS'),
   };
 

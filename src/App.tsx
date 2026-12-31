@@ -64,7 +64,6 @@ const LIBRARY_SECTIONS: LibrarySection[] = [
   'components',
   'screens',
   'blocks',
-  'illustrations',
   'motion',
 ];
 
@@ -441,7 +440,7 @@ function StudioShell() {
 
   const paletteCommands = useMemo<PaletteCommand[]>(() => {
     const entryCommands = (
-      ['components', 'screens', 'blocks', 'illustrations', 'motion'] as LibrarySection[]
+      ['components', 'screens', 'blocks', 'motion'] as LibrarySection[]
     ).flatMap((section) =>
       entriesForSection(section).map((entry) => ({
         id: `open::${section}::${entry.id}`,
@@ -532,9 +531,8 @@ function StudioShell() {
   const capsuleView: StudioViewMode =
     route.view === 'stage' ? 'stage' : route.view === 'spec' ? 'spec' : 'composed';
   const showDock = isComponent && !isStageCapsuleSpecimen;
-  const showTransport = route.view === 'stage' && componentId === 'squircle-reel-card';
-  const showRatio = isComposed || (route.view === 'stage' &&
-    (showTransport || componentId === 'contact-sheet' || componentId === 'export-sheet'));
+  const showRatio = route.view === 'stage' &&
+    (componentId === 'contact-sheet' || componentId === 'export-sheet');
 
   return (
     <div
@@ -864,7 +862,7 @@ function StudioShell() {
           <div className="dock-fade">
             <StageCapsule
               isPlaying={stagePlaying}
-              onTogglePlay={showTransport ? () => setStagePlaying((previous) => !previous) : undefined}
+              onTogglePlay={undefined}
               aspectRatio={aspectRatio}
               onAspectRatioChange={showRatio ? setAspectRatio : undefined}
               viewMode={capsuleView}

@@ -25,7 +25,7 @@ export interface LibraryRailProps {
 }
 
 /**
- * The studio navigation: library entry, the five sections, and the current
+ * The studio navigation: library entry, the four sections, and the current
  * section's items grouped by category. Everything lives in one rail so the
  * stage keeps the remaining width; on mobile the same rail becomes the drawer.
  *

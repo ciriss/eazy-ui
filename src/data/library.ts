@@ -1,7 +1,6 @@
 import { CATEGORY_LABELS, STUDIO_PRIMITIVES } from './primitives';
 import type {
   BlockId,
-  IllustrationId,
   LibraryEntry,
   LibrarySection,
   MotionId,
@@ -14,7 +13,6 @@ export const SECTION_LABELS: Record<LibrarySection, string> = {
   components: 'Components',
   screens: 'Screens',
   blocks: 'Blocks',
-  illustrations: 'Illustrations',
   motion: 'Motion',
 };
 
@@ -22,7 +20,6 @@ export const SECTION_ORDER: LibrarySection[] = [
   'components',
   'screens',
   'blocks',
-  'illustrations',
   'motion',
 ];
 
@@ -95,52 +92,6 @@ export const BLOCK_ITEMS: Array<SectionItemMeta<BlockId>> = [
   },
 ];
 
-export const ILLUSTRATION_ITEMS: Array<SectionItemMeta<IllustrationId>> = [
-  {
-    id: 'agent-team',
-    name: 'Agent Team',
-    summary: 'A prompt typing itself, then branching into three named agents with their own tool marks.',
-    notes:
-      'A prompt types once and branches into three agents. Hover over a card to follow its connection.',
-  },
-  {
-    id: 'integration-flow',
-    name: 'Integration Flow',
-    summary: 'Five tools connect to the analysis hub along curved paths.',
-    notes:
-      'Hover over a tool, tap it or use the left and right arrow keys to see which data it supplies.',
-  },
-  {
-    id: 'layer-stack',
-    name: 'Layer Stack',
-    summary: 'Choose a layer to highlight its position in a five-level isometric stack.',
-    notes:
-      'Select a plate or its label to keep the corresponding layer highlighted. The up and down arrow keys cycle through the stack.',
-  },
-  {
-    id: 'inspect-composer',
-    name: 'Inspect Composer',
-    summary:
-      'Inspect the three rows of a prompt composer on a measured grid.',
-    notes:
-      'Move over the message, toolbar or footer to read the row height in the illustration. The up and down arrow keys cycle through the three rows.',
-  },
-  {
-    id: 'voice-capture',
-    name: 'Voice Capture',
-    summary: 'A dictation panel with a running timer and a playhead crossing the waveform.',
-    notes:
-      'The illustration uses 54 generated bars. The playhead and the elapsed time stay in sync. Reduced motion holds both still.',
-  },
-  {
-    id: 'model-wheel',
-    name: 'Model Wheel',
-    summary: 'A wheel for choosing a model by name and specialty.',
-    notes:
-      'Tap a model, drag the wheel or move one row at a time with the arrow keys. Home and End select the first and last models.',
-  },
-];
-
 export const MOTION_ITEMS: Array<SectionItemMeta<MotionId>> = [
   {
     id: 'grid-background',
@@ -189,7 +140,6 @@ export const MOTION_ITEMS: Array<SectionItemMeta<MotionId>> = [
 export const SECTION_ITEMS: Record<Exclude<LibrarySection, 'components'>, SectionItemMeta<SectionItemId>[]> = {
   screens: SCREEN_ITEMS,
   blocks: BLOCK_ITEMS,
-  illustrations: ILLUSTRATION_ITEMS,
   motion: MOTION_ITEMS,
 };
 
@@ -234,7 +184,6 @@ export const LIBRARY_SECTION_COUNTS: Record<LibrarySection, number> = {
   components: STUDIO_PRIMITIVES.length,
   screens: SCREEN_ITEMS.length,
   blocks: BLOCK_ITEMS.length,
-  illustrations: ILLUSTRATION_ITEMS.length,
   motion: MOTION_ITEMS.length,
 };
 

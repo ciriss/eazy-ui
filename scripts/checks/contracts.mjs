@@ -216,7 +216,7 @@ export function runContractChecks(report, ctx) {
   for (const { match } of findAll(ctx.indexSource, /\b(STATE_OPTIONS|LIBRARY_ENTRIES|DEFAULT_[A-Z_]+)\b/g)) {
     d5Findings.push({ ok: false, label: `src/index.ts: studio registry or demo data '${match[1]}' must not be public` });
   }
-  for (const { match } of findAll(ctx.indexSource, /from\s+'(\.\/(?:screens|blocks|illustrations|motion|data\/library|data\/primitives|types\/library|types\/studio|hooks|context\/MotionPreferenceContext)\/?[^']*)'/g)) {
+  for (const { match } of findAll(ctx.indexSource, /from\s+'(\.\/(?:screens|blocks|motion|data\/library|data\/primitives|types\/library|types\/studio|hooks|context\/MotionPreferenceContext)\/?[^']*)'/g)) {
     d5Findings.push({ ok: false, label: `src/index.ts: studio-only module '${match[1]}' must not be public` });
   }
   report.check(
@@ -375,12 +375,11 @@ export function runContractChecks(report, ctx) {
       passSummary: `${ids.length - SIX_STATE_EXEMPT_MODULES.size} primitive modules read useForcedState() and expose it; no src/components props declare forcedState; ${exemptionEvidence.join('; ')}`,
     }),
   );
-  // D9 — the four non-component sections: ids, metadata and plate modules are
+  // D9 — the three non-component sections: ids, metadata and plate modules are
   // complete and unique across the whole library.
   const SECTION_MODULE_DIRS = {
     screens: 'src/screens',
     blocks: 'src/blocks',
-    illustrations: 'src/illustrations',
     motion: 'src/motion',
   };
   const pascal = (id) =>
@@ -445,7 +444,7 @@ export function runContractChecks(report, ctx) {
     'D9',
     'library sections: id unions, metadata, plate modules and central stage registration are complete',
     aggregate(d9Findings, {
-      passSummary: `${Object.values(ctx.sectionUnions).reduce((total, list) => total + list.length, 0)} section items across screens/blocks/illustrations/motion; ${registeredPlateIds.length} plates registered; library total derived`,
+      passSummary: `${Object.values(ctx.sectionUnions).reduce((total, list) => total + list.length, 0)} section items across screens/blocks/motion; ${registeredPlateIds.length} plates registered; library total derived`,
     }),
   );
 

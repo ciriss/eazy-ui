@@ -1,5 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { INK } from '../../artwork/optics';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { REVIEWERS } from '../demo/reviewers';
 import { Surface } from './Surface';
 import { ArrowRight, DownloadSimple, Folder, ImageSquare, X } from '@phosphor-icons/react';
@@ -21,11 +20,9 @@ import { PasswordField } from '../../components/PasswordField';
 import { Rating } from '../../components/Rating';
 import { SplitPane } from '../../components/SplitPane';
 import { TimeRange } from '../../components/TimeRange';
-import { AsciiOrb } from '../../components/AsciiOrb';
-import { SelectField } from '../../components/SelectField';
 import cut from '../../assets/cut.webp';
 import projectCover from '../../assets/project.webp';
-import { createFilmstripFrame, VOICE_MODES } from '../../data/primitives';
+import { createFilmstripFrame } from '../../data/primitives';
 import type { StageRendererMap, StageRendererProps } from './types';
 
 type GeneralId = 'combobox' | 'date-range-picker' | 'file-dropzone' | 'pin-input' | 'breadcrumbs' | 'color-picker' | 'range-slider' | 'dialog'
@@ -192,31 +189,19 @@ function FileStage({ preview }: StageRendererProps) {
   );
 }
 
-const voicePrint = {
-  background: `linear-gradient(48deg, ${INK.night} 14%, ${INK.marine}, ${INK.cobalt})`,
-  '--voice-shadow': INK.lapis,
-  '--voice-blue': INK.azure,
-  '--voice-edge': INK.frost,
-  '--voice-light': INK.snow,
-} as CSSProperties;
-
 function SplitStage() {
-  const [title, setTitle] = useState('Pulse');
-  const [mode, setMode] = useState(VOICE_MODES[0].value);
+  const [selected, setSelected] = useState('cover.css');
   return (
-    <div className="panel w-full max-w-[612px] overflow-hidden rounded-[var(--r-lg)]">
-      <SplitPane label="Title editor" defaultValue={45}
+    <div className="panel h-[420px] w-full max-w-[612px] overflow-hidden rounded-[var(--r-lg)] [&>.split-pane]:h-full">
+      <SplitPane label="Project files" defaultValue={45}
         first={
-          <div className="voice-editor flex h-full flex-col justify-center gap-5">
-            <TextField label="Title" defaultValue={title} maxLength={36} onChange={event => setTitle(event.target.value)} />
-            <SelectField label="Mode" value={mode} options={VOICE_MODES}
-              onChange={event => setMode(VOICE_MODES[event.currentTarget.selectedIndex].value)} />
+          <div className="h-full overflow-auto p-4">
+            <FileTree items={project} label="Project files" defaultExpanded={['src', 'styles']} value={selected} onChange={setSelected} />
           </div>
         }
         second={
-          <div className="voice-print" style={voicePrint}>
-            <AsciiOrb variant="spectrum" state={mode} />
-            <strong className="line-clamp-3 wrap-anywhere">{title}</strong>
+          <div className="h-full min-w-0 overflow-auto bg-[var(--bg-panel)] p-4">
+            <CodeBlock filename={selected} code={sources[selected]} />
           </div>
         } />
     </div>

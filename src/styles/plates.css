@@ -2,33 +2,6 @@
   container: study / inline-size;
   background: var(--bg-sunken);
 }
-.diagram {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  user-select: none;
-  background: var(--bg-sunken);
-}
-.diagram::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, var(--line-strong) 0.8px, transparent 1px) center / 14px 14px;
-  mask-image: radial-gradient(ellipse, black, transparent 84%);
-}
-.diagram:focus-visible {
-  outline: 1.5px solid var(--focus-ink);
-  outline-offset: -3px;
-  border-radius: inherit;
-}
-.diagram .paper {
-  filter: drop-shadow(0 10px 12px color-mix(in srgb, var(--shadow-color) 20%, transparent));
-}
-.diagram[data-library-item="inspect-composer"]::before {
-  background: linear-gradient(var(--line-soft) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
-  background-size: 4.2cqw 4.2cqw;
-}
 
 .motion-study {
   position: relative;

@@ -6,7 +6,6 @@ import { ContactSheet } from '../../src/components/ContactSheet';
 import { FilmstripScrubber } from '../../src/components/FilmstripScrubber';
 import { FocalPoint } from '../../src/components/FocalPoint';
 import { ImageCropper } from '../../src/components/ImageCropper';
-import { SquircleReelCard } from '../../src/components/SquircleReelCard';
 
 const STATES = ['default', 'hover', 'focus-visible', 'active', 'loading', 'disabled'] as const;
 
@@ -16,7 +15,6 @@ function frameOf(container: HTMLElement) {
 
 describe('Slice A shared media frame', () => {
   it.each([
-    ['SquircleReelCard', <SquircleReelCard />],
     ['FilmstripScrubber', <FilmstripScrubber />],
     ['ContactSheet', <ContactSheet />],
     ['BeforeAfterCurtain', <BeforeAfterCurtain />],
@@ -75,10 +73,10 @@ describe('ImageCropper and FocalPoint recovery', () => {
 });
 
 describe('Slice A forced states', () => {
-  it.each(STATES)('SquircleReelCard exposes data-state=%s', (state) => {
+  it.each(STATES)('FilmstripScrubber exposes data-state=%s', (state) => {
     const { container } = render(
       <ForcedState state={state}>
-        <SquircleReelCard />
+        <FilmstripScrubber />
       </ForcedState>,
     );
     expect(container.querySelector(`[data-state="${state}"]`)).not.toBeNull();
