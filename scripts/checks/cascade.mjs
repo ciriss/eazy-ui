@@ -49,11 +49,6 @@ const FOCUS_MEDIA_ALLOWLIST = [
     reason: 'dark-media crop frame active outline on --bg-media',
   },
   {
-    file: 'src/styles/general.css',
-    needle: 'outline: 2px solid var(--media-ice)',
-    reason: 'dark-media crop frame focus outline on --bg-media',
-  },
-  {
     file: 'src/styles/studio.css',
     needle: 'outline: 2px solid var(--sky-paper)',
     reason: 'catalog cover search uses print-paper contrast, not the studio focus ring',
@@ -68,7 +63,6 @@ const ROUND_ALLOWLIST = [
   { file: 'src/components/TagInput.tsx', reason: 'avatar chips keep a capsule outline' },
   { file: 'src/studio/LibraryRail.tsx', reason: 'studio motion switch track and thumb' },
   { file: 'src/index.css', reason: 'scrollbars and the daylight theme switch track' },
-  { file: 'src/styles/tools.css', reason: 'FocalPoint lens mark stays circular' },
   { file: 'src/styles/charts.css', reason: 'usage-ring grain mask is a circular sweep' },
 ];
 
