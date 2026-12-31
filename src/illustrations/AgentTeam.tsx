@@ -2,7 +2,9 @@ import probe from '../assets/probe.webp';
 import folio from '../assets/folio.webp';
 import facet from '../assets/facet.webp';
 import { useEffect, useId, useState } from 'react';
+import { DIAGRAM_PAINT, DIAGRAM_RADIUS, DIAGRAM_STROKE } from '../artwork/optics';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
+import { PlateSvg } from './plate';
 
 const PROMPT = 'Plan the pricing page release';
 const TYPE_MS = 12;
@@ -12,43 +14,46 @@ type ToolKind = 'search' | 'globe' | 'doc' | 'pen' | 'check' | 'split';
 interface AgentSpec {
   name: string;
   portrait: string;
-  color: string;
   role: string;
   tools: [ToolKind, ToolKind];
 }
 
 const AGENTS: AgentSpec[] = [
-  { name: 'Mira', portrait: probe, color: 'var(--viz-2)', role: 'Research', tools: ['search', 'globe'] },
-  { name: 'Theo', portrait: folio, color: 'var(--accent-ink)', role: 'Draft', tools: ['doc', 'pen'] },
-  { name: 'Noor', portrait: facet, color: 'var(--viz-1)', role: 'Review', tools: ['check', 'split'] },
+  { name: 'Mira', portrait: probe, role: 'Research', tools: ['search', 'globe'] },
+  { name: 'Theo', portrait: folio, role: 'Draft', tools: ['doc', 'pen'] },
+  { name: 'Noor', portrait: facet, role: 'Review', tools: ['check', 'split'] },
 ];
 
 const CARD_W = 200;
 const CARD_H = 136;
 const CARD_TOP = 244;
 const CARD_CENTERS = [160, 380, 600];
+const PROMPT_BOX = { x: 176, y: 92, w: 408, h: 66 };
+const BRANCH_Y = 200;
+
 function ToolGlyph({ kind }: { kind: ToolKind }) {
   const stroke = {
     fill: 'none',
-    stroke: 'var(--ink-3)',
-    strokeWidth: 1.3,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
-  };
+    stroke: DIAGRAM_PAINT.ink3,
+    strokeWidth: DIAGRAM_STROKE.primary,
+    strokeLinecap: DIAGRAM_STROKE.strokeLinecap,
+    strokeLinejoin: DIAGRAM_STROKE.strokeLinejoin,
+    vectorEffect: DIAGRAM_STROKE.vectorEffect,
+  } as const;
   switch (kind) {
     case 'search':
       return (
         <g {...stroke}>
-          <circle cx="8" cy="7.6" r="4.4" />
+          <rect x="3.4" y="3.2" width="8.2" height="8.2" rx="1" />
           <line x1="11.2" y1="10.8" x2="14" y2="13.6" />
         </g>
       );
     case 'globe':
       return (
         <g {...stroke}>
-          <circle cx="8" cy="8" r="5.3" />
-          <ellipse cx="8" cy="8" rx="2.3" ry="5.3" />
-          <line x1="2.9" y1="8" x2="13.1" y2="8" />
+          <rect x="2.6" y="2.6" width="10.8" height="10.8" rx="1" />
+          <line x1="8" y1="2.6" x2="8" y2="13.4" />
+          <line x1="2.6" y1="8" x2="13.4" y2="8" />
         </g>
       );
     case 'doc':
@@ -77,11 +82,18 @@ function ToolGlyph({ kind }: { kind: ToolKind }) {
         <g {...stroke}>
           <path d="M2.8 5h3.8" />
           <path d="M2.8 11h3.8" />
-          <path d="M6.6 5c2.6 0 3.2 3 6.6 3" />
-          <path d="M6.6 11c2.6 0 3.2-3 6.6-3" />
+          <path d="M6.6 5h3.2v6h3.4" />
+          <path d="M6.6 11h3.2V5" />
         </g>
       );
   }
+}
+
+function branchPath(cx: number) {
+  const startX = PROMPT_BOX.x + PROMPT_BOX.w / 2;
+  const startY = PROMPT_BOX.y + PROMPT_BOX.h;
+  if (cx === startX) return `M${startX} ${startY} V${CARD_TOP}`;
+  return `M${startX} ${startY} V${BRANCH_Y} H${cx} V${CARD_TOP}`;
 }
 
 const CSS = `
@@ -89,13 +101,12 @@ const CSS = `
 .at-prompt { font-size: var(--t-subtitle); font-weight: 500; letter-spacing: -0.02em; fill: var(--ink-1); }
 .at-name { font-size: var(--t-subtitle); font-weight: 600; letter-spacing: -0.02em; fill: var(--ink-1); }
 .at-role { font-size: var(--t-small); fill: var(--ink-3); }
-.at-fade { transition: opacity 300ms var(--ease-out); }
-.at-rise { transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out); }
+.at-fade { transition: opacity var(--dur-slow) var(--ease-out); }
+.at-rise { transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
 .at-draw { transition: stroke-dashoffset 340ms var(--ease-out); }
 
-.at-card { transition: transform 220ms var(--ease-out), opacity 320ms var(--ease-out); }
-.at-card:hover .at-face { transform: translateY(-4px); }
-.at-face { transition: transform 300ms var(--ease-out); }
+.at-card { transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-slow) var(--ease-out); }
+.at-face { transition: transform var(--dur-base) var(--ease-out); }
 
 @keyframes at-blink { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0.1; } }
 .at-caret { animation: at-blink 1s steps(1, end) infinite; }
@@ -140,6 +151,8 @@ export function AgentTeam({ className = '' }: { className?: string }) {
   }, [reducedMotion]);
 
   const cardIn = (index: number) => step >= 4 + index;
+  const sendX = PROMPT_BOX.x + PROMPT_BOX.w - 52;
+  const sendY = PROMPT_BOX.y + 13;
 
   return (
     <div
@@ -151,27 +164,46 @@ export function AgentTeam({ className = '' }: { className?: string }) {
       <style href="ill-agent-team" precedence="default">
         {CSS}
       </style>
-      <svg
-        aria-hidden="true"
-        className="relative h-full w-full"
-        viewBox="0 0 760 475"
-        preserveAspectRatio="xMidYMid meet"
-      >
+      <PlateSvg>
         <defs>
-          <clipPath id={portraitClip} clipPathUnits="objectBoundingBox">
-            <circle cx=".5" cy=".5" r=".5" />
+          <clipPath id={portraitClip} clipPathUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="48" height="48" rx={DIAGRAM_RADIUS.chip} />
           </clipPath>
         </defs>
         <g className="at-fade paper" style={{ opacity: step >= 1 ? 1 : 0 }}>
-          <rect x="176" y="92" width="408" height="66" rx="20" fill="var(--bg-panel)" stroke="var(--line-strong)" />
+          <rect
+            x={PROMPT_BOX.x}
+            y={PROMPT_BOX.y}
+            width={PROMPT_BOX.w}
+            height={PROMPT_BOX.h}
+            rx={DIAGRAM_RADIUS.panel}
+            fill={DIAGRAM_PAINT.panel}
+            stroke={DIAGRAM_PAINT.line}
+            strokeWidth={DIAGRAM_STROKE.primary}
+            vectorEffect={DIAGRAM_STROKE.vectorEffect}
+          />
           <text x="202" y="131" className="at-prompt">
             {PROMPT.slice(0, typed)}
-            {typed < PROMPT.length && <tspan fill="var(--accent)" className="at-caret">|</tspan>}
+            {typed < PROMPT.length && <tspan fill={DIAGRAM_PAINT.accent} className="at-caret">|</tspan>}
           </text>
           <g className="at-rise" style={{ opacity: step >= 2 ? 1 : 0, transform: step >= 2 ? 'none' : 'translateY(4px)' }}>
-            <circle cx="550" cy="125" r="20" fill="var(--accent)" />
-            <path d="M550 133v-16m-7 7 7-7 7 7" fill="none" stroke="var(--ink-on-accent)"
-              strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <rect
+              x={sendX}
+              y={sendY}
+              width="40"
+              height="40"
+              rx={DIAGRAM_RADIUS.control}
+              fill={DIAGRAM_PAINT.accent}
+            />
+            <path
+              d={`M${sendX + 20} ${sendY + 28}v-16m-7 7 7-7 7 7`}
+              fill="none"
+              stroke={DIAGRAM_PAINT.inkOnAccent}
+              strokeWidth={DIAGRAM_STROKE.emphasis}
+              strokeLinecap={DIAGRAM_STROKE.strokeLinecap}
+              strokeLinejoin={DIAGRAM_STROKE.strokeLinejoin}
+              vectorEffect={DIAGRAM_STROKE.vectorEffect}
+            />
           </g>
         </g>
 
@@ -179,18 +211,20 @@ export function AgentTeam({ className = '' }: { className?: string }) {
           <path
             key={cx}
             className="at-draw"
-            d={`M380 158 C380 222 ${cx} 177 ${cx} ${CARD_TOP}`}
-            stroke={AGENTS[index].color}
+            d={branchPath(cx)}
+            stroke={DIAGRAM_PAINT.lineStrong}
             fill="none"
             pathLength="1"
-            strokeWidth="2"
+            strokeWidth={DIAGRAM_STROKE.primary}
+            strokeLinecap={DIAGRAM_STROKE.strokeLinecap}
+            strokeLinejoin={DIAGRAM_STROKE.strokeLinejoin}
+            vectorEffect={DIAGRAM_STROKE.vectorEffect}
             strokeDasharray="1"
             strokeDashoffset={step >= 3 ? 0 : 1}
             style={{ transitionDelay: `${index * 40}ms` }}
           />
         ))}
 
-        {/* Agent cards */}
         {AGENTS.map((agent, index) => {
           const center = CARD_CENTERS[index];
           const x = center - CARD_W / 2;
@@ -204,18 +238,63 @@ export function AgentTeam({ className = '' }: { className?: string }) {
               }}
             >
               <g className="at-face">
-                <rect className="paper" x={x} y={CARD_TOP} width={CARD_W} height={CARD_H} rx="20"
-                  fill="var(--bg-panel)" stroke="var(--line-strong)" />
-                <circle cx={center} cy={CARD_TOP} r="5" fill={agent.color} stroke="var(--bg-panel)" strokeWidth="2" />
-                <image x={x + 18} y={CARD_TOP + 23} width="48" height="48"
-                  href={agent.portrait} clipPath={`url(#${portraitClip})`} />
+                <rect
+                  className="paper"
+                  x={x}
+                  y={CARD_TOP}
+                  width={CARD_W}
+                  height={CARD_H}
+                  rx={DIAGRAM_RADIUS.panel}
+                  fill={DIAGRAM_PAINT.panel}
+                  stroke={DIAGRAM_PAINT.line}
+                  strokeWidth={DIAGRAM_STROKE.primary}
+                  vectorEffect={DIAGRAM_STROKE.vectorEffect}
+                />
+                <rect
+                  x={center - 4}
+                  y={CARD_TOP - 4}
+                  width="8"
+                  height="8"
+                  fill={DIAGRAM_PAINT.panel}
+                  stroke={DIAGRAM_PAINT.lineStrong}
+                  strokeWidth={DIAGRAM_STROKE.primary}
+                  vectorEffect={DIAGRAM_STROKE.vectorEffect}
+                />
+                <g transform={`translate(${x + 18} ${CARD_TOP + 23})`}>
+                  <image width="48" height="48" href={agent.portrait} clipPath={`url(#${portraitClip})`} />
+                  <rect
+                    width="48"
+                    height="48"
+                    rx={DIAGRAM_RADIUS.chip}
+                    fill="none"
+                    stroke={DIAGRAM_PAINT.line}
+                    strokeWidth={DIAGRAM_STROKE.primary}
+                    vectorEffect={DIAGRAM_STROKE.vectorEffect}
+                  />
+                </g>
                 <text x={x + 80} y={CARD_TOP + 43} className="at-name">{agent.name}</text>
                 <text x={x + 80} y={CARD_TOP + 64} className="at-role">{agent.role}</text>
-                <line x1={x + 18} y1={CARD_TOP + 88} x2={x + CARD_W - 18} y2={CARD_TOP + 88} stroke="var(--line)" />
+                <line
+                  x1={x + 18}
+                  y1={CARD_TOP + 88}
+                  x2={x + CARD_W - 18}
+                  y2={CARD_TOP + 88}
+                  stroke={DIAGRAM_PAINT.line}
+                  strokeWidth={DIAGRAM_STROKE.primary}
+                  vectorEffect={DIAGRAM_STROKE.vectorEffect}
+                />
                 <text x={x + 20} y={CARD_TOP + 117} className="at-caption">Tools</text>
                 {agent.tools.map((tool, i) => (
                   <g key={tool} transform={`translate(${x + 128 + i * 30} ${CARD_TOP + 100})`}>
-                    <rect width="24" height="24" rx="6" fill="var(--bg-surface)" stroke="var(--line)" />
+                    <rect
+                      width="24"
+                      height="24"
+                      rx={DIAGRAM_RADIUS.chip}
+                      fill={DIAGRAM_PAINT.surface}
+                      stroke={DIAGRAM_PAINT.line}
+                      strokeWidth={DIAGRAM_STROKE.primary}
+                      vectorEffect={DIAGRAM_STROKE.vectorEffect}
+                    />
                     <g transform="translate(4 4)">
                       <ToolGlyph kind={tool} />
                     </g>
@@ -225,7 +304,7 @@ export function AgentTeam({ className = '' }: { className?: string }) {
             </g>
           );
         })}
-      </svg>
+      </PlateSvg>
     </div>
   );
 }

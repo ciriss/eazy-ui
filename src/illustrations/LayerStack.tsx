@@ -1,6 +1,7 @@
-import { useEffect, useId, useState } from 'react';
-import { INK } from '../artwork/optics';
+import { useEffect, useState } from 'react';
+import { DIAGRAM_PAINT, DIAGRAM_RADIUS, DIAGRAM_STROKE } from '../artwork/optics';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
+import { PlateSvg } from './plate';
 
 /*
  * Layer Stack.
@@ -40,10 +41,7 @@ const LIST_W = 316;
 const LIST_TOP = 100;
 const ROW_H = 56;
 const ROW_BODY_H = 50;
-
-const TONE_LEFT = 'color-mix(in oklch, var(--bg-raised) 85%, var(--shadow-color))';
-const TONE_RIGHT = 'color-mix(in oklch, var(--bg-raised) 68%, var(--shadow-color))';
-const TONE_EDGE = 'color-mix(in oklch, var(--bg-raised) 62%, var(--shadow-color))';
+const LEADER_GUTTER = 360;
 
 function liftOf(index: number, active: number): number {
   if (index < active) return LIFT_ABOVE;
@@ -58,11 +56,12 @@ function layerY(index: number, active: number): number {
 function Glyph({ kind, active }: { kind: LayerGlyph; active?: boolean }) {
   const stroke = {
     fill: 'none',
-    stroke: active ? 'var(--ink-on-accent)' : 'var(--ink-2)',
-    strokeWidth: 1.4,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
-  };
+    stroke: active ? DIAGRAM_PAINT.ink1 : DIAGRAM_PAINT.ink2,
+    strokeWidth: DIAGRAM_STROKE.primary,
+    strokeLinecap: DIAGRAM_STROKE.strokeLinecap,
+    strokeLinejoin: DIAGRAM_STROKE.strokeLinejoin,
+    vectorEffect: DIAGRAM_STROKE.vectorEffect,
+  } as const;
   switch (kind) {
     case 'bolt':
       return (
@@ -101,19 +100,18 @@ function Glyph({ kind, active }: { kind: LayerGlyph; active?: boolean }) {
   }
 }
 
-const GRAPHITE = {
-  left: TONE_LEFT,
-  right: TONE_RIGHT,
-  edge: TONE_EDGE,
-  stroke: 'var(--line-strong)',
+const IDLE = {
+  left: DIAGRAM_PAINT.surface,
+  right: DIAGRAM_PAINT.panel,
+  top: DIAGRAM_PAINT.raised,
+  stroke: DIAGRAM_PAINT.lineStrong,
 };
 
-
-const GLASS = {
-  left: INK.shadow,
-  right: INK.lapis,
-  edge: INK.azure,
-  stroke: INK.frost,
+const ACTIVE = {
+  left: DIAGRAM_PAINT.raised,
+  right: DIAGRAM_PAINT.surface,
+  top: DIAGRAM_PAINT.panel,
+  stroke: DIAGRAM_PAINT.accent,
 };
 
 const CSS = `
@@ -121,17 +119,16 @@ const CSS = `
 .ls-hint { font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.08em; fill: var(--ink-4); }
 
 .ls-layer { transition: transform 245ms var(--ease-out), opacity 210ms var(--ease-out); cursor: pointer; }
-.ls-face { transition: fill 220ms var(--ease-out), stroke 220ms var(--ease-out); }
-.ls-row-body { transition: opacity 200ms var(--ease-out); }
-.ls-row-title { transition: fill 200ms var(--ease-out); }
-.ls-leader { transition: stroke 220ms var(--ease-out), opacity 220ms var(--ease-out); }
+.ls-face { transition: fill var(--dur-base) var(--ease-out), stroke var(--dur-base) var(--ease-out); }
+.ls-row-body { transition: opacity var(--dur-base) var(--ease-out); }
+.ls-row-title { transition: fill var(--dur-base) var(--ease-out); }
+.ls-leader { transition: stroke var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
 .ls-row { cursor: pointer; }
 .ls-row:hover .ls-title { fill: var(--ink-1); }
 `;
 
 export function LayerStack({ className = '' }: { className?: string }) {
   const reducedMotion = useStudioReducedMotion();
-  const id = useId();
   const [ready, setReady] = useState(reducedMotion);
   const [selected, setSelected] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -170,34 +167,15 @@ export function LayerStack({ className = '' }: { className?: string }) {
       <style href="ill-layer-stack" precedence="default">
         {CSS}
       </style>
-      <svg
-        aria-hidden="true"
-        className="relative h-full w-full"
-        viewBox="0 0 760 475"
-        preserveAspectRatio="xMidYMid meet"
-      >
-        <defs>
-          <linearGradient id={`${id}-glass`} x1="15%" y1="76%" x2="95%" y2="34%">
-            <stop stopColor={INK.night} />
-            <stop offset="0.33" stopColor={INK.marine} />
-            <stop offset="0.58" stopColor={INK.cobalt} />
-            <stop offset="0.82" stopColor={INK.azure} />
-            <stop offset="1" stopColor={INK.edge} />
-          </linearGradient>
-          <linearGradient id={`${id}-slate`} x2="100%" y2="40%">
-            <stop stopColor="var(--bg-raised)" />
-            <stop offset="1" stopColor="var(--bg-panel)" />
-          </linearGradient>
-        </defs>
-
-        {/* Isometric layers, painted bottom to top */}
+      <PlateSvg>
         {[4, 3, 2, 1, 0].map((index) => {
           const item = ITEMS[index];
           const isActive = index === active;
           const y = TOP_Y + index * STEP;
           const face = `M${CX} ${y - HALF_H} L${CX + HALF_W} ${y} L${CX} ${y + HALF_H} L${CX - HALF_W} ${y} Z`;
           const lift = liftOf(index, active);
-          const palette = isActive ? GLASS : GRAPHITE;
+          const palette = isActive ? ACTIVE : IDLE;
+          const strokeWidth = isActive ? DIAGRAM_STROKE.emphasis : DIAGRAM_STROKE.primary;
           return (
             <g
               key={item.title}
@@ -208,62 +186,57 @@ export function LayerStack({ className = '' }: { className?: string }) {
                 transform: `translateY(${ready ? -lift : -lift + 16}px)`,
               }}
             >
-              {/* Right side face */}
               <path
                 className="ls-face"
                 d={`M${CX + HALF_W} ${y} L${CX} ${y + HALF_H} L${CX} ${y + HALF_H + THICK} L${CX + HALF_W} ${y + THICK} Z`}
                 fill={palette.right}
                 stroke={palette.stroke}
-                strokeLinejoin="round"
+                strokeWidth={strokeWidth}
+                strokeLinejoin={DIAGRAM_STROKE.strokeLinejoin}
+                vectorEffect={DIAGRAM_STROKE.vectorEffect}
               />
-              {/* Left side face */}
               <path
                 className="ls-face"
                 d={`M${CX - HALF_W} ${y} L${CX} ${y + HALF_H} L${CX} ${y + HALF_H + THICK} L${CX - HALF_W} ${y + THICK} Z`}
                 fill={palette.left}
                 stroke={palette.stroke}
-                strokeLinejoin="round"
+                strokeWidth={strokeWidth}
+                strokeLinejoin={DIAGRAM_STROKE.strokeLinejoin}
+                vectorEffect={DIAGRAM_STROKE.vectorEffect}
               />
-              {/* Bottom rim, the fourth tone */}
               <path
                 d={`M${CX - HALF_W} ${y + THICK} L${CX} ${y + HALF_H + THICK} L${CX + HALF_W} ${y + THICK}`}
                 fill="none"
-                stroke={palette.edge}
-                strokeWidth="2.5"
-                strokeLinejoin="round"
-                opacity="0.85"
+                stroke={palette.stroke}
+                strokeWidth={DIAGRAM_STROKE.primary}
+                strokeLinejoin={DIAGRAM_STROKE.strokeLinejoin}
+                vectorEffect={DIAGRAM_STROKE.vectorEffect}
               />
-              {/* Top face */}
               <path
                 className="ls-face"
                 d={face}
-                fill={`url(#${id}-${isActive ? 'glass' : 'slate'})`}
+                fill={palette.top}
                 stroke={palette.stroke}
-                strokeLinejoin="round"
+                strokeWidth={strokeWidth}
+                strokeLinejoin={DIAGRAM_STROKE.strokeLinejoin}
+                vectorEffect={DIAGRAM_STROKE.vectorEffect}
               />
               <path
                 d={`M${CX - HALF_W} ${y} L${CX} ${y - HALF_H} L${CX + HALF_W} ${y}`}
                 fill="none"
-                stroke="var(--bevel-highlight)"
-                strokeWidth="1"
-                opacity="0.8"
+                stroke={DIAGRAM_PAINT.line}
+                strokeWidth={DIAGRAM_STROKE.primary}
+                vectorEffect={DIAGRAM_STROKE.vectorEffect}
               />
               {isActive && (
-                <g transform={`translate(${CX} ${y})`} fill="none" stroke={INK.edge}>
-                  {/* The engraved circuit is projected in the lifted plane. */}
-                  {Array.from({ length: 16 }, (_, n) => {
-                    const x = 38 + 5.56 * n;
-                    const pulse = 0.5 + 0.5 * Math.cos(n * 0.69 - index);
-                    return (
-                      <path key={n} d={`M0 ${-x / 2}L${x} 0 0 ${x / 2} ${-x} 0Z`}
-                        stroke={n < 10 ? INK.edge : INK.marine}
-                        strokeDasharray={n === 15 ? undefined : `.2 ${2.72 + pulse} ${pulse ** 3 * 8 + 0.1} 3.24`}
-                        strokeDashoffset={n * 0.84} strokeLinecap="round"
-                        strokeOpacity={0.28 + pulse * 0.52} strokeWidth={0.75 + 1.36 * (1 - pulse)} />
-                    );
-                  })}
-                  {[5, 10].map(dy => (
-                    <path key={dy} d={`M-128 ${dy}l128 64 128-64`} strokeOpacity="0.54" />
+                <g transform={`translate(${CX} ${y})`} fill="none" stroke={DIAGRAM_PAINT.lineStrong}>
+                  {[0.35, 0.62].map((scale) => (
+                    <path
+                      key={scale}
+                      d={`M0 ${-HALF_H * scale} L${HALF_W * scale} 0 L0 ${HALF_H * scale} L${-HALF_W * scale} 0 Z`}
+                      strokeWidth={DIAGRAM_STROKE.primary}
+                      vectorEffect={DIAGRAM_STROKE.vectorEffect}
+                    />
                   ))}
                 </g>
               )}
@@ -276,7 +249,6 @@ export function LayerStack({ className = '' }: { className?: string }) {
           );
         })}
 
-        {/* Index list with leader lines */}
         <g>
           {ITEMS.map((item, index) => {
             const rowTop = LIST_TOP + index * ROW_H;
@@ -284,6 +256,7 @@ export function LayerStack({ className = '' }: { className?: string }) {
             const isSelected = index === selected;
             const isHovered = index === active;
             const layer = layerY(index, active);
+            const leader = `M${CX + HALF_W} ${layer} H${LEADER_GUTTER} V${center} H${LIST_X}`;
             return (
               <g
                 key={`row-${item.title}`}
@@ -298,51 +271,56 @@ export function LayerStack({ className = '' }: { className?: string }) {
                   y={rowTop + 3}
                   width={LIST_W}
                   height={ROW_BODY_H}
-                  rx="8"
-                  fill="var(--accent-tint)"
-                  stroke="var(--accent-glow)"
+                  rx={DIAGRAM_RADIUS.control}
+                  fill={DIAGRAM_PAINT.accentTint}
+                  stroke={isHovered ? DIAGRAM_PAINT.line : 'none'}
+                  strokeWidth={DIAGRAM_STROKE.primary}
                   opacity={isHovered ? 1 : 0}
                 />
-                <line
+                <path
                   className="ls-leader"
-                  x1={LIST_X - 16}
-                  y1={center}
-                  x2={CX + HALF_W}
-                  y2={layer}
-                  stroke={isSelected ? 'var(--accent)' : 'var(--line-strong)'}
-                  strokeWidth={isSelected ? 1.2 : 1}
-                  strokeDasharray={isSelected ? '4 4' : '2 5'}
-                  opacity={isSelected ? 0.9 : 0.6}
+                  d={leader}
+                  fill="none"
+                  stroke={isSelected ? DIAGRAM_PAINT.accent : DIAGRAM_PAINT.lineStrong}
+                  strokeWidth={isSelected ? DIAGRAM_STROKE.emphasis : DIAGRAM_STROKE.primary}
+                  strokeLinecap={DIAGRAM_STROKE.strokeLinecap}
+                  strokeLinejoin={DIAGRAM_STROKE.strokeLinejoin}
+                  vectorEffect={DIAGRAM_STROKE.vectorEffect}
+                  opacity={isSelected ? 1 : 0.7}
                 />
-                <circle
-                  cx={CX + HALF_W}
-                  cy={layer}
-                  r="2.4"
-                  fill={isSelected ? 'var(--accent)' : 'var(--line-strong)'}
-                />
-                <line
-                  x1={LIST_X - 16}
-                  y1={center}
-                  x2={LIST_X}
-                  y2={center}
-                  stroke={isSelected ? 'var(--accent)' : 'var(--line-strong)'}
-                  strokeWidth={isSelected ? 1.2 : 1}
+                <rect
+                  x={CX + HALF_W - 3}
+                  y={layer - 3}
+                  width="6"
+                  height="6"
+                  fill={isSelected ? DIAGRAM_PAINT.accent : DIAGRAM_PAINT.panel}
+                  stroke={isSelected ? DIAGRAM_PAINT.accent : DIAGRAM_PAINT.lineStrong}
+                  strokeWidth={DIAGRAM_STROKE.primary}
+                  vectorEffect={DIAGRAM_STROKE.vectorEffect}
                 />
                 <g transform={`translate(${LIST_X + 16} ${center - 10})`}>
                   <Glyph kind={item.glyph} />
                 </g>
-                <text x={LIST_X + 52} y={center + 4} className="ls-title" style={{ fill: isSelected ? 'var(--ink-1)' : undefined }}>
+                <text x={LIST_X + 52} y={center + 4} className="ls-title" style={{ fill: isSelected ? DIAGRAM_PAINT.ink1 : undefined }}>
                   {item.title}
                 </text>
                 <text x={LIST_X + LIST_W - 20} y={center + 4} textAnchor="end" className="ls-hint">
                   {item.hint}
                 </text>
-                <line x1={LIST_X + 20} y1={rowTop + ROW_H} x2={LIST_X + LIST_W - 20} y2={rowTop + ROW_H} stroke="var(--line-soft)" />
+                <line
+                  x1={LIST_X + 20}
+                  y1={rowTop + ROW_H}
+                  x2={LIST_X + LIST_W - 20}
+                  y2={rowTop + ROW_H}
+                  stroke={DIAGRAM_PAINT.lineSoft}
+                  strokeWidth={DIAGRAM_STROKE.primary}
+                  vectorEffect={DIAGRAM_STROKE.vectorEffect}
+                />
               </g>
             );
           })}
         </g>
-      </svg>
+      </PlateSvg>
     </div>
   );
 }

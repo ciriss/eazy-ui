@@ -1,11 +1,13 @@
 import { useRef, useState, type PointerEvent } from 'react';
+import { DIAGRAM_PAINT, DIAGRAM_RADIUS, DIAGRAM_STROKE } from '../artwork/optics';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
+import { PlateSvg } from './plate';
 
 /*
  * Model Wheel.
  * Model names sit on a shallow turning drum: rows bend away and fade at the
- * edges, and the model at the centre lands on a soft ink fill. Drag the drum
- * or step it with the arrow keys; every turn settles on a whole row.
+ * edges, and the model at the centre lands on a measured selection band.
+ * Drag the drum or step it with the arrow keys; every turn settles on a whole row.
  */
 
 interface WheelModel {
@@ -111,23 +113,43 @@ export function ModelWheel({ className = '' }: { className?: string }) {
       <style href="ill-model-wheel" precedence="default">
         {CSS}
       </style>
-      <svg
-        aria-hidden="true"
-        className="relative h-full w-full"
-        viewBox="0 0 760 475"
-        preserveAspectRatio="xMidYMid meet"
-      >
-        <rect x={RAIL_LEFT} y="44" width={RAIL_RIGHT - RAIL_LEFT} height="392" rx="32"
-          fill="var(--bg-panel)" stroke="var(--line-strong)" className="paper" />
-        <rect x={RAIL_LEFT + 16} y={CY - 32} width={RAIL_RIGHT - RAIL_LEFT - 32} height="64" rx="18"
-          fill="var(--accent-tint)" stroke="var(--accent-glow)" />
+      <PlateSvg>
+        <rect
+          x={RAIL_LEFT}
+          y="44"
+          width={RAIL_RIGHT - RAIL_LEFT}
+          height="392"
+          rx={DIAGRAM_RADIUS.panel}
+          fill={DIAGRAM_PAINT.panel}
+          stroke={DIAGRAM_PAINT.line}
+          strokeWidth={DIAGRAM_STROKE.primary}
+          vectorEffect={DIAGRAM_STROKE.vectorEffect}
+          className="paper"
+        />
+        <rect
+          x={RAIL_LEFT + 16}
+          y={CY - 32}
+          width={RAIL_RIGHT - RAIL_LEFT - 32}
+          height="64"
+          rx={DIAGRAM_RADIUS.control}
+          fill={DIAGRAM_PAINT.accentTint}
+          stroke={DIAGRAM_PAINT.line}
+          strokeWidth={DIAGRAM_STROKE.primary}
+          vectorEffect={DIAGRAM_STROKE.vectorEffect}
+        />
         {Array.from({ length: 41 }, (_, index) => {
           const y = CY + (index - 20) * 8;
           const major = index % 5 === 0;
           const w = index === 20 ? 32 : major ? 20 : 10;
           return (
-            <path key={index} d={`M${RAIL_LEFT - 18} ${y}h-${w}M${RAIL_RIGHT + 18} ${y}h${w}`}
-              stroke={index === 20 ? 'var(--accent)' : 'var(--line-strong)'} strokeWidth={major ? 3 : 1.5} />
+            <path
+              key={index}
+              d={`M${RAIL_LEFT - 18} ${y}h-${w}M${RAIL_RIGHT + 18} ${y}h${w}`}
+              stroke={index === 20 ? DIAGRAM_PAINT.accent : DIAGRAM_PAINT.lineStrong}
+              strokeWidth={index === 20 || major ? DIAGRAM_STROKE.emphasis : DIAGRAM_STROKE.primary}
+              strokeLinecap={DIAGRAM_STROKE.strokeLinecap}
+              vectorEffect={DIAGRAM_STROKE.vectorEffect}
+            />
           );
         })}
         <text x={RAIL_LEFT - 68} y={CY + 4} textAnchor="end" className="mw-readout">
@@ -137,7 +159,6 @@ export function ModelWheel({ className = '' }: { className?: string }) {
           {String(ROW_COUNT).padStart(2, '0')}
         </text>
 
-        {/* Drum rows */}
         <g
           className="mw-drum"
           data-dragging={dragging ? 'true' : 'false'}
@@ -181,19 +202,37 @@ export function ModelWheel({ className = '' }: { className?: string }) {
                 }}
               >
                 <rect x={RAIL_LEFT + 16} y={CY - 32} width={RAIL_RIGHT - RAIL_LEFT - 32} height="64" fill="transparent" />
-                <circle cx="221" cy={CY} r="11" fill={isActive ? 'var(--accent)' : 'var(--line-strong)'} />
-                <path d="M216 240l4 4 6-8" stroke={isActive ? 'var(--ink-on-accent)' : 'transparent'} strokeWidth="2" fill="none" />
-                <text x="252" y={CY + 9} className="mw-name" style={{ fill: isActive ? 'var(--ink-1)' : undefined }}>
+                <rect
+                  x="213"
+                  y={CY - 8}
+                  width="16"
+                  height="16"
+                  rx="2"
+                  fill={isActive ? DIAGRAM_PAINT.accent : DIAGRAM_PAINT.surface}
+                  stroke={isActive ? DIAGRAM_PAINT.accent : DIAGRAM_PAINT.lineStrong}
+                  strokeWidth={DIAGRAM_STROKE.primary}
+                  vectorEffect={DIAGRAM_STROKE.vectorEffect}
+                />
+                <path
+                  d="M216 240l4 4 6-8"
+                  stroke={isActive ? DIAGRAM_PAINT.inkOnAccent : 'transparent'}
+                  strokeWidth={DIAGRAM_STROKE.emphasis}
+                  fill="none"
+                  strokeLinecap={DIAGRAM_STROKE.strokeLinecap}
+                  strokeLinejoin={DIAGRAM_STROKE.strokeLinejoin}
+                  vectorEffect={DIAGRAM_STROKE.vectorEffect}
+                />
+                <text x="252" y={CY + 9} className="mw-name" style={{ fill: isActive ? DIAGRAM_PAINT.ink1 : undefined }}>
                   {model.name}
                 </text>
-                <text x="548" y={CY + 5} textAnchor="end" className="mw-tag" style={{ fill: isActive ? 'var(--accent-ink)' : undefined }}>
+                <text x="548" y={CY + 5} textAnchor="end" className="mw-tag" style={{ fill: isActive ? DIAGRAM_PAINT.accentInk : undefined }}>
                   {model.tag}
                 </text>
               </g>
             );
           })}
         </g>
-      </svg>
+      </PlateSvg>
     </div>
   );
 }

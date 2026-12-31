@@ -17,12 +17,19 @@
   mask-image: radial-gradient(ellipse, black, transparent 84%);
 }
 .diagram:focus-visible {
-  outline: 1.5px solid var(--focus-ink);
+  outline: 1.5px solid var(--focus-ring);
   outline-offset: -3px;
   border-radius: inherit;
 }
+.diagram svg {
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+.diagram svg :is(line, path, rect, polyline, polygon, circle, ellipse) {
+  vector-effect: non-scaling-stroke;
+}
 .diagram .paper {
-  filter: drop-shadow(0 10px 12px color-mix(in srgb, var(--shadow-color) 20%, transparent));
+  filter: none;
 }
 .diagram[data-library-item="inspect-composer"]::before {
   background: linear-gradient(var(--line-soft) 1px, transparent 1px),

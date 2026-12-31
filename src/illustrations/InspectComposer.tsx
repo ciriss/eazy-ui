@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { DIAGRAM_PAINT, DIAGRAM_RADIUS, DIAGRAM_STROKE } from '../artwork/optics';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
+import { PlateSvg } from './plate';
 
 /*
  * Inspect Composer.
@@ -34,7 +36,7 @@ const CSS = `
 .ic-chip { font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.08em; fill: var(--ink-3); }
 .ic-num { font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: 0.04em; fill: var(--accent-ink); }
 
-.ic-card { transform-box: fill-box; transform-origin: center; transition: transform 325ms var(--ease-out), opacity 235ms var(--ease-out); }
+.ic-card { transform-box: fill-box; transform-origin: center; transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
 .ic-row { transition: opacity 180ms var(--ease-out); }
 .ic-frame { transition: opacity 180ms var(--ease-out); }
 .ic-hover-row { cursor: crosshair; }
@@ -56,7 +58,9 @@ function RulerTicks({ axis }: { axis: 'x' | 'y' }) {
             y1="70"
             x2={x}
             y2={major ? 62 : 66}
-            stroke={major ? 'var(--line-strong)' : 'var(--line)'}
+            stroke={major ? DIAGRAM_PAINT.lineStrong : DIAGRAM_PAINT.line}
+            strokeWidth={DIAGRAM_STROKE.primary}
+            vectorEffect={DIAGRAM_STROKE.vectorEffect}
           />
           {major ? (
             <text x={x} y="56" textAnchor="middle" className="ic-ann">
@@ -68,7 +72,15 @@ function RulerTicks({ axis }: { axis: 'x' | 'y' }) {
     }
     return (
       <g>
-        <line x1={RULER_LEFT} y1="70" x2={RULER_RIGHT} y2="70" stroke="var(--line)" />
+        <line
+          x1={RULER_LEFT}
+          y1="70"
+          x2={RULER_RIGHT}
+          y2="70"
+          stroke={DIAGRAM_PAINT.line}
+          strokeWidth={DIAGRAM_STROKE.primary}
+          vectorEffect={DIAGRAM_STROKE.vectorEffect}
+        />
         {ticks}
       </g>
     );
@@ -84,7 +96,9 @@ function RulerTicks({ axis }: { axis: 'x' | 'y' }) {
           y1={y}
           x2={major ? 100 : 96}
           y2={y}
-          stroke={major ? 'var(--line-strong)' : 'var(--line)'}
+          stroke={major ? DIAGRAM_PAINT.lineStrong : DIAGRAM_PAINT.line}
+          strokeWidth={DIAGRAM_STROKE.primary}
+          vectorEffect={DIAGRAM_STROKE.vectorEffect}
         />
         {major ? (
           <text x="88" y={y + 3.5} textAnchor="end" className="ic-ann">
@@ -96,7 +110,15 @@ function RulerTicks({ axis }: { axis: 'x' | 'y' }) {
   }
   return (
     <g>
-      <line x1="92" y1="92" x2="92" y2="412" stroke="var(--line)" />
+      <line
+        x1="92"
+        y1="92"
+        x2="92"
+        y2="412"
+        stroke={DIAGRAM_PAINT.line}
+        strokeWidth={DIAGRAM_STROKE.primary}
+        vectorEffect={DIAGRAM_STROKE.vectorEffect}
+      />
       {ticks}
     </g>
   );
@@ -136,27 +158,20 @@ export function InspectComposer({ className = '' }: { className?: string }) {
       <style href="ill-inspect-composer" precedence="default">
         {CSS}
       </style>
-      <svg
-        aria-hidden="true"
-        className="relative h-full w-full"
-        viewBox="0 0 760 475"
-        preserveAspectRatio="xMidYMid meet"
-      >
-        {/* Drafting frame: rulers and centre guides */}
+      <PlateSvg>
         <g>
           <RulerTicks axis="x" />
           <RulerTicks axis="y" />
-          <line x1="380" y1="70" x2="380" y2="412" stroke="var(--accent)" opacity="0.14" strokeDasharray="4 6" />
-          <line x1="92" y1="238" x2="668" y2="238" stroke="var(--accent)" opacity="0.14" strokeDasharray="4 6" />
-          <g stroke="var(--line-strong)">
-            <line x1="376" y1="238" x2="384" y2="238" />
-            <line x1="380" y1="234" x2="380" y2="242" />
-            <line x1="376" y1="70" x2="384" y2="70" />
-            <line x1="376" y1="412" x2="384" y2="412" />
+          <line x1="380" y1="70" x2="380" y2="412" stroke={DIAGRAM_PAINT.lineSoft} strokeDasharray="4 6" strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+          <line x1="92" y1="238" x2="668" y2="238" stroke={DIAGRAM_PAINT.lineSoft} strokeDasharray="4 6" strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+          <g stroke={DIAGRAM_PAINT.lineStrong} strokeWidth={DIAGRAM_STROKE.primary}>
+            <line x1="376" y1="238" x2="384" y2="238" vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+            <line x1="380" y1="234" x2="380" y2="242" vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+            <line x1="376" y1="70" x2="384" y2="70" vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+            <line x1="376" y1="412" x2="384" y2="412" vectorEffect={DIAGRAM_STROKE.vectorEffect} />
           </g>
         </g>
 
-        {/* Specimen card, tilted on the sheet */}
         <g transform="translate(378 236)">
           <g
             className="ic-card paper"
@@ -165,9 +180,18 @@ export function InspectComposer({ className = '' }: { className?: string }) {
               opacity: settled ? 1 : 0,
             }}
           >
-            <rect x="-230" y="-126" width="460" height="252" rx="20" fill="var(--bg-panel)" stroke="var(--line-strong)" />
+            <rect
+              x="-230"
+              y="-126"
+              width="460"
+              height="252"
+              rx={DIAGRAM_RADIUS.panel}
+              fill={DIAGRAM_PAINT.panel}
+              stroke={DIAGRAM_PAINT.line}
+              strokeWidth={DIAGRAM_STROKE.primary}
+              vectorEffect={DIAGRAM_STROKE.vectorEffect}
+            />
 
-            {/* Header strip */}
             <text x="-206" y="-104" className="ic-ann">
               To · agents
             </text>
@@ -175,15 +199,14 @@ export function InspectComposer({ className = '' }: { className?: string }) {
               Lattice 4
             </text>
 
-            {/* Message row */}
             <rect
               className="ic-row"
               x="-218"
               y="-96"
               width="436"
               height="80"
-              rx="8"
-              fill="var(--accent-tint)"
+              rx={DIAGRAM_RADIUS.chip}
+              fill={DIAGRAM_PAINT.accentTint}
               opacity={activeRow === 'message' ? 1 : 0}
             />
             <text x="-206" y="-50" className="ic-msg">
@@ -193,31 +216,40 @@ export function InspectComposer({ className = '' }: { className?: string }) {
               14:02
             </text>
 
-            <line x1="-208" y1="-8" x2="208" y2="-8" stroke="var(--line-soft)" />
+            <line x1="-208" y1="-8" x2="208" y2="-8" stroke={DIAGRAM_PAINT.lineSoft} strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
 
-            {/* Toolbar row */}
             <rect
               className="ic-row"
               x="-218"
               y="-4"
               width="436"
               height="60"
-              rx="8"
-              fill="var(--accent-tint)"
+              rx={DIAGRAM_RADIUS.chip}
+              fill={DIAGRAM_PAINT.accentTint}
               opacity={activeRow === 'toolbar' ? 1 : 0}
             />
-            <rect x="-206" y="6" width="60" height="32" rx="7" fill="color-mix(in oklch, var(--accent) 14%, var(--bg-surface))" stroke="var(--accent)" strokeOpacity="0.55" />
-            <text x="-176" y="26" textAnchor="middle" className="ic-chip" fill="var(--accent-ink)">
+            <rect
+              x="-206"
+              y="6"
+              width="60"
+              height="32"
+              rx={DIAGRAM_RADIUS.control}
+              fill={DIAGRAM_PAINT.accentTint}
+              stroke={DIAGRAM_PAINT.accent}
+              strokeWidth={DIAGRAM_STROKE.primary}
+              vectorEffect={DIAGRAM_STROKE.vectorEffect}
+            />
+            <text x="-176" y="26" textAnchor="middle" className="ic-chip" fill={DIAGRAM_PAINT.accentInk}>
               Auto
             </text>
-            <rect x="-138" y="6" width="56" height="32" rx="7" fill="var(--bg-surface)" stroke="var(--line)" />
+            <rect x="-138" y="6" width="56" height="32" rx={DIAGRAM_RADIUS.control} fill={DIAGRAM_PAINT.surface} stroke={DIAGRAM_PAINT.line} strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
             <text x="-110" y="26" textAnchor="middle" className="ic-chip">
               Plan
             </text>
-            <rect x="-74" y="6" width="78" height="32" rx="7" fill="var(--bg-surface)" stroke="var(--line)" />
-            <g transform="translate(-62 16)" fill="none" stroke="var(--ink-3)" strokeWidth="1.2" strokeLinejoin="round">
+            <rect x="-74" y="6" width="78" height="32" rx={DIAGRAM_RADIUS.control} fill={DIAGRAM_PAINT.surface} stroke={DIAGRAM_PAINT.line} strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+            <g transform="translate(-62 16)" fill="none" stroke={DIAGRAM_PAINT.ink3} strokeWidth={DIAGRAM_STROKE.primary} strokeLinejoin={DIAGRAM_STROKE.strokeLinejoin}>
               <rect x="0" y="0" width="11" height="11" rx="1.6" />
-              <circle cx="3.4" cy="3.6" r="1.1" />
+              <rect x="2.4" y="2.6" width="2.2" height="2.2" />
               <path d="M1 10 4.4 6.6 7 9.2l1.6-1.7L11 9.6" />
             </g>
             <text x="-45" y="26" className="ic-chip">
@@ -227,29 +259,34 @@ export function InspectComposer({ className = '' }: { className?: string }) {
               03 tools
             </text>
 
-            <line x1="-208" y1="64" x2="208" y2="64" stroke="var(--line-soft)" />
+            <line x1="-208" y1="64" x2="208" y2="64" stroke={DIAGRAM_PAINT.lineSoft} strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
 
-            {/* Footer row */}
             <rect
               className="ic-row"
               x="-218"
               y="68"
               width="436"
               height="52"
-              rx="8"
-              fill="var(--accent-tint)"
+              rx={DIAGRAM_RADIUS.chip}
+              fill={DIAGRAM_PAINT.accentTint}
               opacity={activeRow === 'footer' ? 1 : 0}
             />
             <text x="-206" y="100" className="ic-placeholder">
               Ask for a change…
             </text>
-            <rect x="172" y="76" width="32" height="32" rx="16" fill="var(--accent)" stroke="var(--line-strong)" />
-            <g transform="translate(181 85)" fill="none" stroke="var(--ink-on-accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="7" y1="15" x2="7" y2="1" />
-              <path d="M2.4 5.6 7 1l4.6 4.6" />
+            <rect
+              x="172"
+              y="76"
+              width="32"
+              height="32"
+              rx={DIAGRAM_RADIUS.control}
+              fill={DIAGRAM_PAINT.accent}
+            />
+            <g transform="translate(181 85)" fill="none" stroke={DIAGRAM_PAINT.inkOnAccent} strokeWidth={DIAGRAM_STROKE.emphasis} strokeLinecap={DIAGRAM_STROKE.strokeLinecap} strokeLinejoin={DIAGRAM_STROKE.strokeLinejoin}>
+              <line x1="7" y1="15" x2="7" y2="1" vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+              <path d="M2.4 5.6 7 1l4.6 4.6" vectorEffect={DIAGRAM_STROKE.vectorEffect} />
             </g>
 
-            {/* Measured selection frames */}
             {ROWS.map((row) => {
               const isActive = row.id === activeRow;
               return (
@@ -260,8 +297,9 @@ export function InspectComposer({ className = '' }: { className?: string }) {
                     width="436"
                     height={row.height}
                     fill="none"
-                    stroke="var(--accent)"
-                    strokeWidth="2"
+                    stroke={DIAGRAM_PAINT.accent}
+                    strokeWidth={DIAGRAM_STROKE.emphasis}
+                    vectorEffect={DIAGRAM_STROKE.vectorEffect}
                   />
                   {[
                     [-218, row.y],
@@ -275,13 +313,14 @@ export function InspectComposer({ className = '' }: { className?: string }) {
                       y={handleY - 4.5}
                       width="9"
                       height="9"
-                      fill="var(--accent)"
-                      stroke="var(--bg-panel)"
-                      strokeWidth="1.2"
+                      fill={DIAGRAM_PAINT.accent}
+                      stroke={DIAGRAM_PAINT.panel}
+                      strokeWidth={DIAGRAM_STROKE.primary}
+                      vectorEffect={DIAGRAM_STROKE.vectorEffect}
                     />
                   ))}
-                  <line x1="232" y1={row.y + 12} x2="232" y2={row.y + row.height - 12} stroke="var(--accent)" opacity="0.75" />
-                  <line x1="218" y1={row.y + row.height / 2} x2="232" y2={row.y + row.height / 2} stroke="var(--accent)" opacity="0.75" />
+                  <line x1="232" y1={row.y + 12} x2="232" y2={row.y + row.height - 12} stroke={DIAGRAM_PAINT.accent} strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+                  <line x1="218" y1={row.y + row.height / 2} x2="232" y2={row.y + row.height / 2} stroke={DIAGRAM_PAINT.accent} strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
                   <text x="240" y={row.y + row.height / 2 + 4} className="ic-num">
                     {row.height}
                   </text>
@@ -289,19 +328,18 @@ export function InspectComposer({ className = '' }: { className?: string }) {
               );
             })}
 
-            {/* Guides through the selected row */}
             <line
               x1="-250"
               y1={active.y + active.height / 2}
               x2="250"
               y2={active.y + active.height / 2}
-              stroke="var(--accent)"
-              opacity="0.34"
+              stroke={DIAGRAM_PAINT.lineStrong}
+              strokeWidth={DIAGRAM_STROKE.primary}
               strokeDasharray="4 6"
+              vectorEffect={DIAGRAM_STROKE.vectorEffect}
             />
-            <line x1="-206" y1="-126" x2="-206" y2="126" stroke="var(--accent)" opacity="0.24" strokeDasharray="4 6" />
+            <line x1="-206" y1="-126" x2="-206" y2="126" stroke={DIAGRAM_PAINT.lineSoft} strokeWidth={DIAGRAM_STROKE.primary} strokeDasharray="4 6" vectorEffect={DIAGRAM_STROKE.vectorEffect} />
 
-            {/* Hover targets for the three rows */}
             {ROWS.map((row, i) => (
               <rect
                 key={`hit-${row.id}`}
@@ -310,7 +348,7 @@ export function InspectComposer({ className = '' }: { className?: string }) {
                 y={row.y}
                 width="436"
                 height={row.height}
-                rx="8"
+                rx={DIAGRAM_RADIUS.chip}
                 fill="transparent"
                 onPointerEnter={() => setIndex(i)}
               />
@@ -318,25 +356,34 @@ export function InspectComposer({ className = '' }: { className?: string }) {
           </g>
         </g>
 
-        {/* Width dimension below the specimen */}
         <g>
-          <line x1="150" y1="374" x2="150" y2="404" stroke="var(--line-soft)" strokeDasharray="3 4" />
-          <line x1="610" y1="374" x2="610" y2="404" stroke="var(--line-soft)" strokeDasharray="3 4" />
-          <path d="M150 404H358 M402 404H610" stroke="var(--line)" />
-          <line x1="150" y1="399" x2="150" y2="409" stroke="var(--line-strong)" />
-          <line x1="610" y1="399" x2="610" y2="409" stroke="var(--line-strong)" />
+          <line x1="150" y1="374" x2="150" y2="404" stroke={DIAGRAM_PAINT.lineSoft} strokeDasharray="3 4" strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+          <line x1="610" y1="374" x2="610" y2="404" stroke={DIAGRAM_PAINT.lineSoft} strokeDasharray="3 4" strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+          <path d="M150 404H358 M402 404H610" stroke={DIAGRAM_PAINT.line} strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+          <line x1="150" y1="399" x2="150" y2="409" stroke={DIAGRAM_PAINT.lineStrong} strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
+          <line x1="610" y1="399" x2="610" y2="409" stroke={DIAGRAM_PAINT.lineStrong} strokeWidth={DIAGRAM_STROKE.primary} vectorEffect={DIAGRAM_STROKE.vectorEffect} />
           <text x="380" y="408" textAnchor="middle" className="ic-mono">
             460
           </text>
         </g>
 
         <g transform="translate(636 377)">
-          <rect x="-70" y="-20" width="140" height="40" rx="10" fill="var(--accent)" />
-          <text y="5" textAnchor="middle" fill="var(--ink-on-accent)" fontSize="var(--t-small)" fontWeight="550">
+          <rect
+            x="-70"
+            y="-20"
+            width="140"
+            height="40"
+            rx={DIAGRAM_RADIUS.control}
+            fill={DIAGRAM_PAINT.raised}
+            stroke={DIAGRAM_PAINT.line}
+            strokeWidth={DIAGRAM_STROKE.primary}
+            vectorEffect={DIAGRAM_STROKE.vectorEffect}
+          />
+          <text y="5" textAnchor="middle" fill={DIAGRAM_PAINT.ink1} fontSize="var(--t-small)" fontWeight="550">
             {active.label} · {active.height}
           </text>
         </g>
-      </svg>
+      </PlateSvg>
     </div>
   );
 }

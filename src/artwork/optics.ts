@@ -1,5 +1,6 @@
 // token-lint-allow: decorative SVG illustration palette
-// Inks from the studio cover. Used only inside the artwork, never as UI roles.
+// Inks from the studio cover. Used only inside canvas/print artwork, never as UI roles.
+// Illustrations consume DIAGRAM_* CSS-token paints instead of this fixed cobalt ramp.
 export const INK = {
   night: '#061030', shadow: '#0a1951', marine: '#0e2471', lapis: '#1832bd',
   cobalt: '#244dff', azure: '#3c89ff', mist: '#839aff', frost: '#bcdbff',
@@ -33,3 +34,38 @@ export function threshold(x: number, y: number) {
   }
   return (index + 0.5) / 64;
 }
+
+/** Dual-theme diagram paints. Values are CSS custom properties, not hex. */
+export const DIAGRAM_PAINT = {
+  panel: 'var(--bg-panel)',
+  sunken: 'var(--bg-sunken)',
+  surface: 'var(--bg-surface)',
+  raised: 'var(--bg-raised)',
+  line: 'var(--line)',
+  lineSoft: 'var(--line-soft)',
+  lineStrong: 'var(--line-strong)',
+  ink1: 'var(--ink-1)',
+  ink2: 'var(--ink-2)',
+  ink3: 'var(--ink-3)',
+  ink4: 'var(--ink-4)',
+  accent: 'var(--accent)',
+  accentInk: 'var(--accent-ink)',
+  accentTint: 'var(--accent-tint)',
+  inkOnAccent: 'var(--ink-on-accent)',
+} as const;
+
+/** Shared SVG stroke contract for engineering-diagram illustrations. */
+export const DIAGRAM_STROKE = {
+  vectorEffect: 'non-scaling-stroke',
+  strokeLinecap: 'butt',
+  strokeLinejoin: 'miter',
+  primary: 1,
+  emphasis: 1.5,
+} as const;
+
+/** Panel radii aligned to --r-md / --r-sm. */
+export const DIAGRAM_RADIUS = {
+  panel: 14,
+  control: 9,
+  chip: 6,
+} as const;
