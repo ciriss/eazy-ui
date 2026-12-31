@@ -2,7 +2,6 @@
   min-width: 0;
   transition: opacity var(--dur-base), transform var(--dur-fast), box-shadow var(--dur-base);
 }
-canvas.glyph-art { touch-action: pan-y pinch-zoom; }
 .glyph-art[data-state="hover"] { box-shadow: var(--rim-full), var(--shadow-2); }
 .glyph-art[data-state="active"] { filter: brightness(1.15); box-shadow: var(--rim-sunken); }
 .glyph-art[data-state="disabled"] { opacity: var(--opacity-disabled); user-select: none; }

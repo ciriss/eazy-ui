@@ -2024,6 +2024,12 @@ async function waitForLibraryCards(page, expectedCount) {
   );
 }
 
+async function waitForLibraryNetwork(page) {
+  // Let in-flight lazy chunks finish before filter clicks or leaving the catalog.
+  // Real missing assets and HTTP failures stay fatal in diagnostics.
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+}
+
 async function runLibraryIndexChecks({
   page,
   origin,
@@ -2052,6 +2058,7 @@ async function runLibraryIndexChecks({
     });
     await waitForLibraryCards(page, library.total);
     await settle(page, 320);
+    await waitForLibraryNetwork(page);
 
     const themeAttr = await page.evaluate(() => document.documentElement.dataset.theme);
     const cardAttrs = await page.evaluate(() =>
@@ -2068,9 +2075,11 @@ async function runLibraryIndexChecks({
     const filterGroup = page.locator(
       '[role="radiogroup"][aria-label="Filter by library section"]',
     );
+    await waitForLibraryNetwork(page);
     await filterGroup.locator('[role="radio"]', { hasText: 'Screens' }).first().click();
     const screensCount = library.sections.screens.ids.length;
     await waitForLibraryCards(page, screensCount);
+    await waitForLibraryNetwork(page);
     const screenCards = await page.evaluate(() =>
       [...document.querySelectorAll('[data-library-card]')].map((element) =>
         element.getAttribute('data-library-card'),
@@ -2079,13 +2088,16 @@ async function runLibraryIndexChecks({
     const filterOk =
       screenCards.length === screensCount &&
       screenCards.every((value) => value?.startsWith('screens/'));
+    await waitForLibraryNetwork(page);
     await filterGroup.locator('[role="radio"]', { hasText: 'All' }).first().click();
     await waitForLibraryCards(page, library.total);
+    await waitForLibraryNetwork(page);
 
     // Category filter (Components only) must narrow without emptying the page.
     let categoryCount = null;
     let categoryOk = true;
     try {
+      await waitForLibraryNetwork(page);
       await filterGroup
         .locator('[role="radio"]', { hasText: 'Components' })
         .first()
@@ -2129,6 +2141,7 @@ async function runLibraryIndexChecks({
           if (categoryOk) {
             await page.locator('[data-library-card]').first().locator('.preview-content [data-state]').first()
               .waitFor({ state: 'attached', timeout: 6000 });
+            await waitForLibraryNetwork(page);
           }
         }
       }
@@ -2143,11 +2156,12 @@ async function runLibraryIndexChecks({
       });
       await page.reload({ waitUntil: 'domcontentloaded', timeout: 20000 });
       await waitForLibraryCards(page, library.total);
-      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+      await waitForLibraryNetwork(page);
     }
 
     // Search must narrow the catalog without losing the page.
     const search = page.locator('input[aria-label="Search the library"]');
+    await waitForLibraryNetwork(page);
     await search.fill('approval');
     await page.waitForFunction(
       (total) => {
@@ -2162,6 +2176,7 @@ async function runLibraryIndexChecks({
     );
     await search.fill('');
     await waitForLibraryCards(page, library.total);
+    await waitForLibraryNetwork(page);
 
     let screenshotBytes = null;
     if (screenshots) {
@@ -2171,6 +2186,7 @@ async function runLibraryIndexChecks({
     }
 
     // Opening a card must land on that item's stage.
+    await waitForLibraryNetwork(page);
     const firstCard = page.locator('[data-library-card]').first();
     const firstAttr = await firstCard.getAttribute('data-library-card');
     const [firstSection, firstId] = (firstAttr ?? '').split('/');
@@ -2188,6 +2204,7 @@ async function runLibraryIndexChecks({
     });
     await waitForLibraryCards(page, library.total);
     await settle(page, 120);
+    await waitForLibraryNetwork(page);
 
     const hiddenFocusables = await page.evaluate(() => {
       const hidden = [...document.querySelectorAll('[aria-hidden="true"]')];
