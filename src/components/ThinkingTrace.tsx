@@ -124,10 +124,10 @@ export function ThinkingTrace({
   return (
     <div
       data-state={forcedState}
-      className={`w-full ${isDisabled ? 'pointer-events-none opacity-40' : ''} ${className}`}
+      className={`w-full ${isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''} ${className}`}
     >
       <div
-        className="panel overflow-hidden rounded-[var(--r-xl)] transition-shadow duration-150"
+        className="panel overflow-hidden rounded-[var(--r-xl)] transition-shadow duration-[var(--dur-fast)]"
         style={
           showHeaderFocusRing
             ? {
@@ -154,7 +154,7 @@ export function ThinkingTrace({
           }}
           onBlur={() => setHeaderFocusVisible(false)}
           onClick={() => setExpanded((p) => !p)}
-          className={`machined-sheen tactile-press flex w-full items-center gap-3 px-4 py-3 text-left outline-none transition-colors duration-150 ${
+          className={`machined-sheen tactile-press flex w-full items-center gap-3 px-4 py-3 text-left outline-none transition-colors duration-[var(--dur-fast)] ${
             forceActive
               ? 'bg-[var(--bg-raised)]/65'
               : forceHover

@@ -39,6 +39,7 @@ const SHARED_TOKENS = [
   '--dur-fast',
   '--dur-base',
   '--dur-slow',
+  '--opacity-disabled',
   '--bg-media',
   '--bg-media-raised',
   '--ink-on-media',
@@ -227,6 +228,8 @@ const DURATION_TOKENS = [
   ['--dur-slow', '420ms'],
 ];
 
+const OPACITY_TOKENS = [['--opacity-disabled', '0.45']];
+
 const ELEVATION_TOKENS = ['--rim-top', '--rim-full', '--rim-sunken', '--shadow-1', '--shadow-2', '--shadow-3'];
 
 /**
@@ -406,6 +409,23 @@ export function runTokenChecks(report, ctx) {
     'motion curves and durations match the locked spring/out/in-out set',
     aggregate(motionFindings, {
       passSummary: `${at(ctx, '--ease-spring')}..${at(ctx, '--dur-slow').split(':').pop()} --ease-spring/out/in-out + --dur-fast/base/slow exact`,
+    }),
+  );
+
+  const opacityFindings = [];
+  for (const [name, expected] of OPACITY_TOKENS) {
+    if (tokenAt(dark, name) !== expected) {
+      opacityFindings.push({
+        ok: false,
+        label: `${at(ctx, name)} = ${tokenAt(dark, name) ?? 'missing'} (expected ${expected})`,
+      });
+    }
+  }
+  report.check(
+    'A6b',
+    'disabled opacity token is locked at 0.45',
+    aggregate(opacityFindings, {
+      passSummary: `${at(ctx, '--opacity-disabled')} --opacity-disabled: 0.45`,
     }),
   );
 

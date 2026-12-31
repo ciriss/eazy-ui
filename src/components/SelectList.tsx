@@ -55,7 +55,7 @@ export function SelectList({ label, items, value, onChange, empty }: SelectListP
 
   return (
     <div
-      className={`select-list w-full ${off ? 'opacity-45' : ''}`}
+      className={`select-list w-full ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       data-state={forced}
       aria-disabled={off || undefined}
       aria-busy={loading || undefined}
@@ -87,7 +87,7 @@ export function SelectList({ label, items, value, onChange, empty }: SelectListP
                   selected
                     ? 'bg-[var(--accent-tint)] shadow-[inset_0_0_0_1px_var(--accent-glow)]'
                     : (forced === 'hover' && index === tabStop) || !blocked ? `${forced === 'hover' && index === tabStop ? 'bg-[var(--bg-hover)]' : ''} hover:bg-[var(--bg-hover)]` : ''
-                } ${blocked ? 'cursor-not-allowed opacity-45' : ''}`}
+                } ${blocked ? 'cursor-not-allowed opacity-[var(--opacity-disabled)]' : ''}`}
               >
                 {selected ? (
                   <span aria-hidden="true" className="absolute inset-y-2 left-0 w-[2px] rounded-[1px] bg-[var(--accent)]" />

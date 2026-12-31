@@ -159,9 +159,9 @@ export function ToggleSwitch({
   return (
     <div
       data-state={forcedState}
-      className={theme ? 'theme-switch' : `flex items-center justify-between gap-4 rounded-[var(--r-md)] px-3 py-2.5 transition-colors duration-140 ${
+      className={theme ? 'theme-switch' : `flex items-center justify-between gap-4 rounded-[var(--r-md)] px-3 py-2.5 transition-colors duration-[var(--dur-fast)] ${
         simulateHover && !isDisabled ? 'bg-[var(--bg-raised)]/55' : 'hover:bg-[var(--bg-surface)]/55'
-      } ${isDisabled ? 'pointer-events-none opacity-40' : ''}`}
+      } ${isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''}`}
     >
       <label
         htmlFor={switchId}
@@ -219,7 +219,7 @@ export function ToggleSwitch({
           data-forced-state={
             simulateFocus ? 'focus-visible' : simulateActive ? 'active' : undefined
           }
-          className={theme ? 'theme-track focus-ring' : `tactile-press focus-ring relative inline-flex shadow-[var(--rim-sunken)] h-6 w-[42px] shrink-0 cursor-pointer touch-pan-y select-none items-center rounded-full border-0 p-[3px] transition-colors duration-160 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] ${
+          className={theme ? 'theme-track focus-ring' : `tactile-press focus-ring relative inline-flex shadow-[var(--rim-sunken)] h-6 w-[42px] shrink-0 cursor-pointer touch-pan-y select-none items-center rounded-full border-0 p-[3px] transition-colors duration-[var(--dur-fast)] after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] ${
             isDragging ? '!cursor-grabbing' : ''
           } ${visualChecked ? 'bg-[var(--accent)]' : 'bg-[var(--bg-track)]'}`}
         >
@@ -322,7 +322,7 @@ export const SunkenField = forwardRef<HTMLInputElement, SunkenFieldProps>(functi
   return (
     <div
       data-state={forcedState}
-      className={`flex flex-col gap-1.5 ${isDisabled ? 'pointer-events-none opacity-40' : ''} ${className}`}
+      className={`flex flex-col gap-1.5 ${isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''} ${className}`}
     >
       <div className="flex items-center justify-between gap-2">
         <label htmlFor={inputId} className="field-label">
@@ -348,7 +348,7 @@ export const SunkenField = forwardRef<HTMLInputElement, SunkenFieldProps>(functi
         <div
           ref={wellRef}
           {...rimProps}
-          className="field-well machined-sheen flex h-10 items-center gap-2 rounded-[var(--r-sm)] px-2.5 transition-[box-shadow,background-color] duration-150"
+          className="field-well machined-sheen flex h-10 items-center gap-2 rounded-[var(--r-sm)] px-2.5 transition-[box-shadow,background-color] duration-[var(--dur-fast)]"
           data-focus={activeRing || undefined}
           data-forced-state={forcedState === 'default' ? undefined : forcedState}
         >

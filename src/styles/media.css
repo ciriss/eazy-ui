@@ -38,7 +38,7 @@
 }
 .prompt-shell[data-state="hover"] { background: linear-gradient(128deg, var(--accent-tint), transparent 48%, var(--line)), var(--bg-surface); }
 .prompt-shell[data-state="active"] { transform: scale(0.996); }
-.prompt-shell[data-state="disabled"] { opacity: 0.45; }
+.prompt-shell[data-state="disabled"] { opacity: var(--opacity-disabled); }
 .prompt-shell[data-state="loading"] { opacity: 0.72; }
 .prompt-shell[data-state="focus-visible"] .machined-sheen {
   outline: 1.5px solid var(--focus-ring);
@@ -94,11 +94,11 @@
   }
 }
 .crop-zoom-row { transition: opacity var(--dur-fast) var(--ease-out); }
-.control-group[aria-disabled="true"] .crop-zoom-row,
+.control-group[aria-disabled="true"] .crop-zoom-row { opacity: var(--opacity-disabled); }
 .control-group[aria-busy="true"] .crop-zoom-row { opacity: 0.55; }
 .crop-zoom:hover:not(:disabled) { filter: brightness(1.06); }
 .crop-zoom:active:not(:disabled) { filter: brightness(0.96); }
-.crop-zoom:disabled { cursor: default; opacity: 0.55; }
+.crop-zoom:disabled { cursor: default; opacity: var(--opacity-disabled); }
 .crop-zoom:focus-visible,
 .crop-zoom[data-forced-state="focus-visible"] {
   outline: 1.5px solid var(--focus-ring);

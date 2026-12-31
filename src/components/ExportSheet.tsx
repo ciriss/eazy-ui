@@ -218,13 +218,13 @@ export function ExportSheet({
     <div
       data-state={forcedState}
       className={`panel w-full max-w-[480px] rounded-[var(--r-lg)] transition-opacity ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
       <div
         ref={rimRef}
         {...rimProps}
-        className="machined-sheen overflow-hidden rounded-[inherit] transition-colors duration-150"
+        className="machined-sheen overflow-hidden rounded-[inherit] transition-colors duration-[var(--dur-fast)]"
         style={simulateHover ? { background: 'var(--bg-raised)' } : undefined}
       >
         {/* Header + target switcher */}

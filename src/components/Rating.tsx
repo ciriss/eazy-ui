@@ -38,7 +38,7 @@ export function Rating({ label, name, value, defaultValue = 0, onChange, disable
   }
 
   return (
-    <fieldset className={`control-group ${off ? 'opacity-45' : ''}`} data-state={state} aria-busy={loading || undefined}
+    <fieldset className={`control-group ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`} data-state={state} aria-busy={loading || undefined}
       aria-disabled={off || undefined} aria-readonly={readOnly || undefined} disabled={off || loading}>
       <legend className="field-label mb-2 max-w-full wrap-anywhere">{label}</legend>
       <div className="rating-stars" onPointerLeave={() => setHover(0)} onKeyDown={onKeyDown}>

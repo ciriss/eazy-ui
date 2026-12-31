@@ -61,7 +61,7 @@ export function Stepper({
 
   return (
     <nav
-      className={`w-full ${locked && (disabled || forced === 'disabled') ? 'opacity-45' : ''}`}
+      className={`w-full ${locked && (disabled || forced === 'disabled') ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       aria-label={label}
       data-state={forced}
       aria-disabled={locked || undefined}

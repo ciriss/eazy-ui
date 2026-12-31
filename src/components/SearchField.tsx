@@ -58,7 +58,7 @@ export function SearchField({
 
   return (
     <form
-      className={`search-field w-full ${off ? 'opacity-45' : ''}`}
+      className={`search-field w-full ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       data-state={forced}
       aria-disabled={off || undefined}
       aria-busy={loading || undefined}

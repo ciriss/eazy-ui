@@ -78,7 +78,7 @@ export function Tabs({
     <div
       data-state={forcedState}
       aria-busy={isLoading || undefined}
-      className={`w-full ${isDisabled ? 'opacity-45' : ''}`}
+      className={`w-full ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''}`}
     >
       <div
         role="tablist"
@@ -110,7 +110,7 @@ export function Tabs({
               }
               onClick={() => onChange(item.value)}
               onKeyDown={(event) => handleKeyDown(event, index)}
-              className={`tactile-press focus-ring relative z-10 flex h-10 pointer-coarse:h-11 shrink-0 items-center gap-2 rounded-t-[var(--r-sm)] px-3 text-[length:var(--t-small)] font-medium transition-colors duration-200 ease-out ${
+              className={`tactile-press focus-ring relative z-10 flex h-10 pointer-coarse:h-11 shrink-0 items-center gap-2 rounded-t-[var(--r-sm)] px-3 text-[length:var(--t-small)] font-medium transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] ${
                 active
                   ? 'bg-[var(--accent-tint)] text-[var(--accent-ink)]'
                   : 'text-[var(--ink-3)] hover:bg-[var(--bg-surface)]/55 hover:text-[var(--ink-2)]'
@@ -118,7 +118,7 @@ export function Tabs({
                 forcedState === 'active' && active ? 'scale-[0.985]' : ''
               }`}
             >
-              {item.icon ? <span aria-hidden="true" className="transition-transform duration-200">{item.icon}</span> : null}
+              {item.icon ? <span aria-hidden="true" className="transition-transform duration-[var(--dur-base)]">{item.icon}</span> : null}
               <span className="whitespace-nowrap">{item.label}</span>
               {active && (
                 <motion.span

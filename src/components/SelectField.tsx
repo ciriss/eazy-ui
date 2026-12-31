@@ -50,7 +50,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(
     return (
       <div
         data-state={forcedState}
-        className={`w-full ${isDisabled && !isLoading ? 'opacity-45' : ''}`}
+        className={`w-full ${isDisabled && !isLoading ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       >
         <label
           htmlFor={id}
@@ -65,7 +65,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(
         >
           {leadingIcon ? (
             <span
-              className="pointer-events-none field-icon shrink-0 text-[var(--ink-4)] transition-colors duration-200"
+              className="pointer-events-none field-icon shrink-0 text-[var(--ink-4)] transition-colors duration-[var(--dur-base)]"
               aria-hidden="true"
             >
               {leadingIcon}
@@ -83,7 +83,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(
                 .join(' ') || undefined
             }
             aria-busy={isLoading || undefined}
-            className={`h-full min-w-0 flex-1 cursor-pointer appearance-none border-0 bg-transparent py-0 pr-6 text-[length:var(--t-small)] text-[var(--ink-1)] outline-none transition-[color,opacity] duration-200 disabled:cursor-not-allowed ${className}`}
+            className={`h-full min-w-0 flex-1 cursor-pointer appearance-none border-0 bg-transparent py-0 pr-6 text-[length:var(--t-small)] text-[var(--ink-1)] outline-none transition-[color,opacity] duration-[var(--dur-base)] disabled:cursor-not-allowed ${className}`}
             onFocus={(event) => {
               setIsFocused(true);
               selectProps.onFocus?.(event);
@@ -105,7 +105,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(
             ))}
           </select>
           <span
-            className="pointer-events-none absolute right-3 text-[var(--ink-3)] transition-[transform,color] duration-200"
+            className="pointer-events-none absolute right-3 text-[var(--ink-3)] transition-[transform,color] duration-[var(--dur-base)]"
             aria-hidden="true"
           >
             {isLoading ? (
@@ -119,7 +119,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(
           <p
             id={messageId}
             role={error ? 'alert' : undefined}
-            className={`mt-2 flex items-center gap-1.5 text-[length:var(--t-meta)] leading-relaxed transition-[color,opacity] duration-200 ${
+            className={`mt-2 flex items-center gap-1.5 text-[length:var(--t-meta)] leading-relaxed transition-[color,opacity] duration-[var(--dur-base)] ${
               error ? 'text-[var(--danger-ink)]' : 'text-[var(--ink-3)]'
             }`}
           >

@@ -71,7 +71,7 @@ export function Accordion({
       data-state={forcedState}
       aria-busy={isLoading || undefined}
       className={`panel w-full overflow-hidden rounded-[var(--r-lg)] ${
-        isDisabled ? 'opacity-45' : ''
+        isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''
       }`}
     >
       {items.map((item, index) => {
@@ -98,7 +98,7 @@ export function Accordion({
                 }
                 onClick={() => toggle(item.id)}
                 onKeyDown={(event) => moveFocus(event, index)}
-                className={`tactile-press focus-ring flex w-full items-center justify-between gap-4 px-4 py-4 text-left transition-[background-color,color,transform] duration-200 ease-out ${
+                className={`tactile-press focus-ring flex w-full items-center justify-between gap-4 px-4 py-4 text-left transition-[background-color,color,transform] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
                   index === 0 && forcedState === 'hover'
                     ? 'bg-[var(--bg-raised)]/60'
                     : 'hover:bg-[var(--bg-surface)]/65'
@@ -118,7 +118,7 @@ export function Accordion({
                   aria-hidden="true"
                   animate={{ rotate: isOpen ? 90 : 0 }}
                   transition={{ duration: reducedMotion ? 0 : 0.17, ease: [0.23, 1, 0.32, 1] }}
-                  className={`grid size-7 shrink-0 place-items-center rounded-[var(--r-xs)] transition-colors duration-200 ${
+                  className={`grid size-7 shrink-0 place-items-center rounded-[var(--r-xs)] transition-colors duration-[var(--dur-base)] ${
                     isOpen ? 'text-[var(--accent-ink)]' : 'text-[var(--ink-3)]'
                   }`}
                 >

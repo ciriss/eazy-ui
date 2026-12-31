@@ -303,7 +303,7 @@ export function SegmentedControl<T extends string | number = string>({
       className={`well relative inline-flex touch-pan-y select-none items-center rounded-[var(--r-sm)] p-[3px] ${
         size === 'sm' ? 'h-8' : 'h-9'
       } ${fullWidth ? 'flex w-full' : ''} ${scrubbing ? 'cursor-grabbing' : ''} ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       }`}
     >
       {options.map((option, index) => {
@@ -339,7 +339,7 @@ export function SegmentedControl<T extends string | number = string>({
               }
             }}
             onKeyDown={(e) => handleKeyDown(e, index)}
-            className={`tactile-press focus-ring relative inline-flex h-full items-center justify-center gap-1.5 rounded-[var(--r-xs)] border-0 bg-transparent font-medium whitespace-nowrap transition-colors duration-140 disabled:cursor-not-allowed disabled:opacity-40 ${
+            className={`tactile-press focus-ring relative inline-flex h-full items-center justify-center gap-1.5 rounded-[var(--r-xs)] border-0 bg-transparent font-medium whitespace-nowrap transition-colors duration-[var(--dur-fast)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] ${
               size === 'sm' ? 'px-2.5 text-[length:var(--t-micro)]' : 'px-3 text-[length:var(--t-meta)]'
             } ${fullWidth ? 'min-w-0 flex-1' : ''} ${scrubbing ? '!cursor-grabbing' : ''} ${
               isActive

@@ -68,7 +68,7 @@ export function Pagination({
           goTo(total);
         }
       }}
-      className={`inline-flex max-w-full items-center gap-2 ${isDisabled && !isLoading ? 'opacity-45' : ''}`}
+      className={`inline-flex max-w-full items-center gap-2 ${isDisabled && !isLoading ? 'opacity-[var(--opacity-disabled)]' : ''}`}
     >
       <div className="scrollbar-hide relative flex max-w-full items-center gap-0.5 overflow-x-auto rounded-[var(--r-md)] p-1 scrollbar-hide">
         <button

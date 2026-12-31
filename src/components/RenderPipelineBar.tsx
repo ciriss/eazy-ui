@@ -146,7 +146,7 @@ export function RenderPipelineBar({
       data-state={forcedState}
       data-forced-state={simulateFocus ? 'focus-visible' : undefined}
       className={`machined-sheen focus-ring panel w-full max-w-[640px] overflow-hidden rounded-[var(--r-lg)] transition-opacity ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
       style={
         simulateHover

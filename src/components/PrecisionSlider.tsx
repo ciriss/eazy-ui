@@ -180,8 +180,8 @@ export function PrecisionSlider({
   return (
     <div
       data-state={forcedState}
-      className={`panel w-full rounded-[var(--r-lg)] p-5 transition-opacity duration-150 ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+      className={`panel w-full rounded-[var(--r-lg)] p-5 transition-opacity duration-[var(--dur-fast)] ${
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       }`}
     >
       {/* Header */}

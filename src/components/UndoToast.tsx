@@ -243,7 +243,7 @@ export function UndoToast({
             }
           }}
           className={`w-full max-w-[440px] ${
-            isDisabled ? 'pointer-events-none opacity-40' : ''
+            isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
           } ${className}`}
         >
           <motion.div

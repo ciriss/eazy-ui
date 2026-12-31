@@ -214,7 +214,7 @@ export function TraceSidebar({
         standalonePreview
           ? 'panel max-h-[460px] w-[272px] max-w-full rounded-[var(--r-lg)] p-3'
           : 'h-full w-[256px] bg-transparent py-2 pl-1 pr-0'
-      } ${isSidebarDisabled ? 'pointer-events-none opacity-45' : ''} ${className}`}
+      } ${isSidebarDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''} ${className}`}
     >
       {/* Identity */}
       <div className="flex items-center justify-between px-2 pb-5 pt-2">

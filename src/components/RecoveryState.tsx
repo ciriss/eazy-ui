@@ -104,13 +104,13 @@ export function RecoveryState({
       role={tone === 'empty' ? 'region' : 'alert'}
       data-state={forcedState}
       className={`panel w-full max-w-[520px] rounded-[var(--r-lg)] transition-opacity ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
       <div
         ref={rimRef}
         {...rimProps}
-        className="lattice-wash machined-sheen overflow-hidden rounded-[inherit] p-5 transition-colors duration-150"
+        className="lattice-wash machined-sheen overflow-hidden rounded-[inherit] p-5 transition-colors duration-[var(--dur-fast)]"
         style={simulateHover ? { backgroundColor: 'var(--bg-raised)' } : undefined}
       >
         <div className="flex items-start gap-3.5">

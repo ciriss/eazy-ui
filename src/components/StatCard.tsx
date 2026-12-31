@@ -82,7 +82,7 @@ function sparkGeometry(series: number[]) {
   return { min, max, coords, ...chartPaths(coords, SPARK_HEIGHT) };
 }
 
-/** Rolls toward `target` in 240ms with the shared ease-out curve. */
+/** Rolls toward `target` in 240ms with the shared easing curve. */
 function useRollingNumber(target: number, animate: boolean): number {
   const [display, setDisplay] = useState(animate ? 0 : target);
   const fromRef = useRef(animate ? 0 : target);
@@ -293,12 +293,12 @@ export function StatCard({
 
   const rootClassName = [
     'stat-panel machined-sheen panel relative w-full select-none rounded-[var(--r-lg)] p-4 sm:p-5',
-    'transition-[background-color,box-shadow,transform,opacity] duration-200 ease-[var(--ease-out)]',
+    'transition-[background-color,box-shadow,transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-out)]',
     interactiveState === 'hover'
       ? 'ring-1 ring-[var(--line-strong)]'
       : '',
     forcedState === 'active' ? 'scale-[0.997]' : '',
-    isDisabled ? 'pointer-events-none opacity-45' : '',
+    isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -345,7 +345,7 @@ export function StatCard({
 
       {isLoading ? (
         <div className="mt-5 flex flex-col gap-3" aria-hidden="true">
-          <span className="skeleton-sweep block h-[34px] w-[142px] rounded-[6px] bg-[var(--bg-track)]" />
+          <span className="skeleton-sweep block h-[34px] w-[142px] rounded-[var(--r-xs)] bg-[var(--bg-track)]" />
           <span className="skeleton-sweep block h-[14px] w-[196px] rounded-[4px] bg-[var(--bg-track)]" />
         </div>
       ) : (
@@ -399,7 +399,7 @@ export function StatCard({
         {isLoading ? (
           <div
             aria-hidden="true"
-            className="skeleton-sweep mt-3 h-16 rounded-[6px] bg-[var(--bg-track)] opacity-70"
+            className="skeleton-sweep mt-3 h-16 rounded-[var(--r-xs)] bg-[var(--bg-track)] opacity-70"
           />
         ) : (
           <>
@@ -419,7 +419,7 @@ export function StatCard({
               onBlur={() => {
                 if (forcedState === 'default') setActivePoint(null);
               }}
-              className="focus-ring relative mt-2 h-16 touch-pan-y touch-pinch-zoom cursor-crosshair rounded-[6px]"
+              className="focus-ring relative mt-2 h-16 touch-pan-y touch-pinch-zoom cursor-crosshair rounded-[var(--r-xs)]"
             >
               <svg
                 aria-hidden="true"

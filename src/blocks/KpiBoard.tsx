@@ -170,7 +170,7 @@ function FocusCard() {
                 type="button"
                 aria-expanded={open}
                 onClick={() => setOpenId(open ? null : row.id)}
-                className="tactile-press focus-ring group flex w-full items-start gap-2 rounded-[6px] py-3 text-left"
+                className="tactile-press focus-ring group flex w-full items-start gap-2 rounded-[var(--r-xs)] py-3 text-left"
               >
                 <span
                   aria-hidden="true"
@@ -191,7 +191,7 @@ function FocusCard() {
                   size={10}
                   weight="bold"
                   aria-hidden="true"
-                  className={`mt-1 shrink-0 text-[var(--ink-4)] transition-transform duration-150 ease-[var(--ease-out)] ${
+                  className={`mt-1 shrink-0 text-[var(--ink-4)] transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                     open ? 'rotate-90' : ''
                   }`}
                 />

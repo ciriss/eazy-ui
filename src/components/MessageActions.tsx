@@ -283,7 +283,7 @@ export function MessageActions({
   const forcedHintButton = simulateActive ? 'copy' : simulateFocus ? 'copy' : simulateHover ? 'regenerate' : null;
 
   const iconButtonClass =
-    'tactile-press focus-ring inline-flex size-8 items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-3)] outline-none transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-1)] disabled:cursor-not-allowed disabled:opacity-40 sm:h-7 sm:w-7';
+    'tactile-press focus-ring inline-flex size-8 items-center justify-center rounded-[var(--r-sm)] text-[var(--ink-3)] outline-none transition-[background-color,color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-1)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] sm:h-7 sm:w-7';
 
   if (!isLoading && !canCopy && !showVersions && !canVote && !(speechEnabled && voice)) return null;
 
@@ -299,15 +299,15 @@ export function MessageActions({
       aria-keyshortcuts={canCopy ? 'Meta+C Control+C' : undefined}
       data-quiet={quiet ? 'true' : 'false'}
       onKeyDown={handleKeyDown}
-      className={`flex w-full flex-col transition-opacity duration-200 ease-[var(--ease-out)] ${
+      className={`flex w-full flex-col transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] ${
         quiet && !feedbackOpen && !isLocked ? 'pointer-fine:opacity-80 hover:opacity-100 focus-within:opacity-100 group-hover:opacity-100' : ''
       } ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       }`}
     >
       {isLoading ? (
         <div className="flex items-center gap-2" aria-hidden="true">
-          <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--bg-raised)]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-[var(--r-xs)] bg-[var(--bg-raised)]">
             <CircleSpin />
           </span>
           <span
@@ -381,7 +381,7 @@ export function MessageActions({
                     disabled={isDisabled || currentVersion <= 0}
                     aria-label="Previous version" title="Previous version"
                     onClick={() => changeVersion(currentVersion - 1)}
-                    className="tactile-press focus-ring flex h-7 w-7 items-center justify-center rounded-[4px] text-[var(--ink-4)] outline-none transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-2)] disabled:cursor-not-allowed disabled:opacity-35 sm:size-6"
+                    className="tactile-press focus-ring flex h-7 w-7 items-center justify-center rounded-[4px] text-[var(--ink-4)] outline-none transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-2)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] sm:size-6"
                   >
                     <CaretLeft size={9} weight="bold" aria-hidden="true" />
                   </button>
@@ -397,7 +397,7 @@ export function MessageActions({
                     disabled={isDisabled || currentVersion >= versionCount - 1}
                     aria-label="Next version" title="Next version"
                     onClick={() => changeVersion(currentVersion + 1)}
-                    className="tactile-press focus-ring flex h-7 w-7 items-center justify-center rounded-[4px] text-[var(--ink-4)] outline-none transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-2)] disabled:cursor-not-allowed disabled:opacity-35 sm:size-6"
+                    className="tactile-press focus-ring flex h-7 w-7 items-center justify-center rounded-[4px] text-[var(--ink-4)] outline-none transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-2)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] sm:size-6"
                   >
                     <CaretRight size={9} weight="bold" aria-hidden="true" />
                   </button>
@@ -508,7 +508,7 @@ export function MessageActions({
                     if (isOther) setOtherOpen(true);
                     else sendReason(reason);
                   }}
-                  className="tactile-press focus-ring inline-flex h-7 items-center rounded-[6px] bg-[var(--bg-raised)] px-2 text-[length:var(--t-micro)] text-[var(--ink-2)] shadow-[var(--rim-top)] outline-none transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-1)] disabled:cursor-not-allowed disabled:opacity-40 sm:h-6"
+                  className="tactile-press focus-ring inline-flex h-7 items-center rounded-[var(--r-xs)] bg-[var(--bg-raised)] px-2 text-[length:var(--t-micro)] text-[var(--ink-2)] shadow-[var(--rim-top)] outline-none transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-1)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] sm:h-6"
                   style={{ fontFamily: 'var(--font-mono)' }}
                 >
                   {reason}
@@ -517,7 +517,7 @@ export function MessageActions({
             })}
             {otherOpen && (
               <span className="flex min-w-0 flex-1 items-center gap-1.5">
-                <span className="field-well flex h-6 min-w-0 flex-1 items-center rounded-[6px] px-2">
+                <span className="field-well flex h-6 min-w-0 flex-1 items-center rounded-[var(--r-xs)] px-2">
                   <input
                     autoFocus
                     value={otherText}
@@ -538,7 +538,7 @@ export function MessageActions({
                   type="button"
                   disabled={isDisabled || otherText.trim().length === 0}
                   onClick={sendOther}
-                  className="tactile-press focus-ring inline-flex h-7 items-center rounded-[6px] bg-[var(--bg-raised)] px-2 text-[length:var(--t-micro)] font-medium text-[var(--ink-2)] shadow-[var(--rim-top)] outline-none transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-1)] disabled:cursor-not-allowed disabled:opacity-40 sm:h-6"
+                  className="tactile-press focus-ring inline-flex h-7 items-center rounded-[var(--r-xs)] bg-[var(--bg-raised)] px-2 text-[length:var(--t-micro)] font-medium text-[var(--ink-2)] shadow-[var(--rim-top)] outline-none transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-1)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] sm:h-6"
                   style={{ fontFamily: 'var(--font-mono)' }}
                 >
                   Send

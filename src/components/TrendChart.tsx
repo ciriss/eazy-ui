@@ -214,12 +214,12 @@ export function TrendChart({
 
   const rootClassName = [
     'trend-panel machined-sheen panel relative w-full select-none rounded-[var(--r-lg)] p-4 sm:p-6',
-    'transition-[background-color,box-shadow,transform,opacity] duration-200 ease-[var(--ease-out)]',
+    'transition-[background-color,box-shadow,transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-out)]',
     interactiveState === 'hover'
       ? 'ring-1 ring-[var(--line-strong)]'
       : '',
     forcedState === 'active' ? 'scale-[0.997]' : '',
-    isDisabled ? 'pointer-events-none opacity-45' : '',
+    isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -459,7 +459,7 @@ export function TrendChart({
               disabled={busy}
               data-forced-state={forcedState === 'focus-visible' ? 'focus-visible' : undefined}
               onClick={() => setShowPrevious((previous) => !previous)}
-              className="focus-ring inline-flex min-h-7 items-center gap-2 rounded-[var(--r-xs)] px-1 hover:text-[var(--ink-1)] aria-[pressed=false]:text-[var(--ink-4)] disabled:opacity-40"
+              className="focus-ring inline-flex min-h-7 items-center gap-2 rounded-[var(--r-xs)] px-1 hover:text-[var(--ink-1)] aria-[pressed=false]:text-[var(--ink-4)] disabled:opacity-[var(--opacity-disabled)]"
             >
               {showPrevious
                 ? <span aria-hidden="true" className="w-4 border-t-2 border-dashed border-current" />

@@ -267,8 +267,8 @@ export function ContextWindow({
       role="group"
       aria-label={title}
       onKeyDown={handleKeyDown}
-      className={`machined-sheen panel flex w-full max-w-[420px] flex-col overflow-hidden rounded-[var(--r-lg)] transition-opacity duration-200 ease-[var(--ease-out)] ${
-        isDisabled ? 'pointer-events-none opacity-45' : ''
+      className={`machined-sheen panel flex w-full max-w-[420px] flex-col overflow-hidden rounded-[var(--r-lg)] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] ${
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       }`}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-[var(--line)] px-3.5 py-2.5">
@@ -368,7 +368,7 @@ export function ContextWindow({
                 return (
                   <span
                     key={index}
-                    className="context-cell aspect-square transition-opacity duration-150 ease-[var(--ease-out)]"
+                    className="context-cell aspect-square transition-opacity duration-[var(--dur-fast)] ease-[var(--ease-out)]"
                     style={{
                       backgroundColor: `color-mix(in srgb, ${cell.color} 84%, var(--bg-panel))`,
                       animationDelay: `${(index % columns) * 5 + Math.floor(index / columns) * 8}ms`,
@@ -396,7 +396,7 @@ export function ContextWindow({
               const keptItems = (part.items ?? []).filter(
                 (item) => !entry.removedItems.includes(item.id),
               );
-              const rowClasses = `group flex w-full items-center gap-2 px-3.5 py-1.5 text-left transition-colors duration-150 ease-[var(--ease-out)] ${
+              const rowClasses = `group flex w-full items-center gap-2 px-3.5 py-1.5 text-left transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                 isHintHover ? 'bg-[var(--bg-surface)]' : hoverClass(part.id)
               } ${hasItems ? 'tactile-press focus-ring cursor-pointer' : ''}`;
 
@@ -445,7 +445,7 @@ export function ContextWindow({
                         size={9}
                         weight="bold"
                         aria-hidden="true"
-                        className={`shrink-0 text-[var(--ink-4)] transition-transform duration-200 ease-[var(--ease-out)] ${
+                        className={`shrink-0 text-[var(--ink-4)] transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] ${
                           isOpen ? 'rotate-90' : ''
                         }`}
                       />
@@ -494,7 +494,7 @@ export function ContextWindow({
                             disabled={isLocked || part.locked}
                             aria-label={`Remove ${item.label}`}
                             onClick={() => removeItem(part, item)}
-                            className="tactile-press focus-ring -m-1 flex h-7 w-7 items-center justify-center rounded-[4px] text-[var(--ink-4)] transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-2)] disabled:cursor-not-allowed disabled:opacity-40 sm:-m-0.5 sm:size-6"
+                            className="tactile-press focus-ring -m-1 flex h-7 w-7 items-center justify-center rounded-[4px] text-[var(--ink-4)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-2)] disabled:cursor-not-allowed disabled:opacity-[var(--opacity-disabled)] sm:-m-0.5 sm:size-6"
                           >
                             <Trash size={10} weight="bold" />
                           </button>
@@ -531,7 +531,7 @@ export function ContextWindow({
                 data-forced-state={
                   simulateFocus ? 'focus-visible' : simulateActive ? 'active' : undefined
                 }
-                className={`focus-ring inline-flex h-7 items-center gap-1.5 rounded-[var(--r-sm)] px-2 text-[length:var(--t-micro)] font-medium transition-[background-color,color] duration-150 ease-[var(--ease-out)] ${
+                className={`focus-ring inline-flex h-7 items-center gap-1.5 rounded-[var(--r-sm)] px-2 text-[length:var(--t-micro)] font-medium transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                   compactPhase !== 'idle' || compactedIds.length > 0
                     ? 'text-[var(--success-ink)]'
                     : 'tactile-press bg-[var(--bg-raised)] text-[var(--ink-2)] shadow-[var(--rim-top)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-1)]'

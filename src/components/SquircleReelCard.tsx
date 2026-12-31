@@ -412,13 +412,13 @@ export function SquircleReelCard({
               toggle();
             }
           }}
-          className={`machined-sheen before:z-20 focus-ring relative w-full select-none overflow-hidden bg-[var(--bg-media)] transition-shadow duration-300 ${
+          className={`machined-sheen before:z-20 focus-ring relative w-full select-none overflow-hidden bg-[var(--bg-media)] transition-shadow duration-[var(--dur-slow)] ${
             variant === 'framed'
               ? 'panel rounded-[var(--r-xl)] p-1.5'
               : 'rounded-[var(--r-xl)]'
           } ${
             isDisabled
-              ? 'pointer-events-none opacity-40'
+              ? 'pointer-events-none opacity-[var(--opacity-disabled)]'
               : 'cursor-pointer'
           }`}
           style={
@@ -489,7 +489,7 @@ export function SquircleReelCard({
                       setVideoFailed(true);
                       setVideoDuration(null);
                     }}
-                    className={`h-full w-full object-cover transition-opacity duration-500 ${
+                    className={`h-full w-full object-cover transition-opacity duration-[var(--dur-slow)] ${
                       videoReady ? 'opacity-100' : 'opacity-0'
                     }`}
                   />

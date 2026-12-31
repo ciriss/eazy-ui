@@ -266,7 +266,7 @@ html:has(.app-dialog[open]) { overflow: hidden; }
   color: var(--ink-2);
 }
 .calendar-day[data-outside] { color: var(--ink-4); }
-.calendar-day:disabled { opacity: 0.4; }
+.calendar-day:disabled { opacity: var(--opacity-disabled); }
 .calendar-day[aria-current="date"]::after {
   content: "";
   position: absolute;
@@ -467,11 +467,15 @@ html:has(.app-dialog[open]) { overflow: hidden; }
 .file-tree svg { flex: none; color: var(--ink-3); }
 .file-tree svg:first-child { transition: transform var(--dur-base) var(--ease-out); }
 .file-tree [aria-expanded="true"] svg:first-child { transform: rotate(90deg); }
-.file-tree li:is(:hover, [data-forced-state="hover"]):not([aria-disabled]) { background-color: var(--bg-hover); }
+.file-tree li:is(:hover, [data-forced-state="hover"]):not([aria-disabled]):not([aria-selected="true"]) { background-color: var(--bg-hover); }
 .file-tree li:is([aria-selected="true"], [data-forced-state="active"]) {
   background: var(--accent-tint);
   color: var(--accent-ink);
   font-weight: 500;
+}
+.file-tree li[aria-selected="true"]:is(:hover, [data-forced-state="hover"]):not([aria-disabled]) {
+  background: var(--accent-tint);
+  color: var(--accent-ink);
 }
 .file-tree li:is(:active, [data-forced-state="active"]):not([aria-disabled]) { box-shadow: var(--rim-sunken); }
 .file-tree li[aria-selected="true"] svg { color: currentColor; }
@@ -551,9 +555,13 @@ html:has(.app-dialog[open]) { overflow: hidden; }
 }
 .code-block { border-radius: var(--r-md); }
 .code-tool { color: var(--ink-3); }
-.code-block .code-tool:is(:hover, [data-forced-state="hover"]):not(:disabled) {
+.code-block .code-tool:is(:hover, [data-forced-state="hover"]):not(:disabled):not([aria-pressed="true"]) {
   color: var(--ink-1);
   background: var(--bg-hover);
+}
+.code-block .code-tool[aria-pressed="true"]:is(:hover, [data-forced-state="hover"]):not(:disabled) {
+  color: var(--accent-ink);
+  background: var(--accent-tint);
 }
 .code-block .code-tool:is(:active, [data-forced-state="active"]):not(:disabled) { color: var(--accent-ink); }
 .code-block .code-tool[aria-pressed="true"] {
@@ -604,7 +612,8 @@ html:has(.app-dialog[open]) { overflow: hidden; }
   overflow-wrap: inherit;
 }
 .combo-option[aria-disabled="true"] { cursor: default; }
-.combo-option:not([aria-disabled="true"]):hover { background: var(--bg-hover); }
+.combo-option:not([aria-disabled="true"]):not([aria-selected="true"]):hover { background: var(--bg-hover); }
+.combo-option[aria-selected="true"]:not([aria-disabled="true"]):hover { background: var(--accent-tint); }
 
 .crop-viewport {
   position: relative;

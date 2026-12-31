@@ -372,7 +372,7 @@ export function ApprovalInbox({ className = '' }: { className?: string }) {
                         }
                       }}
                       aria-pressed={isSelected}
-                      className={`tactile-press focus-ring relative flex w-full items-start gap-2.5 overflow-hidden rounded-[var(--r-md)] px-3.5 py-3.5 text-left transition-[background-color,box-shadow,opacity] duration-200 ease-[var(--ease-out)] ${
+                      className={`tactile-press focus-ring relative flex w-full items-start gap-2.5 overflow-hidden rounded-[var(--r-md)] px-3.5 py-3.5 text-left transition-[background-color,box-shadow,opacity] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
                         isSelected
                           ? 'bg-[var(--accent-tint)] shadow-[inset_0_0_0_1px_var(--accent-glow)]'
                           : 'bg-[var(--bg-panel)] shadow-[var(--rim-full)] hover:bg-[var(--bg-surface)]'
@@ -380,7 +380,7 @@ export function ApprovalInbox({ className = '' }: { className?: string }) {
                     >
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-y-0 left-0 w-[2px] transition-colors duration-200 ${
+                        className={`absolute inset-y-0 left-0 w-[2px] transition-colors duration-[var(--dur-base)] ${
                           isSelected ? 'bg-[var(--accent)]' : 'bg-transparent'
                         }`}
                       />

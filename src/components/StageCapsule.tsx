@@ -335,7 +335,7 @@ export function StageCapsule({
       onKeyDown={handleToolbarKeyDown}
       {...rimProps}
       className={`stage-capsule machined-sheen inline-flex h-12 max-w-full items-center gap-0.5 rounded-[var(--r-lg)] bg-[var(--bg-panel)]/95 p-1.5 shadow-[var(--rim-full),var(--shadow-2)] backdrop-blur-xl ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
       {onTogglePlay && (
@@ -353,7 +353,7 @@ export function StageCapsule({
             data-forced-state={
               simulateFocus ? 'focus-visible' : simulateActive ? 'active' : undefined
             }
-            className={`tactile-press focus-ring inline-flex h-9 items-center gap-1.5 rounded-[var(--r-md)] px-2.5 transition-[background-color,color,box-shadow] duration-150 ${
+            className={`tactile-press focus-ring inline-flex h-9 items-center gap-1.5 rounded-[var(--r-md)] px-2.5 transition-[background-color,color,box-shadow] duration-[var(--dur-fast)] ${
               simulateHover
                 ? 'bg-[var(--bg-raised)] text-[var(--ink-1)]'
                 : isPlaying

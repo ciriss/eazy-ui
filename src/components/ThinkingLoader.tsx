@@ -144,7 +144,7 @@ export function ThinkingLoader({
       data-state={forcedState}
       aria-busy={!settled || isBusyForced || undefined}
       aria-disabled={isDisabled || undefined}
-      className={`inline-flex max-w-full flex-col gap-2 ${isDisabled ? 'opacity-45' : ''} ${className}`}
+      className={`inline-flex max-w-full flex-col gap-2 ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''} ${className}`}
     >
       <Trigger
         type={canAdvance ? 'button' : undefined}
@@ -160,7 +160,7 @@ export function ThinkingLoader({
         }
         onClick={canAdvance ? () => setStep((activeIndex + 1) % safePhases.length) : undefined}
         aria-label={canAdvance ? `${label}. Thinking, phase ${activeIndex + 1} of ${safePhases.length}. Activate to advance.` : undefined}
-        className={`${canAdvance ? 'focus-ring tactile-press machined-sheen' : ''} relative inline-flex min-h-7 max-w-full items-center overflow-hidden text-left transition-[background-color,box-shadow,color] duration-200 ease-[var(--ease-out)] ${
+        className={`${canAdvance ? 'focus-ring tactile-press machined-sheen' : ''} relative inline-flex min-h-7 max-w-full items-center overflow-hidden text-left transition-[background-color,box-shadow,color] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
           isPlain
             ? 'rounded-[var(--r-xs)] bg-transparent text-[var(--ink-2)]'
             : forceHover
@@ -241,7 +241,7 @@ export function ThinkingLoader({
                 return (
                   <span
                     key={`${phaseName}-${index}`}
-                    className={`h-full flex-1 rounded-[2px] transition-colors duration-200 ease-[var(--ease-out)] ${
+                    className={`h-full flex-1 rounded-[2px] transition-colors duration-[var(--dur-base)] ease-[var(--ease-out)] ${
                       current
                         ? 'phase-grain bg-[var(--accent)]'
                         : reached

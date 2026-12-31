@@ -33,7 +33,7 @@ export function TokenMeter({ label, used, limit, disabled }: TokenMeterProps) {
 
   return (
     <section
-      className={`token-meter panel w-full rounded-[var(--r-lg)] p-4 ${off ? 'opacity-45' : ''}`}
+      className={`token-meter panel w-full rounded-[var(--r-lg)] p-4 ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       data-state={forced}
       data-level={level}
       data-forced-state={forced === 'default' ? undefined : forced}

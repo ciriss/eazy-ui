@@ -61,12 +61,12 @@ export function ProgressBar({
   return (
     <div
       data-state={forcedState}
-      className={`w-full ${isDisabled ? 'opacity-45' : ''}`}
+      className={`w-full ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''}`}
     >
       <div className="mb-2 flex items-baseline justify-between gap-4">
-        <span className="text-[length:var(--t-small)] font-medium text-[var(--ink-2)] transition-colors duration-200">{label}</span>
+        <span className="text-[length:var(--t-small)] font-medium text-[var(--ink-2)] transition-colors duration-[var(--dur-base)]">{label}</span>
         {!isIndeterminate ? (
-          <span className="font-medium tabular-nums text-[length:var(--t-meta)] text-[var(--ink-2)] transition-colors duration-200">
+          <span className="font-medium tabular-nums text-[length:var(--t-meta)] text-[var(--ink-2)] transition-colors duration-[var(--dur-base)]">
             {Math.round(percentage)}%
           </span>
         ) : null}
@@ -79,7 +79,7 @@ export function ProgressBar({
         aria-valuemax={isIndeterminate ? undefined : safeMax}
         aria-valuenow={isIndeterminate ? undefined : safeValue}
         aria-busy={isIndeterminate || undefined}
-        className={`well relative h-2 overflow-hidden rounded-[3px] transition-[transform,box-shadow] duration-200 ease-out ${
+        className={`well relative h-2 overflow-hidden rounded-[3px] transition-[transform,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
           forcedState === 'hover'
             ? 'shadow-[var(--rim-sunken),0_0_0_1px_var(--line-strong)]'
             : forcedState === 'focus-visible'
@@ -103,7 +103,7 @@ export function ProgressBar({
         )}
       </div>
       {description ? (
-        <p className="mt-2 text-[length:var(--t-meta)] text-[var(--ink-3)] transition-colors duration-200">{description}</p>
+        <p className="mt-2 text-[length:var(--t-meta)] text-[var(--ink-3)] transition-colors duration-[var(--dur-base)]">{description}</p>
       ) : null}
     </div>
   );
@@ -151,7 +151,7 @@ export function ProgressCircle({
       aria-valuenow={isIndeterminate ? undefined : safeValue}
       aria-busy={isIndeterminate || undefined}
       data-state={forcedState}
-      className={`relative inline-flex items-center justify-center transition-[transform] duration-200 ease-out ${forcedState === 'disabled' ? 'opacity-45' : ''} ${forcedState === 'active' ? 'scale-105' : ''} ${className}`}
+      className={`relative inline-flex items-center justify-center transition-[transform] duration-[var(--dur-base)] ease-[var(--ease-out)] ${forcedState === 'disabled' ? 'opacity-[var(--opacity-disabled)]' : ''} ${forcedState === 'active' ? 'scale-105' : ''} ${className}`}
       style={{ width: size, height: size }}
     >
       <svg
@@ -181,7 +181,7 @@ export function ProgressCircle({
         })}
       </svg>
       {!isIndeterminate ? (
-        <span className="absolute font-semibold tabular-nums text-[length:var(--t-meta)] text-[var(--ink-1)] transition-colors duration-200">
+        <span className="absolute font-semibold tabular-nums text-[length:var(--t-meta)] text-[var(--ink-1)] transition-colors duration-[var(--dur-base)]">
           {Math.round(percentage)}
         </span>
       ) : null}

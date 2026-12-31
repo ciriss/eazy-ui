@@ -68,7 +68,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
     return (
       <div
         data-state={forcedState}
-        className={`w-full ${isDisabled ? 'opacity-45' : ''}`}
+        className={`w-full ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       >
         <div className="mb-2 flex items-baseline justify-between gap-3">
           <label

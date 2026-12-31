@@ -375,7 +375,7 @@ export function SourceMap({
           setHoveredId(null);
         }
       }}
-      className={`panel @container w-full min-w-0 overflow-hidden rounded-[var(--r-lg)] transition-shadow duration-200 ease-[var(--ease-out)] ${isDisabled ? 'pointer-events-none opacity-45' : ''} ${className}`}
+      className={`panel @container w-full min-w-0 overflow-hidden rounded-[var(--r-lg)] transition-shadow duration-[var(--dur-base)] ease-[var(--ease-out)] ${isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''} ${className}`}
     >
       {/* Header: the model that read the input and how far the trace reaches. */}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--line-soft)] px-4 py-2.5">
@@ -409,7 +409,7 @@ export function SourceMap({
               onClick={replay}
               aria-label="Replay extraction"
               title="Replay extraction"
-              className="focus-ring flex h-7 w-7 items-center justify-center rounded-[4px] text-[var(--ink-4)] transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-1)] disabled:opacity-40 sm:h-6 sm:w-6"
+              className="focus-ring flex h-7 w-7 items-center justify-center rounded-[4px] text-[var(--ink-4)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-raised)] hover:text-[var(--ink-1)] disabled:opacity-[var(--opacity-disabled)] sm:h-6 sm:w-6"
             >
               <ArrowCounterClockwise size={13} />
             </button>
@@ -456,7 +456,7 @@ export function SourceMap({
                       ref={(node) => {
                         if (segment.fieldId) quoteRefs.current[segment.fieldId] = node;
                       }}
-                      className={`rounded-[2px] px-[2px] py-[1px] transition-colors duration-150 ease-[var(--ease-out)] ${
+                      className={`rounded-[2px] px-[2px] py-[1px] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                         isLit
                           ? 'bg-[var(--accent-tint)] text-[var(--ink-1)] shadow-[inset_0_-1px_0_0_var(--accent)]'
                           : 'bg-[var(--bg-surface)] text-[var(--ink-2)] shadow-[inset_0_-1px_0_0_var(--line-strong)]'
@@ -526,7 +526,7 @@ export function SourceMap({
                       onBlur={() => setHoveredId(null)}
                       onClick={() => chooseField(field)}
                       onKeyDown={(event) => onFieldKeyDown(event, index)}
-                      className={`focus-ring tactile-press machined-sheen absolute inset-0 w-full rounded-[var(--r-sm)] transition-[background-color,box-shadow,opacity] duration-200 ease-[var(--ease-out)] ${
+                      className={`focus-ring tactile-press machined-sheen absolute inset-0 w-full rounded-[var(--r-sm)] transition-[background-color,box-shadow,opacity] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
                         isLit && isSelected
                           ? 'bg-[var(--accent-tint)] shadow-[inset_0_0_0_1px_var(--accent-glow)]'
                           : isLit

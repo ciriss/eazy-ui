@@ -668,7 +668,7 @@ function StudioShell() {
                 aria-expanded={sectionMenuOpen}
                 aria-controls="studio-section-menu"
                 aria-label={`Switch section, currently ${SECTION_LABELS[route.section]}`}
-                className="focus-ring flex min-h-8 shrink-0 items-center gap-1 rounded-[var(--r-xs)] px-1.5 py-2 text-[length:var(--t-small)] leading-5 text-[var(--ink-3)] transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-1)]"
+                className="focus-ring flex min-h-8 shrink-0 items-center gap-1 rounded-[var(--r-xs)] px-1.5 py-2 text-[length:var(--t-small)] leading-5 text-[var(--ink-3)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-1)]"
               >
                 <SectionIcon size={16} aria-hidden="true" className="min-[369px]:hidden" />
                 <span className="max-[369px]:hidden">{SECTION_LABELS[route.section]}</span>
@@ -676,7 +676,7 @@ function StudioShell() {
                   size={12}
                   weight="bold"
                   aria-hidden="true"
-                  className={`text-[var(--ink-4)] transition-transform duration-200 ease-[var(--ease-out)] ${
+                  className={`text-[var(--ink-4)] transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] ${
                     sectionMenuOpen ? 'rotate-180' : ''
                   }`}
                 />
@@ -705,7 +705,7 @@ function StudioShell() {
                           selectSection(sectionId);
                           closeSectionMenu(true);
                         }}
-                        className={`tactile-press focus-ring relative flex w-full items-center justify-between gap-3 rounded-[var(--r-xs)] px-2 py-1.5 text-left text-[length:var(--t-small)] transition-colors duration-150 ease-[var(--ease-out)] ${
+                        className={`tactile-press focus-ring relative flex w-full items-center justify-between gap-3 rounded-[var(--r-xs)] px-2 py-1.5 text-left text-[length:var(--t-small)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                           isCurrent
                             ? 'bg-[var(--bg-surface)] text-[var(--ink-1)]'
                             : 'text-[var(--ink-3)] hover:bg-[var(--bg-panel)] hover:text-[var(--ink-1)]'

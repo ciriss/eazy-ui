@@ -371,10 +371,10 @@ export function RunControls({
   const rootClassName = [
     'relative w-full max-w-[640px] rounded-[var(--r-lg)]',
     'panel',
-    'transition-[background-color,box-shadow,opacity,transform] duration-200 ease-[var(--ease-out)]',
+    'transition-[background-color,box-shadow,opacity,transform] duration-[var(--dur-base)] ease-[var(--ease-out)]',
     forcedState === 'hover' ? 'bg-[var(--bg-surface)]' : '',
     forcedState === 'active' ? 'scale-[0.994]' : '',
-    isDisabled ? 'pointer-events-none opacity-45' : '',
+    isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : '',
     className,
   ]
     .filter(Boolean)
@@ -656,7 +656,7 @@ export function RunControls({
                         aria-checked={checked}
                         disabled={isDisabled}
                         onClick={() => setPermission(option)}
-                        className="focus-ring flex w-full items-start gap-2 rounded-[var(--r-sm)] px-2 py-1.5 text-left transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-surface)]"
+                        className="focus-ring flex w-full items-start gap-2 rounded-[var(--r-sm)] px-2 py-1.5 text-left transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-surface)]"
                       >
                         <span
                           aria-hidden="true"

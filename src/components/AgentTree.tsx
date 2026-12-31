@@ -239,7 +239,7 @@ function AgentRow({
       tabIndex={isLocked ? -1 : focusedId === agent.id ? 0 : -1}
       data-forced-state={ownHint ?? undefined}
       onFocus={() => onFocusRow(agent.id)}
-      className={`tactile-press focus-ring group relative list-none rounded-[var(--r-sm)] px-2.5 py-2 outline-none transition-[background-color,box-shadow] duration-150 ease-[var(--ease-out)] ${
+      className={`tactile-press focus-ring group relative list-none rounded-[var(--r-sm)] px-2.5 py-2 outline-none transition-[background-color,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
         isSelected
           ? 'bg-[var(--accent-tint)] shadow-[inset_0_0_0_1px_var(--accent-glow)]'
           : ownHint === 'hover'
@@ -283,12 +283,12 @@ function AgentRow({
                 event.stopPropagation();
                 onToggleFold(agent);
               }}
-              className="tactile-press flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] text-[var(--ink-4)] transition-colors duration-150 ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-2)] sm:size-6"
+              className="tactile-press flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] text-[var(--ink-4)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-2)] sm:size-6"
             >
               <CaretRight
                 size={12}
                 weight="bold"
-                className={`transition-transform duration-200 ease-[var(--ease-out)] ${
+                className={`transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] ${
                   isCollapsed ? '' : 'rotate-90'
                 }`}
               />
@@ -376,7 +376,7 @@ function AgentRow({
               event.stopPropagation();
               onToggleFold(agent);
             }}
-            className="tactile-press focus-ring flex items-center gap-1.5 rounded-[4px] py-0.5 text-[length:var(--t-micro)] text-[var(--ink-4)] transition-colors duration-150 ease-[var(--ease-out)] hover:text-[var(--ink-2)]"
+            className="tactile-press focus-ring flex items-center gap-1.5 rounded-[4px] py-0.5 text-[length:var(--t-micro)] text-[var(--ink-4)] transition-colors duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:text-[var(--ink-2)]"
             style={{ fontFamily: 'var(--font-mono)' }}
           >
             <span aria-hidden="true" className="absolute -left-px top-[9px] h-px w-2 bg-[var(--line-strong)]" />
@@ -538,8 +538,8 @@ export function AgentTree({
       data-state={forcedState}
       aria-busy={isLoading || undefined}
       aria-disabled={isDisabled || undefined}
-      className={`machined-sheen panel w-full max-w-[560px] overflow-hidden rounded-[var(--r-lg)] transition-opacity duration-200 ease-[var(--ease-out)] ${
-        isDisabled ? 'pointer-events-none opacity-45' : ''
+      className={`machined-sheen panel w-full max-w-[560px] overflow-hidden rounded-[var(--r-lg)] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] ${
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-[var(--line)] px-3.5 py-2.5">

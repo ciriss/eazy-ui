@@ -222,10 +222,10 @@ export function DecisionCard({
   const rootClassName = [
     'relative w-full max-w-[560px] select-none overflow-hidden rounded-[var(--r-lg)]',
     'panel',
-    'transition-[background-color,box-shadow,opacity,transform] duration-200 ease-[var(--ease-out)]',
+    'transition-[background-color,box-shadow,opacity,transform] duration-[var(--dur-base)] ease-[var(--ease-out)]',
     forcedState === 'hover' ? 'bg-[var(--bg-surface)]' : '',
     forcedState === 'active' ? 'scale-[0.994]' : '',
-    isDisabled ? 'pointer-events-none opacity-45' : '',
+    isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : '',
     className,
   ]
     .filter(Boolean)
@@ -265,7 +265,7 @@ export function DecisionCard({
           >
             <span
               aria-hidden="true"
-              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[var(--bg-raised)] text-[var(--ink-2)] shadow-[var(--rim-top)]"
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[var(--r-xs)] bg-[var(--bg-raised)] text-[var(--ink-2)] shadow-[var(--rim-top)]"
             >
               <ChatCircleDots size={13} weight="bold" />
             </span>
@@ -329,7 +329,7 @@ export function DecisionCard({
                     onClick={() => setPageIndex(Math.max(0, clampedIndex - 1))}
                     disabled={clampedIndex === 0 || isDisabled}
                     aria-label="Previous decision"
-                    className="btn-quiet focus-ring !h-7 !w-7 !px-0 disabled:opacity-25 sm:!h-6 sm:!w-6"
+                    className="btn-quiet focus-ring !h-7 !w-7 !px-0 disabled:opacity-[var(--opacity-disabled)] sm:!h-6 sm:!w-6"
                   >
                     <CaretLeft size={10} weight="bold" />
                   </button>
@@ -341,7 +341,7 @@ export function DecisionCard({
                     onClick={() => setPageIndex(Math.min(decisions.length - 1, clampedIndex + 1))}
                     disabled={clampedIndex === decisions.length - 1 || isDisabled}
                     aria-label="Next decision"
-                    className="btn-quiet focus-ring !h-7 !w-7 !px-0 disabled:opacity-25 sm:!h-6 sm:!w-6"
+                    className="btn-quiet focus-ring !h-7 !w-7 !px-0 disabled:opacity-[var(--opacity-disabled)] sm:!h-6 sm:!w-6"
                   >
                     <CaretRight size={10} weight="bold" />
                   </button>
@@ -463,7 +463,7 @@ export function DecisionCard({
                           onFocus={() => setFocusedIndex(index)}
                           onClick={() => answer({ option: option.id })}
                           disabled={!canDecide}
-                          className={`focus-ring group flex w-full items-start gap-3 rounded-[var(--r-md)] border px-3 py-2.5 text-left transition-[background-color,border-color,transform] duration-150 ease-[var(--ease-out)] ${
+                          className={`focus-ring group flex w-full items-start gap-3 rounded-[var(--r-md)] border px-3 py-2.5 text-left transition-[background-color,border-color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                             selected
                               ? 'border-[var(--accent-glow)] bg-[var(--accent-tint)]'
                               : 'border-transparent hover:bg-[var(--bg-surface)]'

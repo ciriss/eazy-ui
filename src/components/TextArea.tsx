@@ -65,7 +65,7 @@ export function TextArea({
   }, [autoResize, text, rows]);
 
   return (
-    <div data-state={forcedState} aria-busy={isLoading || undefined} aria-disabled={isDisabled || undefined} className={`w-full ${isDisabled ? 'opacity-45' : ''}`}>
+    <div data-state={forcedState} aria-busy={isLoading || undefined} aria-disabled={isDisabled || undefined} className={`w-full ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''}`}>
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <label
           htmlFor={id}

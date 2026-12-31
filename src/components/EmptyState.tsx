@@ -36,7 +36,7 @@ export function EmptyState({ title, description, icon, action, tone = 'neutral' 
       aria-disabled={off || undefined}
       className={`lattice-wash machined-sheen relative flex min-w-0 flex-col items-center gap-2 overflow-hidden rounded-[var(--r-lg)] border bg-[var(--bg-panel)] px-6 py-10 text-center shadow-[var(--rim-full),var(--shadow-1)] ${TONE_BORDER_CLASS[tone]} ${
         forced === 'hover' ? 'bg-[var(--bg-hover)]' : ''
-      } ${forced === 'active' ? 'scale-[0.992]' : ''} ${off ? 'opacity-45' : ''}`}
+      } ${forced === 'active' ? 'scale-[0.992]' : ''} ${off ? 'opacity-[var(--opacity-disabled)]' : ''}`}
     >
       {loading ? (
         <span className="relative z-[1] mb-2 grid size-11 place-items-center">

@@ -141,7 +141,7 @@ export function RevisionStack({
       {...rimProps}
       data-state={forcedState}
       className={`machined-sheen panel w-full max-w-[520px] overflow-hidden rounded-[var(--r-lg)] transition-opacity ${
-        isDisabled ? 'pointer-events-none opacity-40' : ''
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
       {/* Header */}

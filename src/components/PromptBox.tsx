@@ -511,7 +511,7 @@ export function PromptBox({
       <div
         data-state={forcedState}
         className={`prompt-shell frame relative rounded-[var(--r-xl)] p-1.5 transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] ${
-          isDisabled ? 'pointer-events-none opacity-45' : ''
+          isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''
         }`}
       >
         <div

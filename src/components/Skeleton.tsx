@@ -79,7 +79,7 @@ export function Skeleton({
       : null),
   };
 
-  const shapeClass = `block shrink-0 ${isDisabled ? 'opacity-45' : 'skeleton-sweep'}`;
+  const shapeClass = `block shrink-0 ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : 'skeleton-sweep'}`;
   const stateProps = {
     'data-state': forcedState,
     'data-forced-state': forcedState === 'default' ? undefined : forcedState,
@@ -165,7 +165,7 @@ export function SkeletonLoading({
       aria-disabled={isDisabled || undefined}
       className={`focus-ring transition-[opacity,transform] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
         visible || isDisabled ? 'opacity-100' : 'opacity-0'
-      } ${isDisabled ? 'pointer-events-none opacity-45' : ''} ${
+      } ${isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : ''} ${
         isActive ? 'scale-[0.995]' : ''
       } ${className}`}
     >

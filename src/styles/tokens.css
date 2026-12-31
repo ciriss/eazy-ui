@@ -39,6 +39,9 @@
   --dur-base: 200ms;
   --dur-slow: 420ms;
 
+  /* One disabled ink density for every control. */
+  --opacity-disabled: 0.45;
+
   /* Media plates (video, contact sheets, viewports) stay dark in both themes:
      frame content has its own contrast requirements. */
   --bg-media: oklch(8% 0.005 268);

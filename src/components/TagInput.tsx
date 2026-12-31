@@ -340,7 +340,7 @@ export function TagInput({
       data-forced-state={forcedState === 'default' ? undefined : forcedState}
       aria-disabled={isDisabled || undefined}
       aria-busy={isLoading || undefined}
-      className={`w-full ${isDisabled ? 'opacity-45' : ''}`}
+      className={`w-full ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''}`}
     >
       <div className="mb-2 flex min-h-[21px] items-center justify-between gap-3">
         <label

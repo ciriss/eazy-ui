@@ -300,10 +300,10 @@ export function ToolCallCard({
       className={[
         'machined-sheen relative w-full max-w-[560px] overflow-hidden rounded-[var(--r-md)]',
         'panel',
-        'transition-[background-color,box-shadow,transform,opacity] duration-200 ease-[var(--ease-out)]',
+        'transition-[background-color,box-shadow,transform,opacity] duration-[var(--dur-base)] ease-[var(--ease-out)]',
         forcedState === 'hover' ? 'bg-[var(--bg-surface)]' : '',
         forcedState === 'active' ? 'scale-[0.994]' : '',
-        isDisabled ? 'pointer-events-none opacity-45' : '',
+        isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)]' : '',
       ]
         .filter(Boolean)
         .join(' ')}
@@ -375,7 +375,7 @@ export function ToolCallCard({
           size={12}
           weight="bold"
           aria-hidden="true"
-          className={`shrink-0 text-[var(--ink-4)] transition-transform duration-200 ease-[var(--ease-out)] ${
+          className={`shrink-0 text-[var(--ink-4)] transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] ${
             expanded ? 'rotate-0' : '-rotate-90'
           }`}
         />
@@ -383,7 +383,7 @@ export function ToolCallCard({
 
       <div
         id={bodyId}
-        className="grid transition-[grid-template-rows] duration-200 ease-[var(--ease-out)]"
+        className="grid transition-[grid-template-rows] duration-[var(--dur-base)] ease-[var(--ease-out)]"
         style={{ gridTemplateRows: expanded ? '1fr' : '0fr' }}
         aria-hidden={!expanded}
         inert={!expanded || undefined}

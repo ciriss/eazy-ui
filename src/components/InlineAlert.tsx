@@ -104,7 +104,7 @@ export function InlineAlert({
       }}
       className={`relative w-full overflow-hidden rounded-[var(--r-md)] bg-[var(--bg-panel)] px-4 py-3.5 ${
         forcedState === 'hover' ? 'bg-[var(--bg-surface)]' : ''
-      } ${forcedState === 'active' ? 'scale-[0.992]' : ''} ${isDisabled ? 'opacity-45' : ''}`}
+      } ${forcedState === 'active' ? 'scale-[0.992]' : ''} ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       style={{ boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${styles.color} 32%, transparent), var(--shadow-1)` }}
     >
       <div className="flex items-start gap-3">
