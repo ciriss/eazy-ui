@@ -28,7 +28,8 @@ export function Dialog({ title, trigger, children, description, footer, open, on
   const [exiting, setExiting] = useState(false);
   const modal = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
-  const visible = requested || exiting;
+  const present = requested || mounted;
+  const visible = present;
 
   function change(next: boolean) {
     if (open === undefined) setLocal(next);
@@ -57,14 +58,14 @@ export function Dialog({ title, trigger, children, description, footer, open, on
 
   useLayoutEffect(() => {
     const element = modal.current;
-    if (!element || !mounted) return;
+    if (!element || !present) return;
     const button = opener.current;
     if (!element.open) element.showModal();
     return () => {
       if (element.open) element.close();
       if (document.activeElement === document.body) button?.focus({ preventScroll: true });
     };
-  }, [mounted]);
+  }, [present]);
 
   return (
     <>
@@ -75,7 +76,7 @@ export function Dialog({ title, trigger, children, description, footer, open, on
         {loading ? <PixelRing size={14} /> : null}
         {trigger}
       </button>
-      {mounted && (
+      {present && (
         <dialog ref={modal} id={id} className="app-dialog" data-exiting={exiting || undefined}
           aria-labelledby={id + '-title'}
           aria-describedby={description ? id + '-desc' : undefined}

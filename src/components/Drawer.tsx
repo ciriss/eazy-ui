@@ -38,7 +38,8 @@ export function Drawer({
   const [exiting, setExiting] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
-  const visible = requested || exiting;
+  const present = requested || mounted;
+  const visible = present;
 
   function change(next: boolean) {
     if (open === undefined) setLocal(next);
@@ -67,14 +68,14 @@ export function Drawer({
 
   useLayoutEffect(() => {
     const element = sheet.current;
-    if (!element || !mounted) return;
+    if (!element || !present) return;
     const button = opener.current;
     if (!element.open) element.showModal();
     return () => {
       if (element.open) element.close();
       if (document.activeElement === document.body) button?.focus({ preventScroll: true });
     };
-  }, [mounted]);
+  }, [present]);
 
   return (
     <>
@@ -95,7 +96,7 @@ export function Drawer({
         {loading ? <PixelRing size={14} /> : null}
         {trigger}
       </button>
-      {mounted && (
+      {present && (
         <dialog
           ref={sheet}
           id={id}
