@@ -438,9 +438,11 @@ try {
   await page.evaluate(() => { navigator.clipboard.writeText = async text => { window.codeText = text; }; });
   await copyCode.click();
   await copyResult.filter({ hasText: 'Copied' }).waitFor({ timeout: 3000 });
+  await page.getByRole('button', { name: 'Expand code' }).click();
   const stageCode = await readCode();
   record('code-block:copy', await page.evaluate(() => window.codeText) === stageCode,
     'Denied writes are reported and retry preserves the exact source');
+  await page.getByRole('button', { name: 'Collapse code' }).click();
 
   const collapsed = await page.locator('.code-block').evaluate(block => {
     const pre = block.querySelector('pre');
@@ -465,7 +467,7 @@ try {
     `Collapsed block shows ${collapsed.rows} complete lines, including 10-12`);
 
   await page.getByRole('button', { name: 'Show line numbers' }).click();
-  const aligned = await page.locator('.code-block').evaluate(block => {
+  const lineAlign = await page.locator('.code-block').evaluate(block => {
     const rows = [...block.querySelectorAll('.code-row')];
     const wrapped = rows[2]?.querySelector('.code-source');
     const lineHeight = wrapped ? parseFloat(getComputedStyle(wrapped).lineHeight) : 0;
@@ -477,8 +479,8 @@ try {
     });
     return { wraps, maxDrift: Math.max(...tops), numbered: rows.every(row => row.querySelector('.code-gutter')) };
   });
-  record('code-block:line-align', aligned.wraps && aligned.numbered && aligned.maxDrift <= 1,
-    `Wrapped line 3 stays paired with its number; max drift ${aligned.maxDrift.toFixed(2)}px`);
+  record('code-block:line-align', lineAlign.wraps && lineAlign.numbered && lineAlign.maxDrift <= 1,
+    `Wrapped line 3 stays paired with its number; max drift ${lineAlign.maxDrift.toFixed(2)}px`);
 
   await route('time-range');
   await page.getByLabel('Start time', { exact: true }).fill('23:30');
