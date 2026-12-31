@@ -180,7 +180,7 @@ export function FilmstripScrubber({
   return (
     <div
       data-state={forcedState}
-      className={`frame w-full max-w-[640px] rounded-[var(--r-lg)] p-1 transition-opacity duration-[var(--dur-fast)] ${
+      className={`frame media-frame w-full max-w-[640px] rounded-[var(--r-lg)] p-1 transition-opacity duration-[var(--dur-fast)] ${
         isDisabled ? 'pointer-events-none select-none opacity-[var(--opacity-disabled)]' : ''
       } ${className}`}
     >
@@ -196,8 +196,7 @@ export function FilmstripScrubber({
           </span>
           <span
             aria-live="off"
-            className="shrink-0 rounded-[var(--r-xs)] bg-[var(--bg-sunken)] px-2 py-0.5 text-[length:var(--t-meta)] tabular-nums text-[var(--ink-2)] shadow-[var(--rim-sunken)]"
-            style={{ fontFamily: 'var(--font-mono)' }}
+            className="media-badge shrink-0 tabular-nums text-[length:var(--t-meta)] text-[var(--ink-2)]"
           >
             <span className="whitespace-nowrap">{formatTimecode(currentMs)}</span>
             <span className="whitespace-nowrap text-[var(--ink-4)]"> / {formatTimecode(durationMs)}</span>
@@ -207,8 +206,8 @@ export function FilmstripScrubber({
         {/* Optical stage: enlarged frame left, chapter stack right */}
         <div className="filmstrip-details flex flex-col gap-3 p-3 sm:flex-row sm:gap-4 sm:p-4">
           <div
-            className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[var(--r-sm)] bg-[var(--bg-media)] sm:w-[48%]"
-            style={{ boxShadow: '0 2px 10px -2px color-mix(in srgb, var(--shadow-color) 70%, transparent)' }}
+            className="media-canvas relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-[var(--r-md)] sm:w-[48%]"
+            style={{ boxShadow: 'var(--shadow-1)' }}
           >
             {isLoading ? (
               <div className="skeleton-sweep h-full w-full bg-[var(--bg-media-raised)]" aria-busy="true" />
@@ -276,7 +275,7 @@ export function FilmstripScrubber({
                     ? { duration: 0 }
                     : { duration: 0.14, ease: [0.23, 1, 0.32, 1] }
                 }
-                className="filmstrip-loupe pointer-events-none absolute z-20 overflow-hidden rounded-[var(--r-xs)] bg-[var(--bg-raised)] p-0.5 shadow-[var(--rim-full),0_8px_24px_-6px_color-mix(in_srgb,var(--shadow-color)_82%,transparent)]"
+                className="filmstrip-loupe pointer-events-none absolute z-20 overflow-hidden rounded-[var(--r-xs)] bg-[var(--bg-raised)] p-0.5 shadow-[var(--rim-full),var(--shadow-popover)]"
                 style={{
                   left: `clamp(8px, calc(${(loupeRatio * 100).toFixed(3)}% - var(--loupe-width) / 2), calc(100% - var(--loupe-width) - 8px))`,
                   transformOrigin: '50% 100%',
@@ -285,7 +284,7 @@ export function FilmstripScrubber({
                 <img
                   src={previewFrameData?.thumbUrl}
                   alt=""
-                  className="filmstrip-loupe-image aspect-[16/9] w-full rounded-[3px] object-cover"
+                  className="filmstrip-loupe-image aspect-[16/9] w-full rounded-[var(--r-xs)] object-cover"
                 />
                 <span
                   className="flex items-center justify-center gap-1 px-1 pt-0.5 pb-0.5 text-center text-[length:var(--t-micro)] text-[var(--ink-2)]"
@@ -323,7 +322,7 @@ export function FilmstripScrubber({
               if (!isScrubbing) setDetentTargetMs(null);
             }}
             onKeyDown={handleKeyDown}
-            className={`focus-ring group relative h-14 cursor-crosshair touch-none select-none overflow-hidden rounded-[var(--r-sm)] bg-[var(--bg-media)] shadow-[var(--rim-sunken)] ${
+            className={`focus-ring media-canvas group relative h-14 cursor-crosshair touch-none select-none overflow-hidden rounded-[var(--r-md)] shadow-[var(--rim-sunken)] ${
               engaged ? 'cursor-grabbing' : ''
             }`}
             style={{ WebkitTapHighlightColor: 'transparent' }}
@@ -425,7 +424,7 @@ export function ScrubberTransport({
       aria-pressed={playing}
       aria-label={playing ? 'Pause' : 'Play'}
       title={playing ? 'Pause' : 'Play'}
-      className="btn-quiet !h-7 !w-7 !px-0"
+      className="btn-quiet focus-ring !h-7 !w-7 !px-0"
     >
       {playing ? <Pause size={11} weight="fill" /> : <Play size={11} weight="fill" />}
     </button>
