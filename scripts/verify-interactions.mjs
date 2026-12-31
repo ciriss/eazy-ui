@@ -126,7 +126,7 @@ try {
   });
   record('history:catalog-reflow', backToChart, 'After a column change, Back restores the same visible card and focus');
   const searchLibrary = page.getByLabel('Search the library');
-  await searchLibrary.fill('Image controls');
+  await searchLibrary.fill('Color & palettes');
   const matchedVisuals = await page.locator('[data-library-card]').count();
   const clearLibrary = page.getByRole('button', { name: 'Clear search', exact: true });
   const targetsFit = await page.locator('.catalog-bar button, .catalog-search button').evaluateAll(targets =>
@@ -199,7 +199,7 @@ try {
   );
 
   await page.mouse.move(0, 0);
-  await route('filmstrip-scrubber');
+  await route('chat-stream');
   const share = page.locator('[data-capsule-item="share"]');
   await share.click();
   const rejected = await share.getAttribute('aria-label');
@@ -489,8 +489,8 @@ try {
     'The preview returns five distinct colors and selecting one updates the value');
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(`${server.origin}/#component=filmstrip-scrubber&view=composed`);
-  const timeline = page.getByRole('slider', { name: 'Timeline playhead' });
+  await page.goto(`${server.origin}/#component=prompt-box&view=composed`);
+  const timeline = page.getByRole('slider', { name: 'Playhead' });
   await timeline.waitFor();
   const previewFrame = async () => {
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -725,86 +725,6 @@ try {
   const afterFile = await pane.locator('pre').innerText();
   record('split-pane:preview', beforeFile !== afterFile && afterFile.includes('.cover'),
     'Changing the selected file updates the code preview even at minimum editor width');
-
-  await phone.goto(`${server.origin}/#section=components&item=image-cropper&view=stage`);
-  await phone.locator('input[type="file"]').setInputFiles(path.join(ROOT, 'src/assets/gallery/eclipse.webp'));
-  await phone.getByRole('img', { name: 'eclipse.webp' }).waitFor();
-  const left = phone.getByLabel('Crop left');
-  await phone.getByLabel('Zoom', { exact: true }).press('End');
-  const startX = Number(await left.inputValue());
-  await dragAcross(phone.locator('.crop-window'), 50);
-  const saveButton = phone.getByRole('button', { name: 'Save PNG' });
-  await saveButton.scrollIntoViewIfNeeded();
-  await phone.waitForTimeout(360);
-  const [download] = await Promise.all([
-    phone.waitForEvent('download'),
-    saveButton.tap(),
-  ]);
-  const png = fs.readFileSync(await download.path()).toString('base64');
-  const sameCrop = await phone.locator('.crop-window img').evaluate(async (source, data) => {
-    const output = new Image();
-    output.src = 'data:image/png;base64,' + data;
-    await output.decode();
-    const size = Math.round(Math.min(source.naturalWidth, source.naturalHeight) / 4);
-    if (output.naturalWidth !== size || output.naturalHeight !== size) return false;
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = size;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const [x, y] = Array.from(document.querySelectorAll('.crop-window input'), el => el.valueAsNumber);
-    ctx.drawImage(source, -x, -y);
-    const expected = ctx.getImageData(0, 0, size, size).data;
-    ctx.drawImage(output, 0, 0);
-    return ctx.getImageData(0, 0, size, size).data.every((value, i) => value === expected[i]);
-  }, png);
-  record('image-cropper:png', Number(await left.inputValue()) < startX && sameCrop,
-    'Replaced image, zoomed and dragged by touch. Every exported PNG pixel matches the source rectangle');
-
-  const cropRetry = async (target, theme) => {
-    await target.goto(`${server.origin}/#section=components&item=image-cropper&view=stage`);
-    await target.locator('[data-stage-component="image-cropper"]').waitFor();
-    await target.evaluate((nextTheme) => {
-      document.documentElement.dataset.theme = nextTheme;
-    }, theme);
-    const image = target.locator('.crop-window img');
-    await image.waitFor();
-    await image.evaluate((img) => {
-      img.src = 'data:image/png;base64,bm90LWFuLWltYWdl';
-    });
-    const retry = target.getByRole('button', { name: 'Retry' });
-    await retry.waitFor();
-    const geometry = await target.evaluate(() => {
-      const viewport = document.querySelector('.crop-viewport');
-      const button = document.querySelector('.crop-error button');
-      const alert = document.querySelector('.crop-error');
-      if (!(viewport instanceof HTMLElement) || !(button instanceof HTMLElement) || !(alert instanceof HTMLElement)) {
-        return { inside: false, hittable: false, disabledAncestor: true, textVisible: false };
-      }
-      const view = viewport.getBoundingClientRect();
-      const hit = button.getBoundingClientRect();
-      const card = alert.getBoundingClientRect();
-      const cx = hit.left + hit.width / 2;
-      const cy = hit.top + hit.height / 2;
-      const top = document.elementFromPoint(cx, cy);
-      return {
-        inside: hit.left >= view.left - 0.5 && hit.right <= view.right + 0.5 && hit.top >= view.top - 0.5 && hit.bottom <= view.bottom + 0.5
-          && card.top >= view.top - 0.5 && card.bottom <= view.bottom + 0.5,
-        hittable: Boolean(top && (top === button || button.contains(top))),
-        disabledAncestor: Boolean(button.closest('[aria-disabled="true"]')),
-        textVisible: card.height > 0 && alert.textContent?.includes('Image unavailable') === true
-          && getComputedStyle(alert).overflow !== 'hidden',
-      };
-    });
-    await retry.click();
-    await target.getByLabel('Crop left').waitFor({ timeout: 5000 });
-    return geometry.inside && geometry.hittable && !geometry.disabledAncestor && geometry.textVisible
-      && await target.getByRole('button', { name: 'Retry' }).count() === 0;
-  };
-  const desktopRetryDark = await cropRetry(page, 'dark');
-  const desktopRetryLight = await cropRetry(page, 'light');
-  const mobileRetryDark = await cropRetry(phone, 'dark');
-  const mobileRetryLight = await cropRetry(phone, 'light');
-  record('image-cropper:retry', desktopRetryDark && desktopRetryLight && mobileRetryDark && mobileRetryLight,
-    `Retry stayed inside the crop viewport and recovered after a broken image (desktop dark/light=${desktopRetryDark}/${desktopRetryLight}, mobile dark/light=${mobileRetryDark}/${mobileRetryLight})`);
 
   for (const [id, selector] of [
     ['trend-chart', '[aria-roledescription="chart"]'],

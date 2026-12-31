@@ -8,7 +8,7 @@ import { build } from 'vite';
 const prints = {
   'gallery/blue-hour': [648, 864], 'gallery/ember': [648, 864],
   'gallery/afterglow': [648, 864], 'gallery/fjord': [648, 864], 'gallery/eclipse': [648, 864],
-  'cut': [1680, 1440], 'focus': [1200, 1000], 'spectrum': [1296, 720],
+  'spectrum': [1296, 720],
   'viewfinder': [1280, 720], 'draft': [1152, 648], 'draft-tall': [432, 768], 'studio': [1320, 792],
   'nocturne': [1320, 832], 'pulse': [240, 240],
   'export': [192, 192], 'project': [192, 192], 'prism': [288, 288], 'monolith': [288, 288], 'caustic': [288, 288],

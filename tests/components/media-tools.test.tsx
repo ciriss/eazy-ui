@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { AspectRatioPicker, CopyButton, FocalPoint, GradientEditor, ImagePalette, SketchPad } from '../../src';
+import { AspectRatioPicker, CopyButton, GradientEditor, ImagePalette, SketchPad } from '../../src';
 import { extractColors } from '../../src/utils/palette';
 
 it('does not sample transparent pixels or manufacture missing colors', () => {
@@ -17,16 +17,6 @@ it('recovers from a file that cannot be sampled', () => {
   expect(screen.getByText('No colors available')).toBeTruthy();
   rerender(<ImagePalette src="new" alt="Cover" />);
   expect(screen.queryByText('No colors available')).toBeNull();
-});
-
-it('maps arrow adjustments to CSS object position without mutating controlled inputs', async () => {
-  const change = vi.fn();
-  const user = userEvent.setup();
-  render(<FocalPoint value={[10, 20]} onChange={change} src="cover" alt="Frame" />);
-  await user.tab();
-  await user.keyboard('{ArrowUp}{Shift>}{ArrowLeft}{/Shift}');
-  expect(change.mock.calls).toEqual([[[10, 19]], [[0, 20]]]);
-  expect((screen.getAllByRole('slider')[0] as HTMLInputElement).value).toBe('10');
 });
 
 it('uses native exclusive ratio choices and ignores invalid or duplicate ratios', async () => {
@@ -84,17 +74,6 @@ it('retries a palette after a failed sample and keeps the empty-state copy', asy
   fireEvent.error(screen.getByRole('img'));
   expect(screen.getByText('No colors available')).toBeTruthy();
   await user.click(screen.getByRole('button', { name: 'Retry' }));
-  expect(screen.getByRole('img')).toBeTruthy();
-});
-
-it('shows live focal coordinates and a retry after the image fails', async () => {
-  const user = userEvent.setup();
-  const { rerender } = render(<FocalPoint src="cover" alt="Frame" defaultValue={[34, 52]} />);
-  expect(screen.getByText('34% 52%')).toBeTruthy();
-  fireEvent.error(screen.getByRole('img'));
-  expect(screen.getByRole('alert').textContent).toContain('Image unavailable');
-  await user.click(screen.getByRole('button', { name: 'Retry' }));
-  rerender(<FocalPoint src="cover" alt="Frame" defaultValue={[34, 52]} />);
   expect(screen.getByRole('img')).toBeTruthy();
 });
 

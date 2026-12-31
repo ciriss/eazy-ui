@@ -44,11 +44,6 @@ const BACKGROUND_DECL = /(?:^|;)\s*background(?:-color)?\s*:/;
 
 const FOCUS_MEDIA_ALLOWLIST = [
   {
-    file: 'src/styles/general.css',
-    needle: 'outline: 2px solid var(--ink-on-media)',
-    reason: 'dark-media crop frame active outline on --bg-media',
-  },
-  {
     file: 'src/styles/studio.css',
     needle: 'outline: 2px solid var(--sky-paper)',
     reason: 'catalog cover search uses print-paper contrast, not the studio focus ring',
@@ -87,11 +82,6 @@ const DISABLED_OPACITY_ALLOWLIST = [
     file: 'src/styles/creative.css',
     needle: '.glyph-art[aria-busy="true"] { opacity: 0.32; filter: blur(6px); }',
     reason: 'busy glyph blur uses a lower density than disabled',
-  },
-  {
-    file: 'src/styles/media.css',
-    needle: '.control-group[aria-busy="true"] .crop-zoom-row { opacity: 0.55; }',
-    reason: 'busy crop zoom stays slightly more visible than disabled',
   },
   {
     file: 'src/styles/tools.css',

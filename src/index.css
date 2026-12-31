@@ -406,9 +406,6 @@
   );
   box-shadow: var(--rim-full), var(--shadow-3);
 }
-.frame.media-frame {
-  box-shadow: var(--rim-full), var(--shadow-2);
-}
 
 /* Keep the neutral field quiet where a specimen already carries texture. */
 .library-field {

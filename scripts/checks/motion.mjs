@@ -6,15 +6,7 @@
 
 import { aggregate, parseCubicBezier, read } from './lib.mjs';
 
-/**
- * Documented exception: BeforeAfterCurtain drives a bespoke clamped specular on
- * the drag handle itself (pointer value clamped to ±16px around the handle).
- * The generic useMachinedRim hook has no clamp contract, so the custom write is
- * intentional and scoped to that single component.
- */
-const RIM_VAR_WRITE_EXCEPTIONS = new Map([
-  ['src/components/BeforeAfterCurtain.tsx', 'custom clamped drag-handle specular (±16px) not expressible via useMachinedRim'],
-]);
+const RIM_VAR_WRITE_EXCEPTIONS = new Map();
 
 const CONTEXT_FILE = 'src/context/MotionPreferenceContext.tsx';
 const HOOKS_FILE = 'src/hooks/useTactilePhysics.ts';

@@ -1,12 +1,10 @@
-import { GRAPHITE, INK, ramp } from '../../src/artwork/optics.ts';
+import { INK, ramp } from '../../src/artwork/optics.ts';
 import { gallery } from './gallery.mjs';
 import { media } from './media.mjs';
 import { miniatures } from './miniatures.mjs';
 
 const { night, marine, lapis, cobalt, azure, frost, snow } = INK;
 const spectrum = [night, marine, lapis, cobalt, azure, frost, snow];
-const graphite = [GRAPHITE.night, GRAPHITE.marine, GRAPHITE.lapis, GRAPHITE.cobalt, GRAPHITE.azure, GRAPHITE.frost, GRAPHITE.snow];
-const QUIET = new Set(['cut', 'focus']);
 
 // Offline pigment, in a 1,000-unit-wide frame. Wet samples cover earlier
 // samples in draw order. A glancing surface can therefore both cast a
@@ -62,7 +60,7 @@ export function draw({ name, width, height }) {
     ctx.fillRect(0, 0, 1000, h);
   }
   function field(drawMarks, colors) {
-    const { mark, finish } = material(ctx, scale, colors ?? (QUIET.has(name) ? graphite : spectrum));
+    const { mark, finish } = material(ctx, scale, colors ?? spectrum);
     drawMarks(mark);
     finish();
   }
@@ -96,17 +94,5 @@ export function draw({ name, width, height }) {
     return { suffix, url: source.toDataURL('image/webp', source.width <= 360 ? 0.862 : 0.885),
       w: source.width, h: source.height };
   }
-  const files = [encode(print)];
-  // The two crop previews can be only 32 CSS pixels across in the catalog.
-  // Prefilter one copy, keeping its aspect and optical centre unchanged.
-  if (name === 'focus') {
-    const small = document.createElement('canvas');
-    small.width = 156;
-    small.height = 130;
-    const lens = small.getContext('2d');
-    lens.imageSmoothingQuality = 'high';
-    lens.drawImage(print, 0, 0, small.width, small.height);
-    files.push(encode(small, '-small'));
-  }
-  return files;
+  return [encode(print)];
 }

@@ -83,17 +83,6 @@ const COLLECTIONS = [
       'time-range', 'flip-clock', 'date-range-picker',
     ],
   },
-  {
-    id: 'media', label: 'Media previews',
-    items: [
-      'filmstrip-scrubber',
-      'contact-sheet', 'before-after-curtain',
-    ],
-  },
-  {
-    id: 'editing', label: 'Image controls',
-    items: ['image-cropper', 'focal-point'],
-  },
 ] satisfies { id: string; label: string; items: PrimitiveId[] }[];
 
 const MOTION_ORDER: MotionId[] = [

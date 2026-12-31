@@ -22,12 +22,9 @@ export const INTERNAL_COMPONENT_MODULES = new Set([
   'ComposedShowcase.tsx',
   // Media / Studio showcase-only modules
   'AudioTrackChip.tsx',
-  'BeforeAfterCurtain.tsx',
   'ChatStream.tsx',
   'CommandPalette.tsx',
-  'ContactSheet.tsx',
   'ExportSheet.tsx',
-  'FilmstripScrubber.tsx',
   'ModelPicker.tsx',
   'PixelLoader.tsx',
   'PromptBox.tsx',

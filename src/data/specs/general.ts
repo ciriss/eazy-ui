@@ -9,7 +9,6 @@ type GroupId =
   | 'color-picker'
   | 'range-slider'
   | 'dialog'
-  | 'image-cropper'
   | 'time-range'
   | 'file-tree'
   | 'multi-select'
@@ -113,15 +112,6 @@ export const GENERAL_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable the trigger and hide the dialog.' },
     ],
     notes: 'The trigger opens a native modal dialog. The body scrolls inside the dialog. Escape, the close control and the backdrop request dismissal. Closing restores focus. Loading keeps the trigger label and shows a pixel ring. Use open and onOpenChange together to coordinate a form.',
-  },
-  'image-cropper': {
-    props: [
-      { name: 'src', type: 'string', description: 'Image URL or a local object URL.' },
-      { name: 'alt', type: 'string', description: 'Text alternative for the source image.' },
-      { name: 'onChange', type: '(crop: ImageCrop | null) => void', description: 'Receives x, y and size in original image pixels on load and on edits. A failed load reports null.' },
-      { name: 'disabled', type: 'boolean', default: 'false', description: 'Lock zoom and pan.' },
-    ],
-    notes: 'The square starts centered at 125% zoom. Drag to pan. Tab to each crop coordinate to adjust it by one pixel. Zoom keeps the center in bounds. A failed image shows a retry control. The Studio can save a local PNG.',
   },
   'time-range': {
     props: [

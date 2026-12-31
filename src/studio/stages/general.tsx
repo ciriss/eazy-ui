@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { REVIEWERS } from '../demo/reviewers';
 import { Surface } from './Surface';
-import { ArrowRight, DownloadSimple, Folder, ImageSquare, X } from '@phosphor-icons/react';
+import { ArrowRight, Folder, X } from '@phosphor-icons/react';
 import { Avatar } from '../../components/Avatar';
 import { Breadcrumbs } from '../../components/Breadcrumbs';
 import { ColorPicker } from '../../components/ColorPicker';
@@ -14,19 +14,17 @@ import { RangeSlider } from '../../components/RangeSlider';
 import { TextField } from '../../components/TextField';
 import { CodeBlock } from '../../components/CodeBlock';
 import { FileTree } from '../../components/FileTree';
-import { ImageCropper, type ImageCrop } from '../../components/ImageCropper';
 import { MultiSelect } from '../../components/MultiSelect';
 import { PasswordField } from '../../components/PasswordField';
 import { Rating } from '../../components/Rating';
 import { SplitPane } from '../../components/SplitPane';
 import { TimeRange } from '../../components/TimeRange';
-import cut from '../../assets/cut.webp';
 import projectCover from '../../assets/project.webp';
 import { createFilmstripFrame } from '../../data/primitives';
 import type { StageRendererMap, StageRendererProps } from './types';
 
 type GeneralId = 'combobox' | 'date-range-picker' | 'file-dropzone' | 'pin-input' | 'breadcrumbs' | 'color-picker' | 'range-slider' | 'dialog'
-  | 'image-cropper' | 'time-range' | 'file-tree' | 'multi-select' | 'split-pane' | 'password-field' | 'code-block' | 'rating';
+  | 'time-range' | 'file-tree' | 'multi-select' | 'split-pane' | 'password-field' | 'code-block' | 'rating';
 
 const reviewers = REVIEWERS.map(({ name, src }) => ({
   value: name,
@@ -208,65 +206,6 @@ function SplitStage() {
   );
 }
 
-function CropStage({ preview, forcedState }: StageRendererProps) {
-  const [file, setFile] = useState<{ url: string; name: string }>();
-  const [crop, setCrop] = useState<ImageCrop | null>(null);
-  const [failed, setFailed] = useState(false);
-  const picker = useRef<HTMLInputElement>(null);
-  const src = file?.url ?? cut;
-  const blocked = forcedState === 'disabled' || forcedState === 'loading';
-  useEffect(() => () => { if (file) URL.revokeObjectURL(file.url); }, [file]);
-
-  async function download() {
-    if (!crop) return;
-    setFailed(false);
-    try {
-      const image = new Image();
-      image.src = src;
-      await image.decode();
-      const canvas = document.createElement('canvas');
-      canvas.width = canvas.height = crop.size;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) throw new Error('Canvas unavailable');
-      ctx.drawImage(image, crop.x, crop.y, crop.size, crop.size, 0, 0, crop.size, crop.size);
-      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve));
-      if (!blob) throw new Error('Export failed');
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = 'crop.png';
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    } catch { setFailed(true); }
-  }
-
-  return (
-    <div className="panel w-full max-w-[376px] rounded-[var(--r-lg)] px-4 pt-4 pb-2">
-      <ImageCropper src={src} alt={file?.name ?? 'Triangular aperture in stacked graphite plates'} onChange={setCrop} />
-      {!preview && (
-        <div className="flex items-center justify-between gap-1 border-t border-[var(--line)] pt-1">
-          <input ref={picker} type="file" accept="image/*" hidden aria-label="Choose local image" disabled={blocked}
-            onChange={event => {
-              const next = event.target.files?.[0];
-              if (next) {
-                setFailed(false);
-                setCrop(null);
-                setFile({ url: URL.createObjectURL(next), name: next.name });
-              }
-              event.currentTarget.value = '';
-            }} />
-          <button type="button" className="btn-quiet pointer-coarse:min-h-11" disabled={blocked} onClick={() => picker.current?.click()}>
-            <ImageSquare size={17} aria-hidden="true" />Open
-          </button>
-          {failed && <span role="alert" className="text-[length:var(--t-meta)] text-[var(--danger-ink)]">Export failed</span>}
-          <button type="button" className="btn-quiet pointer-coarse:min-h-11" disabled={blocked || !crop} onClick={download}>
-            <DownloadSimple size={17} aria-hidden="true" />Save PNG
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
 const formats = ['Images', 'Video', 'Audio', 'Documents', 'Spreadsheets', 'Presentations', 'Archives', 'Code']
   .map(label => ({ label, value: label.toLowerCase() }));
 
@@ -300,7 +239,6 @@ export const GENERAL_STAGES: StageRendererMap<GeneralId> = {
     </Surface>
   ),
   'dialog': ({}) => <ProjectStage />,
-  'image-cropper': ({ ...props }) => <CropStage {...props} />,
   'file-tree': ({ ...props }) => <FileStage {...props} />,
   'split-pane': ({}) => <SplitStage />,
   'time-range': ({}) => (

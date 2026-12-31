@@ -1,69 +1,7 @@
-import { GRAPHITE, INK, threshold } from '../../src/artwork/optics.ts';
+import { INK, threshold } from '../../src/artwork/optics.ts';
 
 const { night, shadow, marine, lapis, cobalt, azure, edge } = INK;
-const GRAPHITE_INK = GRAPHITE;
 const { PI, sin, cos, sqrt, abs, max, min } = Math;
-
-function aperture({ base, field, random, h }) {
-  // At the initial 125% zoom all three corners must still fit a square.
-  base(70, 760, 920, 30, [GRAPHITE_INK.night, GRAPHITE_INK.shadow, GRAPHITE_INK.marine, GRAPHITE_INK.lapis, GRAPHITE_INK.cobalt]);
-  field(mark => {
-    for (let j = 0; j <= 672; j++) {
-      const t = j / 672;
-      const r = 312 - 196 * t;
-      const step = j % 42;
-      for (let side = 0; side < 3; side++) {
-        const a = -1.757 + side * PI * 2 / 3 + t * 1.21;
-        const x1 = r * cos(a), y1 = r * sin(a);
-        const x2 = r * cos(a + PI * 2 / 3), y2 = r * sin(a + PI * 2 / 3);
-        for (let i = 0; i <= 780; i++) {
-          const u = i / 780;
-          const glint = 0.5 + 0.5 * cos(a + u * 2.094 + t * 5);
-          const joint = 0.5 + 0.5 * cos(t * 7.15 - side * 4.12 + u * 5.34);
-          const split = joint ** 3;
-          const slot = threshold(Math.floor(i / 8), Math.floor(j / 7));
-          const shade = 0.11 + 0.52 * glint + 0.24 * step / 42 + split * (slot - 0.5) * 0.43;
-          if (split > slot + 0.27 && step > 1) continue;
-          const dust = split * max(0, 3 * random() - 2) ** 2 * 73;
-          mark(500 + x1 + u * (x2 - x1) + (random() - 0.5) * dust,
-            h / 2 + 19 + y1 + u * (y2 - y1) + (random() - 0.5) * dust,
-            step === 0 ? 0.92 : shade, 0.96, step === 0 ? 1.9 : 1.5);
-        }
-      }
-    }
-  });
-}
-
-function iris({ base, field, random, h }) {
-  base(0, 63, 985, 640, [GRAPHITE_INK.cobalt, GRAPHITE_INK.lapis, GRAPHITE_INK.marine, GRAPHITE_INK.shadow, GRAPHITE_INK.night]);
-  const cx = 340, cy = 0.52 * h;
-  field(mark => {
-    // Radial fibres in the iris terminate at the exact focal point.
-    for (let i = 0; i <= 3150; i++) {
-      const a = PI * 2 * i / 3150;
-      const x = cos(a), y = sin(a);
-      const striation = 0.35 * random() + 0.166 * cos(a * 52) + 0.312 * cos(a * 9);
-      const stripe = 0.5 + 0.5 * sin(a * 8);
-      for (let j = 0; j < 427; j++) {
-        const v = j / 427;
-        const ray = sin(a * 3.5 + v * 3.8) ** 2;
-        const feather = max(0, v * 1.94 - 0.87) * (0.21 + ray * 0.72) + (1 - ray) * 0.13 * stripe;
-        const caustic = 0.5 + 0.5 * cos(6 * a - 7 * v);
-        const iris = j < 178;
-        const tone = iris ? 0.355 + 0.51 * striation + 0.249 * sin(v * 11 + a * 2) + 0.47 * v
-          : 0.105 + 0.446 * caustic + 0.173 * cos(a + v) * cos(a + v) - v * 0.116;
-        if (feather > threshold((i / 6) | 0, (j / 6) | 0)) continue;
-        const r = 66 + j * 0.632 + random() ** 2 * feather * 62;
-        const curl = max(0, v - 0.42) ** 2;
-        const trace = j < 2 || j === 178 || (!iris && j % 22 === 0) || (iris && j % 45 === 0);
-        const px = x * r + 404 * curl + curl * 331 * cos(a - 0.28);
-        const py = y * r * (1 - 0.25 * curl) + curl * 186 * cos(2 * a);
-        mark(cx + px, cy + py - max(0, v - 0.43) * 198 * x,
-          trace ? 0.921 : tone + (random() - 0.5) * feather * 0.64, 0.975, trace ? 1.98 : 1.81);
-      }
-    }
-  });
-}
 
 function spectrum({ base, field, random, h }) {
   base(12, h, 955, 5, [night, marine, lapis, cobalt, azure, edge]);
@@ -227,8 +165,6 @@ function moon({ base, field, random }) {
 }
 
 export const media = {
-  'cut': aperture,
-  'focus': iris,
   'spectrum': spectrum,
   'viewfinder': portals,
   'draft': pinwheel,

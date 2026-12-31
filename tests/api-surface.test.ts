@@ -83,14 +83,13 @@ function apiSurfaceMetrics() {
     'FlipClock',
   ].map(name => path.join(SRC, 'components', `${name}.tsx`)));
   const utilities = new Set([
-    'ImageCropper', 'TimeRange', 'FileTree', 'MultiSelect', 'SplitPane', 'PasswordField', 'CodeBlock', 'Rating',
+    'TimeRange', 'FileTree', 'MultiSelect', 'SplitPane', 'PasswordField', 'CodeBlock', 'Rating',
   ].map(name => path.join(SRC, 'components', `${name}.tsx`)));
   // New public modules have their own reviewed limits. A new component
   // cannot consume any spare allowance in another family.
   const limits = new Map<string, number>([
     ['ImagePalette', 4],
     ['GradientEditor', 4],
-    ['FocalPoint', 6],
     ['AspectRatioPicker', 6],
     ['SketchPad', 5],
     ['CopyButton', 4],

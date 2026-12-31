@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react';
-import { ArrowUpRight, ChartLine, ChatTeardropText, Command, FilmStrip } from '@phosphor-icons/react';
+import { type ReactNode } from 'react';
+import { ArrowUpRight, ChartLine, ChatTeardropText, Command, Waveform } from '@phosphor-icons/react';
 import type {
   AspectRatioMode,
   InteractiveState,
@@ -9,7 +9,6 @@ import type {
 } from '../../types/studio';
 import { STUDIO_PRIMITIVES } from '../../data/primitives';
 import { ChatStream } from '../../components/ChatStream';
-import { FilmstripScrubber } from '../../components/FilmstripScrubber';
 import { PromptBox } from '../../components/PromptBox';
 import { StageCapsule } from '../../components/StageCapsule';
 import { ThinkingTrace } from '../../components/ThinkingTrace';
@@ -17,8 +16,6 @@ import { TraceSidebar } from '../../components/TraceSidebar';
 import {
   ActionPopoverSpecimen,
   AudioTrackSpecimen,
-  BeforeAfterSpecimen,
-  ContactSheetSpecimen,
   ExportSheetSpecimen,
   PrecisionSliderSpecimen,
   RecoveryStateSpecimen,
@@ -44,10 +41,8 @@ import {
 } from '../../components/GeneralSpecimens';
 import type { StageRenderer, StageRendererProps } from './types';
 
-/** Stage renderers for the 32 original primitives, extracted from the shell. */
+/** Stage renderers for the original primitives, extracted from the shell. */
 function useExistingStageRenderers(): Record<Exclude<PrimitiveId, NewPrimitiveId>, StageRenderer> {
-  const [scrubMs, setScrubMs] = useState(2600);
-
   return {
     'prompt-box': ({ }) => <PromptBox />,
     'thinking-trace': ({ }) => (
@@ -58,11 +53,6 @@ function useExistingStageRenderers(): Record<Exclude<PrimitiveId, NewPrimitiveId
     'chat-stream': ({ }) => (
       <div className="h-[560px] w-full max-w-[620px]">
         <ChatStream />
-      </div>
-    ),
-    'filmstrip-scrubber': ({ }) => (
-      <div className="w-full max-w-[660px]">
-        <FilmstripScrubber valueMs={scrubMs} onSeek={setScrubMs} />
       </div>
     ),
     'stage-capsule': ({
@@ -111,7 +101,7 @@ function useExistingStageRenderers(): Record<Exclude<PrimitiveId, NewPrimitiveId
         <div className="my-1 border-t border-[var(--line-soft)]" />
         {([
           ['prompt-box', ChatTeardropText],
-          ['filmstrip-scrubber', FilmStrip],
+          ['audio-track-chip', Waveform],
           ['trend-chart', ChartLine],
         ] as const).map(([id, Icon]) => (
           <button
@@ -137,10 +127,6 @@ function useExistingStageRenderers(): Record<Exclude<PrimitiveId, NewPrimitiveId
     'render-pipeline-bar': ({ forcedState }) => <RenderPipelineSpecimen forcedState={forcedState} />,
     'taste-dna-card': ({ forcedState }) => <TasteDnaSpecimen forcedState={forcedState} />,
     'revision-stack': ({ forcedState }) => <RevisionStackSpecimen forcedState={forcedState} />,
-    'contact-sheet': ({ forcedState, aspectRatio }) => (
-      <ContactSheetSpecimen aspectRatio={aspectRatio} forcedState={forcedState} />
-    ),
-    'before-after-curtain': ({ forcedState }) => <BeforeAfterSpecimen forcedState={forcedState} />,
     'audio-track-chip': ({ forcedState }) => <AudioTrackSpecimen forcedState={forcedState} />,
     'export-sheet': ({ forcedState, aspectRatio }) => (
       <ExportSheetSpecimen aspectRatio={aspectRatio} forcedState={forcedState} />

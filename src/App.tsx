@@ -531,8 +531,7 @@ function StudioShell() {
   const capsuleView: StudioViewMode =
     route.view === 'stage' ? 'stage' : route.view === 'spec' ? 'spec' : 'composed';
   const showDock = isComponent && !isStageCapsuleSpecimen;
-  const showRatio = route.view === 'stage' &&
-    (componentId === 'contact-sheet' || componentId === 'export-sheet');
+  const showRatio = route.view === 'stage' && componentId === 'export-sheet';
 
   return (
     <div
