@@ -135,7 +135,7 @@ export function Spinner({
       aria-hidden={label ? undefined : true}
       aria-busy={isLoading || undefined}
       aria-disabled={isDisabled || undefined}
-      className={`focus-ring inline-flex items-center align-middle transition-[color,opacity,transform] duration-[160ms] ease-[var(--ease-out)] ${
+      className={`focus-ring inline-flex items-center align-middle transition-[color,opacity,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
         forcedState === 'active' && !isDisabled ? 'scale-90' : ''
       } ${isDisabled ? 'opacity-[var(--opacity-disabled)]' : ''}`}
       style={color ? { color } : undefined}

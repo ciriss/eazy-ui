@@ -379,7 +379,7 @@ export function TagInput({
         data-forced-state={forcedState === 'default' ? undefined : forcedState}
         data-focus={focusLike ? 'true' : undefined}
         onMouseDown={handleFieldMouseDown}
-        className={`field-well flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-[var(--r-sm)] px-2 py-1.5 transition-[background-color,box-shadow,transform] duration-[200ms] ease-[var(--ease-out)] ${
+        className={`field-well flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-[var(--r-sm)] px-2 py-1.5 transition-[background-color,box-shadow,transform] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
           forcedState === 'active' && !isInert ? 'scale-[0.994]' : ''
         }`}
       >
@@ -390,7 +390,7 @@ export function TagInput({
             <span
               key={`${tag}-${index}`}
               data-chip={tag}
-              className={`group inline-flex max-w-full items-center gap-1 py-0.5 ${avatar ? 'rounded-full' : 'rounded-[var(--r-inset)]'} text-[length:var(--t-meta)] transition-[background-color,box-shadow,color,opacity,transform] duration-[160ms] ease-[var(--ease-out)] ${
+              className={`group inline-flex max-w-full items-center gap-1 py-0.5 ${avatar ? 'rounded-full' : 'rounded-[var(--r-inset)]'} text-[length:var(--t-meta)] transition-[background-color,box-shadow,color,opacity,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
                 avatar ? 'pl-0.5 pr-1' : 'pl-2 pr-1'
               } ${isFlashed ? 'skeleton-sweep' : ''} ${isLoading ? 'opacity-55' : ''}`}
               style={{
@@ -433,7 +433,7 @@ export function TagInput({
                   removeAt(index);
                 }}
                 onKeyDown={handleChipKeyDown(index)}
-                className="focus-ring -m-1 grid h-7 w-7 shrink-0 place-items-center rounded-[var(--r-xs)] text-[var(--ink-4)] transition-[background-color,color] duration-[140ms] ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-1)] disabled:pointer-events-none sm:size-6"
+                className="focus-ring -m-1 grid h-7 w-7 shrink-0 place-items-center rounded-[var(--r-xs)] text-[var(--ink-4)] transition-[background-color,color] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-1)] disabled:pointer-events-none sm:size-6"
               >
                 <X size={9} weight="bold" aria-hidden="true" />
               </button>
@@ -463,7 +463,7 @@ export function TagInput({
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={handleInputKeyDown}
           onPaste={handlePaste}
-          className={`h-7 min-w-[8ch] flex-1 border-0 bg-transparent px-1 text-[length:var(--t-small)] tabular-nums text-[var(--ink-1)] caret-[var(--accent)] outline-none transition-opacity duration-[160ms] ease-[var(--ease-out)] placeholder:text-[var(--ink-3)] disabled:cursor-not-allowed sm:h-6 ${
+          className={`h-7 min-w-[8ch] flex-1 border-0 bg-transparent px-1 text-[length:var(--t-small)] tabular-nums text-[var(--ink-1)] caret-[var(--accent)] outline-none transition-opacity duration-[var(--dur-fast)] ease-[var(--ease-out)] placeholder:text-[var(--ink-3)] disabled:cursor-not-allowed sm:h-6 ${
             isLoading ? 'opacity-55' : ''
           }`}
         />

@@ -110,19 +110,65 @@ function stripComments(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '));
 }
 
-function iterateRules(css) {
+function skipWs(text, index, end) {
+  let i = index;
+  while (i < end && /\s/.test(text[i])) i += 1;
+  return i;
+}
+
+function matchingBrace(text, openIndex, end) {
+  let depth = 0;
+  for (let i = openIndex; i < end; i += 1) {
+    if (text[i] === '{') depth += 1;
+    else if (text[i] === '}') {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return end - 1;
+}
+
+/** Collect style rules, walking into @media/@supports/@layer/@container blocks. */
+export function iterateRules(css) {
   const text = stripComments(css);
   const rules = [];
-  const re = /([^{}@][^{]*)\{([^{}]*)\}/g;
-  let match;
-  while ((match = re.exec(text)) !== null) {
-    rules.push({
-      selector: match[1].trim(),
-      body: match[2],
-      index: match.index,
-      line: css.slice(0, match.index).split('\n').length,
-    });
-  }
+
+  const parseRange = (start, end) => {
+    let i = start;
+    while (i < end) {
+      i = skipWs(text, i, end);
+      if (i >= end) break;
+      if (text[i] === '@') {
+        let cursor = i;
+        while (cursor < end && text[cursor] !== '{' && text[cursor] !== ';') cursor += 1;
+        if (cursor < end && text[cursor] === ';') {
+          i = cursor + 1;
+          continue;
+        }
+        if (cursor >= end || text[cursor] !== '{') break;
+        const close = matchingBrace(text, cursor, end);
+        parseRange(cursor + 1, close);
+        i = close + 1;
+        continue;
+      }
+      const selectorStart = i;
+      while (i < end && text[i] !== '{') i += 1;
+      if (i >= end) break;
+      const selector = text.slice(selectorStart, i).trim();
+      const close = matchingBrace(text, i, end);
+      if (selector) {
+        rules.push({
+          selector,
+          body: text.slice(i + 1, close),
+          index: selectorStart,
+          line: css.slice(0, selectorStart).split('\n').length,
+        });
+      }
+      i = close + 1;
+    }
+  };
+
+  parseRange(0, text.length);
   return rules;
 }
 
@@ -290,6 +336,12 @@ export function runCascadeChecks(report, ctx) {
   for (const file of SOURCE_FILES.filter((entry) => entry.endsWith('.tsx'))) {
     const source = read(file);
     for (const { match, line } of findAll(source, /(?<![\w-])duration-\d+(?![\w-])/g)) {
+      motionFindings.push({
+        ok: false,
+        label: `${file}:${line} ${match[0]} — use a --dur-fast, --dur-base or --dur-slow token`,
+      });
+    }
+    for (const { match, line } of findAll(source, /(?<![\w-])duration-\[(?:\d+(?:\.\d+)?)m?s\](?![\w-])/g)) {
       motionFindings.push({
         ok: false,
         label: `${file}:${line} ${match[0]} — use a --dur-fast, --dur-base or --dur-slow token`,

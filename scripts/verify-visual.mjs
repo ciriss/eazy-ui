@@ -797,6 +797,14 @@ async function inspectStageGeometry(page) {
       };
 
       let centered = 0;
+      const measureCenter = (boxRect, contentRect, label) => {
+        const dx = Math.abs(contentRect.left + contentRect.width / 2 - (boxRect.left + boxRect.width / 2));
+        const dy = Math.abs(contentRect.top + contentRect.height / 2 - (boxRect.top + boxRect.height / 2));
+        centered += 1;
+        if (dx > centerX || dy > centerY) {
+          failures.push(`badge/icon center drift ${dx.toFixed(1)}x${dy.toFixed(1)}px on ${label}`);
+        }
+      };
       for (const box of stage.querySelectorAll('*')) {
         if (!(box instanceof HTMLElement) || !visible(box)) continue;
         const rect = box.getBoundingClientRect();
@@ -804,25 +812,37 @@ async function inspectStageGeometry(page) {
         const ratio = rect.width / Math.max(rect.height, 0.01);
         if (size < 16 || size > 44 || ratio < 0.82 || ratio > 1.22) continue;
         const kids = [...box.children].filter((child) => child instanceof Element && visible(child));
-        if (kids.length !== 1) continue;
-        const child = kids[0];
         const text = (box.textContent ?? '').trim();
-        const isSvg = child.tagName.toLowerCase() === 'svg' || child.querySelector('svg');
-        const shortText = text.length > 0 && text.length <= 3;
-        if (!isSvg && !shortText) continue;
-        const childRect = child.getBoundingClientRect();
-        const dx = Math.abs(childRect.left + childRect.width / 2 - (rect.left + rect.width / 2));
-        const dy = Math.abs(childRect.top + childRect.height / 2 - (rect.top + rect.height / 2));
-        centered += 1;
-        if (dx > centerX || dy > centerY) {
-          failures.push(
-            `badge/icon center drift ${dx.toFixed(1)}x${dy.toFixed(1)}px on ${box.className || box.tagName}`,
-          );
+        const label = box.className || box.tagName;
+        if (kids.length === 1) {
+          const child = kids[0];
+          const isSvg = child.tagName.toLowerCase() === 'svg' || Boolean(child.querySelector('svg'));
+          const shortText = text.length > 0 && text.length <= 3;
+          if (!isSvg && !shortText) continue;
+          measureCenter(rect, child.getBoundingClientRect(), label);
+          continue;
+        }
+        // Pure-text digit badges (Stepper marks) have no element children.
+        // Axis labels such as heatmap weekdays are short text too, so only
+        // measure boxes that actually center their content.
+        if (kids.length === 0 && text.length >= 1 && text.length <= 2) {
+          const style = window.getComputedStyle(box);
+          const centersContent =
+            style.display.includes('flex') ||
+            style.display.includes('grid') ||
+            style.textAlign === 'center' ||
+            style.placeItems.includes('center') ||
+            style.justifyItems === 'center';
+          if (!centersContent) continue;
+          const range = document.createRange();
+          range.selectNodeContents(box);
+          const textRect = range.getBoundingClientRect();
+          if (textRect.width > 0 && textRect.height > 0) measureCenter(rect, textRect, label);
         }
       }
 
       const controlSelector =
-        'button, a[href], input, select, textarea, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"]';
+        'button, a[href], input, select, textarea, [role="button"], [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], [role="option"]';
       let controls = 0;
       for (const control of stage.querySelectorAll(controlSelector)) {
         if (!(control instanceof HTMLElement) || !visible(control)) continue;
@@ -892,6 +912,10 @@ async function inspectStateHover(page) {
   const handles = await page.$$(
     '[data-stage-component] [aria-selected="true"], [data-stage-component] [aria-pressed="true"], [data-stage-component] [aria-expanded="true"], [data-stage-component] [aria-current], [data-stage-component] [data-status="error"], [data-plate] [aria-selected="true"], [data-plate] [aria-pressed="true"]',
   );
+  const freeze = await page.addStyleTag({
+    content:
+      '*,*::before,*::after{transition-property:none!important;transition-duration:0s!important;animation:none!important}',
+  });
   const failures = [];
   let checked = 0;
   for (const handle of handles.slice(0, 12)) {
@@ -911,9 +935,15 @@ async function inspectStateHover(page) {
     } catch {
       continue;
     }
+    // Transitions are frozen for this probe so the sampled color is the settled
+    // hover paint, not a mid-flight frame of background-color.
     const after = await handle.evaluate((el) => getComputedStyle(el).backgroundColor);
     checked += 1;
-    if (after === tokens.hover && before.bg !== tokens.hover) {
+    const restingIsStatePaint =
+      before.bg !== tokens.hover &&
+      before.bg !== 'rgba(0, 0, 0, 0)' &&
+      before.bg !== 'transparent';
+    if (restingIsStatePaint && after === tokens.hover) {
       failures.push(`hover degraded state background to --bg-hover (${before.bg} → ${after})`);
     }
     if (before.error && before.bg !== tokens.hover && after === tokens.hover) {
@@ -924,6 +954,7 @@ async function inspectStateHover(page) {
     }
   }
   await page.mouse.move(0, 0).catch(() => {});
+  await freeze.evaluate((node) => node.remove()).catch(() => {});
   return { ok: failures.length === 0, failures: failures.slice(0, 8), counts: { checked, failures: failures.length } };
 }
 
@@ -963,6 +994,12 @@ async function runStageRouteChecks({
         try {
           await setStudioRoute(worker.page, { section, item: id, view: 'stage' });
           await waitForRoute(worker.page, { section, item: id, view: 'stage' });
+          await worker.page
+            .waitForFunction(
+              () => !document.querySelector('[aria-label="Loading component stage"]'),
+              { timeout: 8000 },
+            )
+            .catch(() => {});
           await settle(worker.page, 35);
           const present = await worker.page.evaluate(
             ({ expectedSection, expectedId }) =>
