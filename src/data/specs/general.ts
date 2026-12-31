@@ -105,11 +105,13 @@ export const GENERAL_SPECS: Record<GroupId, PrimitiveSpec> = {
       { name: 'title', type: 'string', description: 'Visible heading and accessible name.' },
       { name: 'trigger', type: 'string', description: 'Button label.' },
       { name: 'children', type: 'ReactNode', description: 'Dialog body and actions.' },
+      { name: 'description', type: 'string', description: 'Supporting line under the title.' },
+      { name: 'footer', type: 'ReactNode', description: 'Actions pinned under the scrollable body.' },
       { name: 'open', type: 'boolean', description: 'Controlled open state.' },
       { name: 'onOpenChange', type: '(open: boolean) => void', description: 'Receives open or dismiss requests.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable the trigger and hide the dialog.' },
     ],
-    notes: 'The trigger opens a native modal dialog. Escape, the close control and the backdrop request dismissal. Closing restores focus. Use open and onOpenChange together to coordinate a form.',
+    notes: 'The trigger opens a native modal dialog. The body scrolls inside the dialog. Escape, the close control and the backdrop request dismissal. Closing restores focus. Loading keeps the trigger label and shows a pixel ring. Use open and onOpenChange together to coordinate a form.',
   },
   'image-cropper': {
     props: [

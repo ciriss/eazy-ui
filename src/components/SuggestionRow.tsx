@@ -10,16 +10,19 @@ export interface SuggestionItem {
 export interface SuggestionRowProps {
   label: string;
   items: readonly SuggestionItem[];
+  value?: string | null;
+  defaultValue?: string | null;
   onSelect?: (id: string) => void;
   disabled?: boolean;
 }
 
-export function SuggestionRow({ label, items, onSelect, disabled }: SuggestionRowProps) {
+export function SuggestionRow({ label, items, value, defaultValue = null, onSelect, disabled }: SuggestionRowProps) {
   const forced = useForcedState();
   const loading = forced === 'loading';
   const off = disabled || forced === 'disabled';
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [local, setLocal] = useState<string | null>(defaultValue);
+  const chosen = value !== undefined ? value : local;
 
   function move(index: number, delta: number) {
     const next = Math.max(0, Math.min(items.length - 1, index + delta));
@@ -42,6 +45,12 @@ export function SuggestionRow({ label, items, onSelect, disabled }: SuggestionRo
     }
   }
 
+  function choose(id: string) {
+    if (off || loading) return;
+    if (value === undefined) setLocal(id);
+    onSelect?.(id);
+  }
+
   return (
     <div
       className={`w-full ${off ? 'opacity-45' : ''}`}
@@ -50,31 +59,33 @@ export function SuggestionRow({ label, items, onSelect, disabled }: SuggestionRo
       aria-busy={loading || undefined}
     >
       <p className="mb-2 mt-0 text-[length:var(--t-meta)] text-[var(--ink-3)]">{label}</p>
-      <ul aria-label={label} className="m-0 flex list-none flex-wrap gap-2 p-0">
-        {loading ? <li><PixelRing size={16} /></li> : items.map((item, index) => {
-          const pressed = chosen === item.id || (forced === 'active' && index === 0);
-          return (
-            <li key={item.id}>
-              <button
-                ref={element => { refs.current[index] = element; }}
-                type="button"
-                disabled={off}
-                aria-pressed={pressed}
-                data-forced-state={index === 0 ? forced : undefined}
-                className="suggestion-chip focus-ring tactile-press px-3 text-[length:var(--t-small)]"
-                onClick={() => {
-                  if (off || loading) return;
-                  setChosen(item.id);
-                  onSelect?.(item.id);
-                }}
-                onKeyDown={event => onKeyDown(event, index)}
-              >
-                {item.label}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      {loading ? (
+        <PixelRing size={16} />
+      ) : items.length === 0 ? (
+        <p className="m-0 text-[length:var(--t-small)] text-[var(--ink-3)]">No suggestions</p>
+      ) : (
+        <ul aria-label={label} className="m-0 flex list-none flex-wrap gap-2 p-0">
+          {items.map((item, index) => {
+            const pressed = chosen === item.id || (forced === 'active' && index === 0);
+            return (
+              <li key={item.id}>
+                <button
+                  ref={element => { refs.current[index] = element; }}
+                  type="button"
+                  disabled={off}
+                  aria-pressed={pressed}
+                  data-forced-state={index === 0 ? forced : undefined}
+                  className="suggestion-chip focus-ring tactile-press px-3 text-[length:var(--t-small)]"
+                  onClick={() => choose(item.id)}
+                  onKeyDown={event => onKeyDown(event, index)}
+                >
+                  {item.label}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { useStudioReducedMotion } from '../context/MotionPreferenceContext';
 import { PixelRing } from './Spinner';
@@ -17,6 +17,7 @@ export interface HeatmapProps {
 }
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const LEVELS = [0, 1, 2, 3, 4] as const;
 const longDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 
 function levelOf(value: number, max: number) {
@@ -35,6 +36,7 @@ export function Heatmap({ label, cells, value, onChange, disabled }: HeatmapProp
   const columns = Math.max(1, Math.ceil(cells.length / 7));
   const active = cells.find(cell => cell.date === selected) ?? cells[0];
   const index = Math.max(0, cells.findIndex(cell => cell.date === selected));
+  const refs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const board = useMemo(() => cells, [cells]);
 
@@ -44,21 +46,31 @@ export function Heatmap({ label, cells, value, onChange, disabled }: HeatmapProp
     onChange?.(date);
   }
 
+  function moveTo(nextIndex: number) {
+    const next = cells[nextIndex];
+    if (!next) return;
+    choose(next.date);
+    refs.current[nextIndex]?.focus();
+  }
+
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
-    const delta = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1
-      : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1
-      : event.key === 'Home' ? -index
-      : event.key === 'End' ? cells.length - 1 - index
-      : 0;
-    if (!delta && event.key !== 'Home' && event.key !== 'End') return;
+    const row = index % 7;
+    let next = index;
+    if (event.key === 'ArrowDown') next = row < 6 ? index + 1 : index;
+    else if (event.key === 'ArrowUp') next = row > 0 ? index - 1 : index;
+    else if (event.key === 'ArrowRight') next = index + 7;
+    else if (event.key === 'ArrowLeft') next = index - 7;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = cells.length - 1;
+    else return;
     event.preventDefault();
-    const next = cells[Math.max(0, Math.min(cells.length - 1, index + delta))];
-    if (next) choose(next.date);
+    if (next < 0 || next >= cells.length || next === index) return;
+    moveTo(next);
   }
 
   return (
     <section
-      className={`panel w-full rounded-[var(--r-lg)] p-4 ${off ? 'opacity-45' : ''}`}
+      className={`panel w-full rounded-[var(--r-lg)] p-4 ${off && (disabled || forced === 'disabled') ? 'opacity-45' : ''}`}
       data-state={forced}
       aria-label={label}
       aria-disabled={off || undefined}
@@ -89,6 +101,7 @@ export function Heatmap({ label, cells, value, onChange, disabled }: HeatmapProp
               return (
                 <button
                   key={cell.date}
+                  ref={element => { refs.current[cellIndex] = element; }}
                   type="button"
                   role="gridcell"
                   aria-label={`${longDate.format(Date.parse(cell.date))}, ${cell.value}`}
@@ -98,7 +111,7 @@ export function Heatmap({ label, cells, value, onChange, disabled }: HeatmapProp
                   data-active={current || undefined}
                   data-reveal={reduced || loading ? undefined : true}
                   data-forced-state={current ? forced : undefined}
-                  className="heatmap-cell focus-ring aspect-square w-full"
+                  className="heatmap-cell focus-ring tactile-press aspect-square w-full"
                   style={{ animationDelay: reduced ? undefined : `${(cellIndex % 7) * 18 + Math.floor(cellIndex / 7) * 12}ms` }}
                   tabIndex={current ? 0 : -1}
                   onClick={() => choose(cell.date)}
@@ -108,6 +121,15 @@ export function Heatmap({ label, cells, value, onChange, disabled }: HeatmapProp
             })}
           </div>
         </div>
+      </div>
+      <div className="heatmap-legend" aria-hidden="true">
+        <span>Less</span>
+        <span className="heatmap-legend-scale">
+          {LEVELS.map(level => (
+            <span key={level} className="heatmap-cell" data-level={level} />
+          ))}
+        </span>
+        <span>More</span>
       </div>
     </section>
   );

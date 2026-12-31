@@ -1,4 +1,5 @@
 import { PushPin, X } from '@phosphor-icons/react';
+import { useState } from 'react';
 import { useForcedState } from '../context/ForcedStateContext';
 import { PixelRing } from './Spinner';
 
@@ -12,17 +13,21 @@ export interface MemoryNoteProps {
   disabled?: boolean;
 }
 
+const CLAMP_AT = 140;
+
 export function MemoryNote({ title, body, source, pinned = false, onPin, onDismiss, disabled }: MemoryNoteProps) {
   const forced = useForcedState();
   const loading = forced === 'loading';
   const off = disabled || forced === 'disabled';
+  const [expanded, setExpanded] = useState(false);
+  const long = body.length > CLAMP_AT;
+  const visible = !long || expanded ? body : `${body.slice(0, CLAMP_AT).trimEnd()}…`;
 
   return (
     <article
-      tabIndex={off ? -1 : 0}
-      className={`memory-note focus-ring lattice-wash relative w-full overflow-hidden rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--bg-panel)] p-4 outline-none ${off ? 'opacity-45' : ''} ${
+      className={`memory-note tactile-press lattice-wash relative w-full overflow-hidden rounded-[var(--r-lg)] border border-[var(--line)] bg-[var(--bg-panel)] p-4 ${off ? 'opacity-45' : ''} ${
         forced === 'hover' ? 'bg-[var(--bg-hover)]' : ''
-      } ${forced === 'active' ? 'scale-[0.992]' : ''}`}
+      }`}
       data-state={forced}
       data-forced-state={forced === 'default' ? undefined : forced}
       aria-disabled={off || undefined}
@@ -41,7 +46,8 @@ export function MemoryNote({ title, body, source, pinned = false, onPin, onDismi
               aria-pressed={pinned}
               aria-label={pinned ? 'Unpin memory' : 'Pin memory'}
               disabled={off || loading}
-              className="btn-quiet focus-ring size-8 px-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
+              data-forced-state={forced === 'default' ? undefined : forced}
+              className="btn-quiet focus-ring tactile-press size-8 px-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
               onClick={onPin}
             >
               <PushPin size={14} weight={pinned ? 'fill' : 'regular'} aria-hidden="true" />
@@ -52,15 +58,25 @@ export function MemoryNote({ title, body, source, pinned = false, onPin, onDismi
               type="button"
               aria-label="Dismiss memory"
               disabled={off || loading}
-              className="btn-quiet focus-ring size-8 px-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
+              className="btn-quiet focus-ring tactile-press size-8 px-0 pointer-coarse:min-h-11 pointer-coarse:min-w-11"
               onClick={onDismiss}
             >
-              <X size={14} aria-hidden="true" />
+              <X size={14} weight="bold" aria-hidden="true" />
             </button>
           ) : null}
         </div>
       </div>
-      <p className="relative z-[1] m-0 text-[length:var(--t-small)] leading-5 text-[var(--ink-2)]">{body}</p>
+      <p className="relative z-[1] m-0 text-[length:var(--t-small)] leading-6 text-[var(--ink-2)]">{visible}</p>
+      {long ? (
+        <button
+          type="button"
+          disabled={off || loading}
+          className="btn-quiet focus-ring tactile-press relative z-[1] mt-2 min-h-8 px-0 text-[length:var(--t-meta)] pointer-coarse:min-h-11"
+          onClick={() => setExpanded(value => !value)}
+        >
+          {expanded ? 'Show less' : 'Show more'}
+        </button>
+      ) : null}
     </article>
   );
 }

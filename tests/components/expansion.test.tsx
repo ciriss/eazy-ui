@@ -40,17 +40,21 @@ describe('expansion primitives', () => {
     render(
       <Heatmap
         label="Daily runs"
-        cells={[
-          { date: '2026-03-12', value: 2 },
-          { date: '2026-03-13', value: 5 },
-        ]}
-        value="2026-03-12"
+        cells={Array.from({ length: 14 }, (_, index) => ({
+          date: new Date(Date.UTC(2026, 2, 2) + index * 86400000).toISOString().slice(0, 10),
+          value: index + 1,
+        }))}
         onChange={onChange}
       />,
     );
-    screen.getByRole('gridcell', { name: /Mar 12, 2026/ }).focus();
+    const start = screen.getByRole('gridcell', { name: /Mar 2, 2026/ });
+    start.focus();
+    await user.keyboard('{ArrowDown}');
+    expect(onChange).toHaveBeenCalledWith('2026-03-03');
+    expect(document.activeElement).toBe(screen.getByRole('gridcell', { name: /Mar 3, 2026/ }));
     await user.keyboard('{ArrowRight}');
-    expect(onChange).toHaveBeenCalledWith('2026-03-13');
+    expect(onChange).toHaveBeenCalledWith('2026-03-10');
+    expect(document.activeElement).toBe(screen.getByRole('gridcell', { name: /Mar 10, 2026/ }));
   });
 
   it('moves the sparkline readout with arrow keys', async () => {
@@ -71,11 +75,31 @@ describe('expansion primitives', () => {
     expect(screen.getByRole('button', { name: 'Make it shorter' }).getAttribute('aria-pressed')).toBe('true');
   });
 
+  it('keeps a controlled suggestion in sync and reports an empty row', async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    const { rerender } = render(
+      <SuggestionRow
+        label="Follow up"
+        items={[{ id: 'short', label: 'Make it shorter' }, { id: 'cite', label: 'Add sources' }]}
+        value="short"
+        onSelect={onSelect}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Make it shorter' }).getAttribute('aria-pressed')).toBe('true');
+    await user.click(screen.getByRole('button', { name: 'Add sources' }));
+    expect(onSelect).toHaveBeenCalledWith('cite');
+    expect(screen.getByRole('button', { name: 'Make it shorter' }).getAttribute('aria-pressed')).toBe('true');
+    rerender(<SuggestionRow label="Follow up" items={[]} value={null} onSelect={onSelect} />);
+    expect(screen.getByText('No suggestions')).toBeTruthy();
+  });
+
   it('expands a citation to its snippet', async () => {
     const user = userEvent.setup();
-    render(<CitationChip index={1} title="Runbook" source="Docs" snippet="Keep both keys active." />);
+    render(<CitationChip index={1} title="Runbook" source="Docs" snippet="Keep both keys active." href="https://example.com/runbook" />);
     await user.click(screen.getByRole('button', { name: /Runbook/ }));
     expect(screen.getByText('Keep both keys active.')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Open Docs/ }).getAttribute('href')).toBe('https://example.com/runbook');
   });
 
   it('removes an attachment', async () => {
@@ -84,6 +108,27 @@ describe('expansion primitives', () => {
     render(<AttachmentTray label="Attachments" items={[{ id: 'brief', name: 'brief.md' }]} onRemove={onRemove} />);
     await user.click(screen.getByRole('button', { name: 'Remove brief.md' }));
     expect(onRemove).toHaveBeenCalledWith('brief');
+  });
+
+  it('exposes upload progress and retries a failed file', async () => {
+    const user = userEvent.setup();
+    const onRetry = vi.fn();
+    render(
+      <AttachmentTray
+        label="Attachments"
+        items={[
+          { id: 'cover', name: 'cover.png', status: 'uploading', progress: 0.42 },
+          { id: 'brief', name: 'brief.md', status: 'error' },
+        ]}
+        onRetry={onRetry}
+      />,
+    );
+    const bar = screen.getByRole('progressbar', { name: 'Uploading cover.png' });
+    expect(bar.getAttribute('aria-valuemin')).toBe('0');
+    expect(bar.getAttribute('aria-valuemax')).toBe('100');
+    expect(bar.getAttribute('aria-valuenow')).toBe('42');
+    await user.click(screen.getByRole('button', { name: 'Retry brief.md' }));
+    expect(onRetry).toHaveBeenCalledWith('brief');
   });
 
   it('chooses a later step', async () => {
@@ -101,6 +146,19 @@ describe('expansion primitives', () => {
     expect(onChange).toHaveBeenCalledWith('draft');
   });
 
+  it('switches an uncontrolled stepper from defaultValue', async () => {
+    const user = userEvent.setup();
+    render(
+      <Stepper
+        label="Draft steps"
+        steps={[{ id: 'brief', label: 'Read the brief' }, { id: 'draft', label: 'Draft the page' }]}
+        defaultValue="brief"
+      />,
+    );
+    await user.click(screen.getByRole('button', { name: /Draft the page/ }));
+    expect(screen.getByRole('button', { name: /Draft the page/ }).getAttribute('aria-current')).toBe('step');
+  });
+
   it('exposes token and voice meters with numeric values', () => {
     render(
       <>
@@ -110,5 +168,18 @@ describe('expansion primitives', () => {
     );
     expect(screen.getByRole('meter', { name: 'Context budget' }).getAttribute('aria-valuenow')).toBe('8');
     expect(screen.getByRole('meter', { name: 'Input level' }).getAttribute('aria-valuenow')).toBe('50');
+  });
+
+  it('warns when the token budget is near the limit', () => {
+    render(<TokenMeter label="Context budget" used={28} limit={32} />);
+    expect(screen.getByText('Approaching the token limit')).toBeTruthy();
+  });
+
+  it('starts voice capture from the meter control', async () => {
+    const user = userEvent.setup();
+    const onToggle = vi.fn();
+    render(<VoiceMeter label="Input level" level={0.2} state="idle" onToggle={onToggle} />);
+    await user.click(screen.getByRole('button', { name: 'Start' }));
+    expect(onToggle).toHaveBeenCalledTimes(1);
   });
 });
