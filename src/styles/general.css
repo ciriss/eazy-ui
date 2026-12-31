@@ -664,8 +664,8 @@ html:has(.app-dialog[open]) { overflow: hidden; }
   --crop-line: color-mix(in srgb, var(--ink-on-media) 40%, transparent);
 }
 .crop-viewport:is([data-forced-state="focus-visible"], :has(:focus-visible)) .crop-frame {
-  outline: 2px solid var(--media-ice);
-  outline-offset: 3px;
+  outline: 1.5px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .crop-zoom {

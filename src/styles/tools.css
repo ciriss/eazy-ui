@@ -86,13 +86,13 @@
 .focal-cross::before { width: 200vw; height: 1px; }
 .focal-cross::after { height: 200vh; width: 1px; }
 .focal-point .plane-pin {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: transparent;
-  box-shadow: 0 0 0 4px var(--media-scrim);
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  border: 2px solid var(--ink-on-accent);
+  background: color-mix(in srgb, var(--bg-solid) 22%, transparent);
+  box-shadow: var(--shadow-2), inset 0 0 0 1px var(--media-scrim), 0 0 0 1px var(--media-scrim);
 }
-.focal-point .plane-pin::after { display: none; }
 .focal-readout {
   display: block;
   margin-top: 8px;
