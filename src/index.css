@@ -485,9 +485,11 @@
   48% { opacity: 0.48; }
 }
 
-:where(.skeleton-sweep) {
-  position: relative;
-  overflow: hidden;
+@layer components {
+  :where(.skeleton-sweep) {
+    position: relative;
+    overflow: hidden;
+  }
 }
 
 .skeleton-sweep::after, .control-group[aria-busy="true"]::after {
@@ -506,9 +508,12 @@
 }
 
 /* Quiet coordinate lattice for empty, recovery and drop surfaces.
-   Layout defaults live in :where() so component position/display rules win. */
-:where(.lattice-wash) {
-  position: relative;
+   Layout defaults live in @layer components + :where() so Tailwind and
+   component position/display rules can still win. */
+@layer components {
+  :where(.lattice-wash) {
+    position: relative;
+  }
 }
 .lattice-wash::before {
   content: "";
@@ -543,8 +548,10 @@
   opacity: 0.52;
 }
 
-:where(.color-field-grain) {
-  overflow: hidden;
+@layer components {
+  :where(.color-field-grain) {
+    overflow: hidden;
+  }
 }
 .color-field-grain::after {
   content: "";
@@ -556,9 +563,11 @@
   opacity: 0.22;
 }
 
-:where(.fill-grain) {
-  position: relative;
-  overflow: hidden;
+@layer components {
+  :where(.fill-grain) {
+    position: relative;
+    overflow: hidden;
+  }
 }
 .fill-grain::after {
   content: "";
@@ -574,17 +583,21 @@
   opacity: 0.42;
 }
 
-:where(.grain-dot) {
-  display: inline-block;
-  flex-shrink: 0;
+@layer components {
+  :where(.grain-dot) {
+    display: inline-block;
+    flex-shrink: 0;
+  }
 }
 .grain-dot {
   border-radius: 1.5px;
 }
 
-:where(.grain-swatch) {
-  position: relative;
-  overflow: hidden;
+@layer components {
+  :where(.grain-swatch) {
+    position: relative;
+    overflow: hidden;
+  }
 }
 .grain-swatch::after {
   content: "";
@@ -600,9 +613,11 @@
   opacity: 0.3;
 }
 
-:where(.phase-grain) {
-  position: relative;
-  overflow: hidden;
+@layer components {
+  :where(.phase-grain) {
+    position: relative;
+    overflow: hidden;
+  }
 }
 .phase-grain::after {
   content: "";

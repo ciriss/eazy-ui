@@ -286,7 +286,7 @@ export function NumberInput({
       : forcedState === 'active'
         ? 'bg-[var(--bg-sunken)] text-[var(--ink-1)]'
         : 'text-[var(--ink-2)] hover:bg-[var(--accent-tint)] hover:text-[var(--accent-ink)] active:bg-[var(--bg-sunken)] active:text-[var(--ink-1)]';
-  const stepperClass = `tactile-press relative inline-flex w-9 shrink-0 pointer-coarse:w-11 items-center justify-center transition-[background-color,color,transform,opacity] duration-[140ms] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--focus-ring)] ${stepperFill}`;
+  const stepperClass = `tactile-press relative inline-flex w-9 shrink-0 pointer-coarse:w-11 items-center justify-center transition-[background-color,color,transform,opacity] duration-[var(--dur-fast)] ease-[var(--ease-out)] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--focus-ring)] ${stepperFill}`;
   const limitClass = (limited: boolean) => (limited && !isInert ? '!text-[var(--ink-4)]' : '');
 
   return (
@@ -311,7 +311,7 @@ export function NumberInput({
       <div
         data-forced-state={forcedState === 'default' ? undefined : forcedState}
         data-focus={focusLike ? 'true' : undefined}
-        className={`field-well flex ${sizeClass.field} pointer-coarse:h-12 items-stretch overflow-hidden rounded-[var(--r-sm)] transition-[background-color,border-color,box-shadow,transform] duration-[200ms] ease-[var(--ease-out)] ${
+        className={`field-well flex ${sizeClass.field} pointer-coarse:h-12 items-stretch overflow-hidden rounded-[var(--r-sm)] transition-[background-color,border-color,box-shadow,transform] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
           pressLike ? 'scale-[0.992]' : ''
         }`}
       >

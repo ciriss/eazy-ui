@@ -200,7 +200,7 @@ export function Avatar({
           draggable={false}
           onLoad={() => setImageState('loaded')}
           onError={() => setImageState('failed')}
-          className={`absolute inset-0 h-full w-full rounded-[inherit] object-cover transition-opacity duration-[200ms] ease-[var(--ease-out)] ${
+          className={`absolute inset-0 h-full w-full rounded-[inherit] object-cover transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] ${
             imageState === 'loaded' ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -245,7 +245,7 @@ export function Avatar({
           aria-hidden="true"
           className={`relative font-semibold leading-none tracking-[-0.02em] ${INITIALS_SIZE_CLASS[size]} ${
             imageState === 'loaded' ? 'opacity-0' : 'opacity-100'
-          } transition-opacity duration-[200ms] ease-[var(--ease-out)]`}
+          } transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)]`}
         >
           {initials}
         </span>
@@ -277,7 +277,7 @@ export function Avatar({
     'aria-busy': isLoading || undefined,
     'aria-disabled': isDisabled || undefined,
     title: name,
-    className: `${onClick || forcedState === 'active' ? 'tactile-press' : ''} focus-ring relative inline-flex shrink-0 select-none items-center justify-center overflow-visible align-middle transition-[box-shadow,opacity,transform,filter] duration-[160ms] ease-[var(--ease-out)] ${
+    className: `${onClick || forcedState === 'active' ? 'tactile-press' : ''} focus-ring relative inline-flex shrink-0 select-none items-center justify-center overflow-visible align-middle transition-[box-shadow,opacity,transform,filter] duration-[var(--dur-fast)] ease-[var(--ease-out)] ${
       resolvedShape === 'circle' ? 'rounded-full' : 'rounded-[var(--r-sm)]'
     } ${isDisabled ? 'pointer-events-none opacity-[var(--opacity-disabled)] grayscale' : ''} ${onClick ? 'cursor-pointer' : ''}`,
     style: rootStyle,
